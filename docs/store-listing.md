@@ -1,5 +1,15 @@
 # ストア掲載用メモ
 
+## 掲載の基本情報
+
+- カテゴリ：Chrome をカスタマイズ（Make Chrome Yours）＞ 機能と UI（Functionality & UI）
+- 言語：日本語（_locales で英語・中国語（簡体）・韓国語にも対応）
+- 公式 URL：https://nk7.jp
+- ホームページ URL：https://github.com/nk7-jp/LoopNewTab
+- サポート URL：https://github.com/nk7-jp/LoopNewTab/issues/new
+- プライバシーポリシー：https://nk7.jp/policy/privacy/loopnewtab/
+- 利用規約：https://nk7.jp/policy/app-terms/
+
 ## 説明（詳細）
 
 新しいタブの背景に動画をループ再生して、時計・天気・ショートカットを好きな位置に並べられる拡張機能です。
