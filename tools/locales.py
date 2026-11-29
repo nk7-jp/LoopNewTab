@@ -205,9 +205,13 @@ M = {
 	'bmGrant': ('Allow access to bookmarks', 'ブックマークへのアクセスを許可', '允许访问书签', '북마크 접근 허용'),
 	'bmNeedPerm': ('Bookmark access is not allowed on this device yet.', 'この端末では、まだブックマークへのアクセスが許可されていません。', '此设备尚未允许访问书签。', '이 기기에서는 아직 북마크 접근이 허용되지 않았습니다.'),
 	'bmFolder': ('Folder', 'フォルダ', '文件夹', '폴더'),
-	'bmHelp': ('Adding, deleting, reordering or renaming shortcuts here also changes the bookmarks, and changes to the bookmarks show up on the new tab right away. Icons are saved in LoopNewTab settings.', 'ここで追加・削除・並べ替え・名前の変更をすると、ブックマークにも反映されます。ブックマーク側の変更も、新しいタブにすぐ反映されます。アイコンは LoopNewTab の設定に保存します。', '在这里添加、删除、排序或重命名会同步到书签，书签的更改也会立即显示在新标签页上。图标保存在 LoopNewTab 设置中。', '여기서 추가·삭제·순서 변경·이름 변경을 하면 북마크에도 반영되고, 북마크 쪽 변경도 새 탭에 바로 반영됩니다. 아이콘은 LoopNewTab 설정에 저장됩니다.'),
+	'bmHelp': ('Adding, deleting, reordering or renaming shortcuts here also changes the bookmarks, and changes to the bookmarks show up on the new tab right away. Folders open a list of their contents on the new tab; edit what is inside them in the Bookmark manager. Icons are saved in LoopNewTab settings.', 'ここで追加・削除・並べ替え・名前の変更をすると、ブックマークにも反映されます。ブックマーク側の変更も、新しいタブにすぐ反映されます。フォルダは新しいタブで押すと中身が開きます（中身の編集はブックマーク マネージャで）。アイコンは LoopNewTab の設定に保存します。', '在这里添加、删除、排序或重命名会同步到书签，书签的更改也会立即显示在新标签页上。在新标签页中点击文件夹会展开其内容（内容请在书签管理器中编辑）。图标保存在 LoopNewTab 设置中。', '여기서 추가·삭제·순서 변경·이름 변경을 하면 북마크에도 반영되고, 북마크 쪽 변경도 새 탭에 바로 반영됩니다. 새 탭에서 폴더를 누르면 내용이 열립니다(내용 편집은 북마크 관리자에서). 아이콘은 LoopNewTab 설정에 저장됩니다.'),
 	'bmExport': ('Add my current shortcuts to this folder', '今のショートカットをこのフォルダに追加', '将当前快捷方式添加到此文件夹', '현재 바로가기를 이 폴더에 추가'),
 	'bmExported': ('Added $1', '$1 件追加しました', '已添加 $1 个', '$1개 추가했습니다'),
+	# ---- 0.4.0 で追加
+	'back': ('Back', '戻る', '返回', '뒤로'),
+	'bmEmpty': ('This folder is empty', 'このフォルダは空です', '此文件夹为空', '빈 폴더입니다'),
+	'bmEditInManager': ('Edit in Bookmark manager', 'ブックマーク マネージャで編集', '在书签管理器中编辑', '북마크 관리자에서 편집'),
 }
 
 root = pathlib.Path(__file__).resolve().parent.parent / 'extension' / '_locales'

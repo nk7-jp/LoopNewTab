@@ -540,12 +540,21 @@
 		"message": "文件夹"
 	},
 	"bmHelp": {
-		"message": "在这里添加、删除、排序或重命名会同步到书签，书签的更改也会立即显示在新标签页上。图标保存在 LoopNewTab 设置中。"
+		"message": "在这里添加、删除、排序或重命名会同步到书签，书签的更改也会立即显示在新标签页上。在新标签页中点击文件夹会展开其内容（内容请在书签管理器中编辑）。图标保存在 LoopNewTab 设置中。"
 	},
 	"bmExport": {
 		"message": "将当前快捷方式添加到此文件夹"
 	},
 	"bmExported": {
 		"message": "已添加 $1 个"
+	},
+	"back": {
+		"message": "返回"
+	},
+	"bmEmpty": {
+		"message": "此文件夹为空"
+	},
+	"bmEditInManager": {
+		"message": "在书签管理器中编辑"
 	}
 }

@@ -49,93 +49,136 @@ class LntBackground {
 	}
 
 	// ---------- YouTube ----------
-	startYouTube(cfg) {
+	// プレイリスト用のプレーヤー（embed/videoseries）は「前へ・一時停止・次へ」のボタンを画面の真ん中に出すので使わない。
+	// プレイリストは裏で一度だけ読んで動画IDの一覧にし、再生は1本用のプレーヤーで、終わったら次の動画に切り替える。
+	ytSend(frame, func, args = []) {
+		frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args, id: 'lnt', channel: 'widget' }), LNT_YT_ORIGIN);
+	}
+
+	ytListen(frame, onData) {
+		const onMsg = (e) => {
+			if (e.origin !== LNT_YT_ORIGIN || e.source !== frame.contentWindow) return;
+			let data;
+			try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
+			if (data && typeof data === 'object') onData(data);
+		};
+		window.addEventListener('message', onMsg);
+		// 埋め込みに「状態を教えて」と頼む（YouTube IFrame API と同じやりとり）
+		const hello = () => frame.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'lnt', channel: 'widget' }), LNT_YT_ORIGIN);
+		frame.addEventListener('load', () => { hello(); setTimeout(hello, 1000); setTimeout(hello, 3000); });
+		return () => window.removeEventListener('message', onMsg);
+	}
+
+	ytParams(extra) {
+		return new URLSearchParams({
+			autoplay: '1', mute: '1', controls: '0', playsinline: '1', rel: '0',
+			iv_load_policy: '3', disablekb: '1', fs: '0', enablejsapi: '1',
+			origin: location.origin, ...extra,
+		});
+	}
+
+	// プレイリストの動画IDを取る（6時間覚えておく）。見えない小さなプレーヤーで読む
+	async ytPlaylistIds(list) {
+		const { ytList } = await chrome.storage.local.get('ytList');
+		if (ytList && ytList.list === list && ytList.ids.length && Date.now() - ytList.at < 6 * 3600e3) return ytList.ids;
+		const ids = await new Promise((resolve) => {
+			const f = document.createElement('iframe');
+			f.className = 'probe';
+			f.src = `${LNT_YT_ORIGIN}/embed/videoseries?${this.ytParams({ list, autoplay: '0' })}`;
+			f.allow = 'autoplay; encrypted-media';
+			f.referrerPolicy = 'strict-origin-when-cross-origin';
+			f.tabIndex = -1;
+			let done = false;
+			const finish = (v) => {
+				if (done) return;
+				done = true;
+				off();
+				clearTimeout(timer);
+				f.remove();
+				resolve(v);
+			};
+			const off = this.ytListen(f, (d) => {
+				const pl = d.info && d.info.playlist;
+				if (Array.isArray(pl) && pl.length) finish(pl.filter((x) => /^[\w-]{11}$/.test(x)));
+			});
+			const timer = setTimeout(() => finish([]), 12000);
+			this.cleanup.push(() => finish([]));
+			this.bgEl.appendChild(f);
+		});
+		if (ids.length) await chrome.storage.local.set({ ytList: { list, ids, at: Date.now() } });
+		else if (ytList && ytList.list === list) return ytList.ids; // 読めなかったら前回の一覧
+		return ids;
+	}
+
+	async startYouTube(cfg) {
 		const { list, videos } = lntParseYouTube(cfg.source);
 		if (!list && !videos.length) {
 			this.setSource(t('ytBadUrl'));
 			return;
 		}
-		const p = new URLSearchParams({
-			autoplay: '1', mute: '1', controls: '0', playsinline: '1', rel: '0',
-			iv_load_policy: '3', disablekb: '1', fs: '0', loop: '1', enablejsapi: '1',
-			origin: location.origin,
-		});
-		let path;
+		let ids = videos.slice();
 		if (list) {
-			path = 'videoseries';
-			p.set('list', list);
-		} else {
-			const order = cfg.shuffle ? lntShuffle(videos) : videos;
-			path = order[0];
-			p.set('playlist', order.join(',')); // 1本でもループさせるのに要る
+			const fromList = await this.ytPlaylistIds(list);
+			ids = ids.concat(fromList.filter((x) => !ids.includes(x)));
+		}
+		const listHref = list ? `https://www.youtube.com/playlist?list=${list}` : '';
+		if (!ids.length) {
+			this.setSource(t('ytError'), listHref);
+			return;
 		}
 
+		let order = cfg.shuffle ? lntShuffle(ids) : ids;
+		let pos = 0;
 		const frame = document.createElement('iframe');
-		frame.src = `${LNT_YT_ORIGIN}/embed/${path}?${p}`;
-		frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+		frame.src = `${LNT_YT_ORIGIN}/embed/${order[0]}?${this.ytParams({})}`;
+		frame.allow = 'autoplay; encrypted-media';
 		frame.referrerPolicy = 'strict-origin-when-cross-origin';
 		frame.title = 'YouTube';
 		frame.tabIndex = -1;
 		this.bgEl.appendChild(frame);
 
-		const fallbackHref = list ? `https://www.youtube.com/playlist?list=${list}` : `https://www.youtube.com/watch?v=${path}`;
-		this.setSource('▶ YouTube', fallbackHref);
+		const send = (func, args) => this.ytSend(frame, func, args);
+		const linkFor = (id) => `https://www.youtube.com/watch?v=${id}${list ? '&list=' + list : ''}`;
+		this.setSource('▶ YouTube', linkFor(order[0]));
 
-		const send = (func, args = []) => {
-			frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args, id: 'lnt', channel: 'widget' }), LNT_YT_ORIGIN);
-		};
-		let shuffled = !list || !cfg.shuffle;
-		let currentId = '';
-		// 再生が始まった直後や動画が切り替わるときは、YouTube が一時停止などのボタンを一瞬出すので、
-		// 落ち着くまで隠しておいて、少し待ってから見せる
+		// 動画が始まった直後や切り替わるときは、YouTube がタイトルなどを一瞬出すので、落ち着いてから見せる
 		let revealTimer = 0;
 		const reveal = (ms) => { clearTimeout(revealTimer); revealTimer = setTimeout(() => frame.classList.add('show'), ms); };
 		const conceal = () => { clearTimeout(revealTimer); frame.classList.remove('show'); };
 		const showTimer = setTimeout(() => frame.classList.add('show'), 8000);
 
-		const onMsg = (e) => {
-			if (e.origin !== LNT_YT_ORIGIN || e.source !== frame.contentWindow) return;
-			let data;
-			try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
-			if (!data || typeof data !== 'object') return;
-			const info = data.info || {};
-			if (data.event === 'onReady') send('mute');
-			if (data.event === 'onError') this.setSource(t('ytError'), fallbackHref);
-			// プレイリストの長さがわかったら、ランダムな位置から始める
-			if (!shuffled && Array.isArray(info.playlist) && info.playlist.length > 1) {
-				shuffled = true;
-				send('setShuffle', [true]);
-				send('setLoop', [true]);
-				send('playVideoAt', [Math.floor(Math.random() * info.playlist.length)]);
+		let errors = 0;
+		const next = () => {
+			conceal();
+			if (order.length === 1) { send('seekTo', [0, true]); send('playVideo'); return; }
+			pos++;
+			if (pos >= order.length) { pos = 0; if (cfg.shuffle) order = lntShuffle(ids); }
+			send('loadVideoById', [{ videoId: order[pos] }]);
+			this.setSource('▶ YouTube', linkFor(order[pos]));
+		};
+
+		let currentId = '';
+		const off = this.ytListen(frame, (d) => {
+			const info = d.info || {};
+			if (d.event === 'onReady') send('mute');
+			if (d.event === 'onError') {
+				// 埋め込みできない動画などは飛ばす（全部だめなら知らせる）
+				if (++errors >= Math.min(order.length, 5)) { this.setSource(t('ytError'), listHref || linkFor(order[pos])); return; }
+				next();
+				return;
 			}
+			const st = info.playerState;
+			if (st === 1) { errors = 0; clearTimeout(showTimer); if (!frame.classList.contains('show')) reveal(1200); }
+			if (st === 0) next(); // 終わったら次（1本ならはじめから）
 			const vd = info.videoData;
 			if (vd && vd.video_id && vd.video_id !== currentId) {
-				if (currentId) conceal(); // 次の動画に切り替わった
 				currentId = vd.video_id;
-				const t = [vd.title, vd.author].filter(Boolean).join(' — ');
-				if (t) this.setSource('▶ ' + t, `https://www.youtube.com/watch?v=${currentId}${list ? '&list=' + list : ''}`);
+				const tt = [vd.title, vd.author].filter(Boolean).join(' — ');
+				if (tt) this.setSource('▶ ' + tt, linkFor(currentId));
 			}
-		};
-		const onState = (e) => {
-			if (e.origin !== LNT_YT_ORIGIN || e.source !== frame.contentWindow) return;
-			let data;
-			try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
-			const st = data && data.info && data.info.playerState;
-			if (st === 1) { clearTimeout(showTimer); if (!frame.classList.contains('show')) reveal(1800); }
-			else if (st === 0 || st === -1) conceal();
-		};
-		window.addEventListener('message', onMsg);
-		window.addEventListener('message', onState);
-		// 埋め込みに「状態を教えて」と頼む（YouTube IFrame API と同じやりとり）
-		const listen = () => frame.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'lnt', channel: 'widget' }), LNT_YT_ORIGIN);
-		frame.addEventListener('load', () => { listen(); setTimeout(listen, 1000); });
+		});
 
-		this.cleanup.push(
-			() => window.removeEventListener('message', onMsg),
-			() => window.removeEventListener('message', onState),
-			() => clearTimeout(showTimer),
-			() => clearTimeout(revealTimer),
-		);
+		this.cleanup.push(off, () => clearTimeout(showTimer), () => clearTimeout(revealTimer));
 	}
 
 	// ---------- 自分のサーバー ----------

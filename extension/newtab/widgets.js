@@ -157,53 +157,183 @@ function lntIconFor(item) {
 	return null;
 }
 
+const LNT_FOLDER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8z"/></svg>';
+
+function lntOpenUrl(url, newTab, e) {
+	// chrome:// などはリンクでは開けないので、タブの機能で開く
+	if (!/^(https?|ftp|file):/i.test(url)) {
+		e?.preventDefault();
+		if (newTab) chrome.tabs.create({ url }); else chrome.tabs.update({ url });
+	}
+}
+
+// アイコン（画像 → だめなら頭文字）
+function lntIconEl(item, cls) {
+	const ic = document.createElement('span');
+	ic.className = cls;
+	if (item.folder) {
+		ic.classList.add('folder');
+		ic.innerHTML = LNT_FOLDER_SVG;
+		return ic;
+	}
+	const letter = () => {
+		ic.textContent = '';
+		const s = document.createElement('span');
+		s.className = 'letter';
+		s.textContent = (item.title || item.url.replace(/^\w+:\/\/(www\.)?/, '')).trim().charAt(0).toUpperCase() || '?';
+		ic.append(s);
+	};
+	const icon = lntIconFor(item);
+	if (icon) {
+		const img = document.createElement('img');
+		img.alt = '';
+		img.src = icon.src;
+		if (icon.full) img.className = 'full';
+		img.addEventListener('error', letter, { once: true });
+		ic.append(img);
+	} else {
+		letter();
+	}
+	return ic;
+}
+
+// フォルダを押したときに出る中身の一覧（中のフォルダもたどれる）
+let lntPop = null;
+function lntClosePop() {
+	if (!lntPop) return;
+	lntPop.remove();
+	lntPop = null;
+	document.removeEventListener('pointerdown', lntPopOutside, true);
+	document.removeEventListener('keydown', lntPopKey, true);
+}
+function lntPopOutside(e) {
+	if (lntPop && !lntPop.contains(e.target) && !e.target.closest?.('.sc.folder')) lntClosePop();
+}
+function lntPopKey(e) {
+	if (e.key === 'Escape') lntClosePop();
+}
+
+async function lntOpenFolder(item, anchor, cfg) {
+	if (lntPop && lntPop.dataset.root === item.id) { lntClosePop(); return; }
+	lntClosePop();
+	const pop = document.createElement('div');
+	pop.className = 'sc-pop';
+	pop.dataset.root = item.id;
+	lntPop = pop;
+	document.body.append(pop);
+	document.addEventListener('pointerdown', lntPopOutside, true);
+	document.addEventListener('keydown', lntPopKey, true);
+
+	const stack = [item];
+	const show = async () => {
+		const cur = stack[stack.length - 1];
+		let kids = [];
+		try { kids = await lntBmChildren(cur.id, cfg.icons); } catch (_) { /* フォルダが消えた */ }
+		if (lntPop !== pop) return;
+		pop.textContent = '';
+		const head = document.createElement('div');
+		head.className = 'pop-head';
+		if (stack.length > 1) {
+			const back = document.createElement('button');
+			back.type = 'button';
+			back.className = 'pop-back';
+			back.textContent = '‹';
+			back.title = t('back');
+			back.addEventListener('click', () => { stack.pop(); show(); });
+			head.append(back);
+		}
+		const ttl = document.createElement('span');
+		ttl.className = 'pop-title';
+		ttl.textContent = cur.title || '—';
+		const mgr = document.createElement('button');
+		mgr.type = 'button';
+		mgr.className = 'pop-mgr';
+		mgr.textContent = '✎';
+		mgr.title = t('bmEditInManager');
+		mgr.addEventListener('click', () => chrome.tabs.create({ url: 'chrome://bookmarks/?id=' + cur.id }));
+		head.append(ttl, mgr);
+		pop.append(head);
+
+		const list = document.createElement('div');
+		list.className = 'pop-list';
+		if (!kids.length) {
+			const em = document.createElement('div');
+			em.className = 'pop-empty';
+			em.textContent = t('bmEmpty');
+			list.append(em);
+		}
+		for (const k of kids) {
+			const row = document.createElement(k.folder ? 'button' : 'a');
+			row.className = 'pop-row';
+			if (k.folder) {
+				row.type = 'button';
+				row.addEventListener('click', () => { stack.push(k); show(); });
+			} else {
+				row.href = k.url;
+				row.title = k.url;
+				if (cfg.newTab) { row.target = '_blank'; row.rel = 'noopener'; }
+				row.addEventListener('click', (e) => { lntOpenUrl(k.url, cfg.newTab, e); if (cfg.newTab) lntClosePop(); });
+			}
+			const name = document.createElement('span');
+			name.className = 'pop-name';
+			name.textContent = k.title || (k.url || '').replace(/^\w+:\/\/(www\.)?/, '');
+			row.append(lntIconEl(k, 'pop-ic'), name);
+			if (k.folder) {
+				const arrow = document.createElement('span');
+				arrow.className = 'pop-arrow';
+				arrow.textContent = '›';
+				row.append(arrow);
+			}
+			list.append(row);
+		}
+		pop.append(list);
+		place();
+	};
+
+	// アイコンの上か下（空いているほう）に出す
+	const place = () => {
+		const r = anchor.getBoundingClientRect();
+		const w = pop.offsetWidth, h = pop.offsetHeight;
+		const below = r.top < window.innerHeight / 2;
+		let top = below ? r.bottom + 8 : r.top - h - 8;
+		top = Math.max(8, Math.min(window.innerHeight - h - 8, top));
+		const left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+		pop.style.top = top + 'px';
+		pop.style.left = left + 'px';
+	};
+	await show();
+}
+
 function lntShortcuts(cfg) {
 	const el = document.createElement('nav');
 	el.className = 'shortcuts';
 	el.style.setProperty('--sc-cols', Math.max(1, Math.min(12, cfg.cols | 0)));
 	el.style.setProperty('--sc-size', Math.max(24, Math.min(128, cfg.size | 0)) + 'px');
 	for (const item of cfg.items) {
-		if (!item || !item.url) continue;
-		const a = document.createElement('a');
-		a.className = 'sc shadow';
-		a.href = item.url;
-		a.title = item.title ? `${item.title}\n${item.url}` : item.url;
-		if (cfg.newTab) { a.target = '_blank'; a.rel = 'noopener'; }
-		// chrome:// などはリンクでは開けないので、タブの機能で開く
-		if (!/^(https?|ftp|file):/i.test(item.url)) {
-			a.addEventListener('click', (e) => {
-				e.preventDefault();
-				if (cfg.newTab) chrome.tabs.create({ url: item.url }); else chrome.tabs.update({ url: item.url });
-			});
-		}
-		const ic = document.createElement('span');
-		ic.className = 'ic';
-		const letter = () => {
-			ic.textContent = '';
-			const s = document.createElement('span');
-			s.className = 'letter';
-			s.textContent = (item.title || item.url.replace(/^\w+:\/\/(www\.)?/, '')).trim().charAt(0).toUpperCase() || '?';
-			ic.append(s);
-		};
-		const icon = lntIconFor(item);
-		if (icon) {
-			const img = document.createElement('img');
-			img.alt = '';
-			img.src = icon.src;
-			if (icon.full) img.className = 'full';
-			img.addEventListener('error', letter, { once: true });
-			ic.append(img);
+		if (!item || (!item.url && !item.folder)) continue;
+		let a;
+		if (item.folder) {
+			a = document.createElement('button');
+			a.type = 'button';
+			a.className = 'sc folder shadow';
+			a.title = item.title || '';
+			a.addEventListener('click', () => lntOpenFolder(item, a, cfg));
 		} else {
-			letter();
+			a = document.createElement('a');
+			a.className = 'sc shadow';
+			a.href = item.url;
+			a.title = item.title ? `${item.title}\n${item.url}` : item.url;
+			if (cfg.newTab) { a.target = '_blank'; a.rel = 'noopener'; }
+			a.addEventListener('click', (e) => lntOpenUrl(item.url, cfg.newTab, e));
 		}
-		a.append(ic);
+		a.append(lntIconEl(item, 'ic'));
 		if (cfg.labels) {
 			const lb = document.createElement('span');
 			lb.className = 'label';
-			lb.textContent = item.title || item.url.replace(/^\w+:\/\/(www\.)?/, '').replace(/\/$/, '');
+			lb.textContent = item.title || (item.url || '').replace(/^\w+:\/\/(www\.)?/, '').replace(/\/$/, '');
 			a.append(lb);
 		}
 		el.append(a);
 	}
-	return { el, stop: () => {} };
+	return { el, stop: lntClosePop };
 }

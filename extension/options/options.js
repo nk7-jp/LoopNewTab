@@ -315,6 +315,7 @@
 			const img = document.createElement('img');
 			img.alt = '';
 			const setPrev = () => {
+				if (it.folder) { img.hidden = true; prev.textContent = '📁'; return; }
 				const src = it.icon || favicon(it.url);
 				img.hidden = !src;
 				if (src) img.src = src;
@@ -390,9 +391,22 @@
 			acts.append(
 				btn('↑', t('scUp'), () => { if (!isPending && i > 0) return scMove(i, i - 1); }),
 				btn('↓', t('scDown'), () => { if (!isPending && i < last) return scMove(i, i + 1); }),
-				btn('✕', t('scDelete'), () => scDelete(i)),
 			);
-			li.append(grip, prev, tIn, uIn, iIn, acts);
+			if (it.folder) {
+				// フォルダは並べ替えだけ。中身や名前の編集はブックマークマネージャで
+				tIn.readOnly = true;
+				const open = document.createElement('button');
+				open.type = 'button';
+				open.className = 'u';
+				open.textContent = t('bmEditInManager');
+				open.addEventListener('click', () => chrome.tabs.create({ url: 'chrome://bookmarks/?id=' + it.id }));
+				const gap = document.createElement('span');
+				gap.className = 'i';
+				li.append(grip, prev, tIn, open, gap, acts);
+			} else {
+				acts.append(btn('✕', t('scDelete'), () => scDelete(i)));
+				li.append(grip, prev, tIn, uIn, iIn, acts);
+			}
 			ol.append(li);
 		});
 	};

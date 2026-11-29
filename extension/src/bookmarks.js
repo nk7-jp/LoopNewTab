@@ -43,14 +43,21 @@ async function lntBmPath(id) {
 	}
 }
 
-// フォルダの中のブックマーク（フォルダは飛ばす）をショートカットの形で返す
+// フォルダの中身をショートカットの形で返す（中のフォルダは folder: true。押すと中身が開く）
+function lntBmToItem(k, icons) {
+	return k.url
+		? { id: k.id, title: k.title, url: k.url, icon: (icons || {})[k.url] || '', index: k.index }
+		: { id: k.id, title: k.title, folder: true, index: k.index };
+}
+
 async function lntBmItems(sc) {
 	const folderId = await lntBmFolderId(sc.bookmarks);
 	const kids = await chrome.bookmarks.getChildren(folderId);
-	const items = kids.filter((k) => k.url).map((k) => ({
-		id: k.id, title: k.title, url: k.url, icon: (sc.icons || {})[k.url] || '', index: k.index,
-	}));
-	return { folderId, items, all: kids };
+	return { folderId, items: kids.map((k) => lntBmToItem(k, sc.icons)), all: kids };
+}
+
+async function lntBmChildren(id, icons) {
+	return (await chrome.bookmarks.getChildren(String(id))).map((k) => lntBmToItem(k, icons));
 }
 
 // すべてのフォルダを、字下げ付きの一覧にする（設定画面の選択用）

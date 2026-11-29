@@ -540,12 +540,21 @@
 		"message": "Folder"
 	},
 	"bmHelp": {
-		"message": "Adding, deleting, reordering or renaming shortcuts here also changes the bookmarks, and changes to the bookmarks show up on the new tab right away. Icons are saved in LoopNewTab settings."
+		"message": "Adding, deleting, reordering or renaming shortcuts here also changes the bookmarks, and changes to the bookmarks show up on the new tab right away. Folders open a list of their contents on the new tab; edit what is inside them in the Bookmark manager. Icons are saved in LoopNewTab settings."
 	},
 	"bmExport": {
 		"message": "Add my current shortcuts to this folder"
 	},
 	"bmExported": {
 		"message": "Added $1"
+	},
+	"back": {
+		"message": "Back"
+	},
+	"bmEmpty": {
+		"message": "This folder is empty"
+	},
+	"bmEditInManager": {
+		"message": "Edit in Bookmark manager"
 	}
 }
