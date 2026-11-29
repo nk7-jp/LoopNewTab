@@ -141,15 +141,11 @@ class LntBackground {
 		const linkFor = (id) => `https://www.youtube.com/watch?v=${id}${list ? '&list=' + list : ''}`;
 		this.setSource('▶ YouTube', linkFor(order[0]));
 
-		// 動画が始まった直後や切り替わるときは、YouTube がタイトルなどを一瞬出すので、落ち着いてから見せる
-		let revealTimer = 0;
-		const reveal = (ms) => { clearTimeout(revealTimer); revealTimer = setTimeout(() => frame.classList.add('show'), ms); };
-		const conceal = () => { clearTimeout(revealTimer); frame.classList.remove('show'); };
+		// 再生が始まったら見せる（読み込み中の黒い画面を出さないため）
 		const showTimer = setTimeout(() => frame.classList.add('show'), 8000);
 
 		let errors = 0;
 		const next = () => {
-			conceal();
 			if (order.length === 1) { send('seekTo', [0, true]); send('playVideo'); return; }
 			pos++;
 			if (pos >= order.length) { pos = 0; if (cfg.shuffle) order = lntShuffle(ids); }
@@ -168,7 +164,7 @@ class LntBackground {
 				return;
 			}
 			const st = info.playerState;
-			if (st === 1) { errors = 0; clearTimeout(showTimer); if (!frame.classList.contains('show')) reveal(1200); }
+			if (st === 1) { errors = 0; clearTimeout(showTimer); frame.classList.add('show'); }
 			if (st === 0) next(); // 終わったら次（1本ならはじめから）
 			const vd = info.videoData;
 			if (vd && vd.video_id && vd.video_id !== currentId) {
@@ -178,7 +174,7 @@ class LntBackground {
 			}
 		});
 
-		this.cleanup.push(off, () => clearTimeout(showTimer), () => clearTimeout(revealTimer));
+		this.cleanup.push(off, () => clearTimeout(showTimer));
 	}
 
 	// ---------- 自分のサーバー ----------

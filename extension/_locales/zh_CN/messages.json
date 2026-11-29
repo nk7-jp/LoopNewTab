@@ -556,5 +556,11 @@
 	},
 	"bmEditInManager": {
 		"message": "在书签管理器中编辑"
+	},
+	"bmPermDenied": {
+		"message": "未允许访问书签。请再按一次并选择“允许”。"
+	},
+	"bmPermError": {
+		"message": "无法请求书签权限：$1（如果刚更新了扩展程序，请在 chrome://extensions 中重新加载）"
 	}
 }

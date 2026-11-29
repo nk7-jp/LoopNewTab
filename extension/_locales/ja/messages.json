@@ -556,5 +556,11 @@
 	},
 	"bmEditInManager": {
 		"message": "ブックマーク マネージャで編集"
+	},
+	"bmPermDenied": {
+		"message": "ブックマークへのアクセスが許可されませんでした。もう一度押して「許可」を選んでください。"
+	},
+	"bmPermError": {
+		"message": "ブックマークへのアクセスを求められませんでした：$1（拡張機能を更新した直後なら、chrome://extensions で再読み込みしてください）"
 	}
 }

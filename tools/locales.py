@@ -212,6 +212,9 @@ M = {
 	'back': ('Back', '戻る', '返回', '뒤로'),
 	'bmEmpty': ('This folder is empty', 'このフォルダは空です', '此文件夹为空', '빈 폴더입니다'),
 	'bmEditInManager': ('Edit in Bookmark manager', 'ブックマーク マネージャで編集', '在书签管理器中编辑', '북마크 관리자에서 편집'),
+	# ---- 0.4.1 で追加
+	'bmPermDenied': ('Bookmark access was not allowed. Press the button again and choose Allow.', 'ブックマークへのアクセスが許可されませんでした。もう一度押して「許可」を選んでください。', '未允许访问书签。请再按一次并选择“允许”。', '북마크 접근이 허용되지 않았습니다. 다시 눌러 "허용"을 선택하세요.'),
+	'bmPermError': ('Could not ask for bookmark access: $1 (if you just updated the extension, reload it at chrome://extensions)', 'ブックマークへのアクセスを求められませんでした：$1（拡張機能を更新した直後なら、chrome://extensions で再読み込みしてください）', '无法请求书签权限：$1（如果刚更新了扩展程序，请在 chrome://extensions 中重新加载）', '북마크 접근을 요청할 수 없습니다: $1(확장 프로그램을 방금 업데이트했다면 chrome://extensions에서 새로고침하세요)'),
 }
 
 root = pathlib.Path(__file__).resolve().parent.parent / 'extension' / '_locales'

@@ -421,11 +421,26 @@
 	$('bmOn').addEventListener('change', async () => {
 		if ($('bmOn').checked) {
 			let ok = false;
-			try { ok = await chrome.permissions.request({ permissions: ['bookmarks'] }); } catch (_) { ok = false; }
-			if (!ok) { $('bmOn').checked = false; return; }
+			let why = '';
+			try { ok = await chrome.permissions.request({ permissions: ['bookmarks'] }); } catch (e) { why = e.message || String(e); }
+			if (!ok) {
+				$('bmOn').checked = false;
+				// 断られた・許可の画面が出せなかったときは、理由をその場に出す
+				$('bmBox').hidden = false;
+				$('bmPermRow').hidden = false;
+				$('bmMain').hidden = true;
+				$('bmPermMsg').textContent = why ? t('bmPermError', why) : t('bmPermDenied');
+				return;
+			}
 			s.shortcuts.bookmarks.on = true;
-			if (!s.shortcuts.bookmarks.folderPath.length) {
-				try { s.shortcuts.bookmarks.folderPath = await lntBmPath(s.shortcuts.bookmarks.folderId); } catch (_) { /* そのまま */ }
+			if (!s.shortcuts.bookmarks.folderPath.length) s.shortcuts.bookmarks.folderPath = [String(s.shortcuts.bookmarks.folderId)];
+			// 許可したばかりのページでは chrome.bookmarks がまだ使えないので、保存して読み直す
+			if (!chrome.bookmarks) {
+				clearTimeout(saveTimer);
+				await lntSave(s);
+				location.hash = '#s-sc';
+				location.reload();
+				return;
 			}
 		} else {
 			s.shortcuts.bookmarks.on = false;
@@ -435,7 +450,11 @@
 		scLoad();
 	});
 	$('bmGrant').addEventListener('click', async () => {
-		try { await chrome.permissions.request({ permissions: ['bookmarks'] }); } catch (_) { /* 断られた */ }
+		let ok = false;
+		try { ok = await chrome.permissions.request({ permissions: ['bookmarks'] }); } catch (e) { $('bmPermMsg').textContent = t('bmPermError', e.message || e); return; }
+		if (!ok) { $('bmPermMsg').textContent = t('bmPermDenied'); return; }
+		s.shortcuts.bookmarks.on = true;
+		await lntSave(s);
 		location.reload(); // 許可したあとに chrome.bookmarks が使えるよう読み直す
 	});
 	$('bmFolder').addEventListener('change', async () => {

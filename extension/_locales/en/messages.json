@@ -556,5 +556,11 @@
 	},
 	"bmEditInManager": {
 		"message": "Edit in Bookmark manager"
+	},
+	"bmPermDenied": {
+		"message": "Bookmark access was not allowed. Press the button again and choose Allow."
+	},
+	"bmPermError": {
+		"message": "Could not ask for bookmark access: $1 (if you just updated the extension, reload it at chrome://extensions)"
 	}
 }
