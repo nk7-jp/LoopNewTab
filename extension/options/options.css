@@ -51,6 +51,11 @@ h2 { font-size: 16px; margin: 14px 0 6px; }
 .sub { margin: 4px 0 8px 4px; padding-left: 14px; border-left: 3px solid var(--line); }
 small, .note, .state { color: var(--mute); font-size: 12.5px; }
 .note { margin: 6px 0; }
+small.block { display: block; margin: -4px 0 8px; }
+.weights button { padding: 3px 10px; border-radius: 99px; }
+.weights button[aria-pressed=true] { border-color: var(--accent); background: rgba(232,98,12,.1); }
+select { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; }
+select option { color: #000; }
 code { font-size: 12px; background: rgba(127,127,127,.14); padding: 1px 4px; border-radius: 4px; }
 input[type=text], input[type=url], input[type=search], input[type=password], input[type=number], textarea {
 	font: inherit;

@@ -1,0 +1,509 @@
+{
+	"extName": {
+		"message": "LoopNewTab - 動画の背景と時計・天気・ショートカット"
+	},
+	"extDesc": {
+		"message": "新しいタブの背景に YouTube のプレイリストや自分のサーバーの動画をループ再生。時計・天気・ショートカットも好きな位置に。"
+	},
+	"actionTitle": {
+		"message": "LoopNewTab の設定"
+	},
+	"newTab": {
+		"message": "新しいタブ"
+	},
+	"settings": {
+		"message": "設定"
+	},
+	"am": {
+		"message": "午前"
+	},
+	"pm": {
+		"message": "午後"
+	},
+	"ytBadUrl": {
+		"message": "YouTube の URL が読めませんでした（設定を確認）"
+	},
+	"ytError": {
+		"message": "YouTube を再生できませんでした（埋め込み不可の動画かもしれません）"
+	},
+	"srvNoUrl": {
+		"message": "動画一覧の URL が未設定です"
+	},
+	"srvListFail": {
+		"message": "動画一覧を読めませんでした（URL・アクセス許可・認証を確認）"
+	},
+	"srvEmpty": {
+		"message": "動画一覧が空です"
+	},
+	"srvPlayFail": {
+		"message": "動画を再生できませんでした"
+	},
+	"srvAuthFail": {
+		"message": "動画を読めませんでした（認証を確認）"
+	},
+	"wLoading": {
+		"message": "天気を読み込み中…"
+	},
+	"wNoPlace": {
+		"message": "天気の地点が未設定です（設定から選べます）"
+	},
+	"wFail": {
+		"message": "天気を取得できませんでした"
+	},
+	"wSource": {
+		"message": "天気：Open-Meteo.com"
+	},
+	"wWindFmt": {
+		"message": "風 $1m/s"
+	},
+	"here": {
+		"message": "現在地"
+	},
+	"wmo0": {
+		"message": "快晴"
+	},
+	"wmo1": {
+		"message": "晴れ"
+	},
+	"wmo2": {
+		"message": "晴れ時々くもり"
+	},
+	"wmo3": {
+		"message": "くもり"
+	},
+	"wmo45": {
+		"message": "霧"
+	},
+	"wmo48": {
+		"message": "霧（着氷）"
+	},
+	"wmo51": {
+		"message": "弱い霧雨"
+	},
+	"wmo53": {
+		"message": "霧雨"
+	},
+	"wmo55": {
+		"message": "強い霧雨"
+	},
+	"wmo56": {
+		"message": "着氷性の霧雨"
+	},
+	"wmo57": {
+		"message": "強い着氷性の霧雨"
+	},
+	"wmo61": {
+		"message": "小雨"
+	},
+	"wmo63": {
+		"message": "雨"
+	},
+	"wmo65": {
+		"message": "大雨"
+	},
+	"wmo66": {
+		"message": "着氷性の雨"
+	},
+	"wmo67": {
+		"message": "強い着氷性の雨"
+	},
+	"wmo71": {
+		"message": "小雪"
+	},
+	"wmo73": {
+		"message": "雪"
+	},
+	"wmo75": {
+		"message": "大雪"
+	},
+	"wmo77": {
+		"message": "霧雪"
+	},
+	"wmo80": {
+		"message": "弱いにわか雨"
+	},
+	"wmo81": {
+		"message": "にわか雨"
+	},
+	"wmo82": {
+		"message": "激しいにわか雨"
+	},
+	"wmo85": {
+		"message": "にわか雪"
+	},
+	"wmo86": {
+		"message": "強いにわか雪"
+	},
+	"wmo95": {
+		"message": "雷雨"
+	},
+	"wmo96": {
+		"message": "雷雨（ひょう）"
+	},
+	"wmo99": {
+		"message": "激しい雷雨（ひょう）"
+	},
+	"optTitle": {
+		"message": "LoopNewTab の設定"
+	},
+	"openNewTab": {
+		"message": "新しいタブを開いて確認"
+	},
+	"navGeneral": {
+		"message": "全般"
+	},
+	"navBg": {
+		"message": "背景"
+	},
+	"navClock": {
+		"message": "時計"
+	},
+	"navWeather": {
+		"message": "天気"
+	},
+	"navShortcuts": {
+		"message": "ショートカット"
+	},
+	"saving": {
+		"message": "保存中…"
+	},
+	"saved": {
+		"message": "保存しました"
+	},
+	"saveFail": {
+		"message": "保存できませんでした：$1"
+	},
+	"loaded": {
+		"message": "読み込みました"
+	},
+	"size": {
+		"message": "大きさ"
+	},
+	"position": {
+		"message": "位置"
+	},
+	"privacy": {
+		"message": "プライバシーポリシー"
+	},
+	"changelog": {
+		"message": "変更履歴"
+	},
+	"posTopLeft": {
+		"message": "左上"
+	},
+	"posTopCenter": {
+		"message": "上"
+	},
+	"posTopRight": {
+		"message": "右上"
+	},
+	"posMiddleLeft": {
+		"message": "左"
+	},
+	"posCenter": {
+		"message": "中央"
+	},
+	"posMiddleRight": {
+		"message": "右"
+	},
+	"posBottomLeft": {
+		"message": "左下"
+	},
+	"posBottomCenter": {
+		"message": "下"
+	},
+	"posBottomRight": {
+		"message": "右下"
+	},
+	"genLang": {
+		"message": "表示する言語"
+	},
+	"langAuto": {
+		"message": "自動（Chrome の言語）"
+	},
+	"genSync": {
+		"message": "設定を Google アカウントで共有する"
+	},
+	"genSyncHelp": {
+		"message": "背景・時計・天気・ショートカットの設定（サーバーの認証の値も含む）を、同じアカウントでログインして同期をオンにしている Chrome すべてで共有します。動画ファイルそのものは共有せず、端末ごとにダウンロードして保存します。"
+	},
+	"syncOnLoaded": {
+		"message": "アカウントに保存されていた設定を読み込みました"
+	},
+	"export": {
+		"message": "設定をファイルに書き出す"
+	},
+	"import": {
+		"message": "ファイルから読み込む"
+	},
+	"reset": {
+		"message": "初期設定に戻す"
+	},
+	"resetConfirm": {
+		"message": "すべての設定を初期状態に戻します。よろしいですか？"
+	},
+	"importFail": {
+		"message": "読み込めませんでした：$1"
+	},
+	"exportNote": {
+		"message": "書き出したファイルには、サーバーの認証の値は入れません。"
+	},
+	"bgMode": {
+		"message": "背景にするもの"
+	},
+	"bgNone": {
+		"message": "なし（色だけ）"
+	},
+	"bgYouTube": {
+		"message": "YouTube"
+	},
+	"bgServer": {
+		"message": "自分のサーバーの動画"
+	},
+	"ytSource": {
+		"message": "プレイリストか動画の URL"
+	},
+	"ytSourcePh": {
+		"message": "https://www.youtube.com/playlist?list=PL…　または動画の URL を1行に1つ"
+	},
+	"ytSourceHelp": {
+		"message": "プレイリストの URL を入れると、その中の動画を順番に（またはランダムに）流します。動画の URL を何行か並べてもかまいません。音は出ません。"
+	},
+	"ytShuffle": {
+		"message": "ランダムな順番で流す"
+	},
+	"ytNote": {
+		"message": "YouTube の埋め込みプレーヤーで再生します。広告が流れることや、埋め込みが許可されていない動画は再生できないことがあります。画面の隅に再生中の動画へのリンクが出ます。"
+	},
+	"srvList": {
+		"message": "動画一覧（JSON）の URL"
+	},
+	"srvListHelp": {
+		"message": "中身は <code>[\"a.mp4\", \"b.mp4\"]</code> か <code>{\"videos\": [{\"url\": \"a.mp4\"}]}</code> の形。相対パスは JSON の場所から数えます。動画は mp4（H.264）か WebM がおすすめです。"
+	},
+	"srvGrant": {
+		"message": "このサーバーへのアクセスを許可"
+	},
+	"srvTest": {
+		"message": "一覧を読んでみる"
+	},
+	"srvAuth": {
+		"message": "認証（任意）"
+	},
+	"srvAuthPh": {
+		"message": "例：Bearer xxxxx　／　Basic dXNlcjpwYXNz"
+	},
+	"srvAuthHelp": {
+		"message": "入れると、一覧と動画を読むときに <code>Authorization</code> ヘッダーとして送ります。"
+	},
+	"srvCacheMax": {
+		"message": "端末に保存しておく本数"
+	},
+	"unitVideos": {
+		"message": "本"
+	},
+	"srvRefresh": {
+		"message": "一覧を読み直す間隔"
+	},
+	"unitHours": {
+		"message": "時間ごと"
+	},
+	"srvNext": {
+		"message": "1本が終わったら次の動画に切り替える（オフなら1本をループ）"
+	},
+	"srvClear": {
+		"message": "保存した動画を消す"
+	},
+	"srvNote": {
+		"message": "新しいタブを開くたびに、保存済みの動画からランダムに1本流します。保存は1回に1本ずつ（10分以上あけて）足していくので、毎回ダウンロードし直すことはありません。"
+	},
+	"needUrl": {
+		"message": "先に URL を入れてください"
+	},
+	"granted": {
+		"message": "✓ $1 は許可済み"
+	},
+	"notGranted": {
+		"message": "$1 はまだ許可されていません"
+	},
+	"loading": {
+		"message": "読み込み中…"
+	},
+	"foundVideos": {
+		"message": "✓ 動画 $1 本が見つかりました"
+	},
+	"zeroVideos": {
+		"message": "一覧は読めましたが、動画が0本でした（JSON の形を確認）"
+	},
+	"readFail": {
+		"message": "読めませんでした：$1"
+	},
+	"grantFirst": {
+		"message": "（先にアクセスを許可してください）"
+	},
+	"cacheNow": {
+		"message": "いま $1 本"
+	},
+	"cacheMB": {
+		"message": "（約 $1 MB）"
+	},
+	"bgDim": {
+		"message": "背景を暗くする"
+	},
+	"bgColor": {
+		"message": "背景色（動画がないとき）"
+	},
+	"clockShow": {
+		"message": "時計を出す"
+	},
+	"clock24": {
+		"message": "24時間表示"
+	},
+	"clockSec": {
+		"message": "秒も出す"
+	},
+	"clockDate": {
+		"message": "日付を出す"
+	},
+	"clockWeight": {
+		"message": "太さ"
+	},
+	"wt100": {
+		"message": "極細"
+	},
+	"wt200": {
+		"message": "細い"
+	},
+	"wt300": {
+		"message": "やや細い"
+	},
+	"wt400": {
+		"message": "標準"
+	},
+	"wt500": {
+		"message": "中くらい"
+	},
+	"wt600": {
+		"message": "やや太い"
+	},
+	"wt700": {
+		"message": "太い"
+	},
+	"wt800": {
+		"message": "極太"
+	},
+	"clockWeightHelp": {
+		"message": "選べる太さは、パソコンに入っているフォントによって変わります。"
+	},
+	"weatherShow": {
+		"message": "天気を出す"
+	},
+	"wPlace": {
+		"message": "地点"
+	},
+	"wByName": {
+		"message": "地名で選ぶ"
+	},
+	"wLatLon": {
+		"message": "緯度・経度"
+	},
+	"wSearchPh": {
+		"message": "例：岩出、紀の川、高山"
+	},
+	"wSearch": {
+		"message": "探す"
+	},
+	"wNow": {
+		"message": "今："
+	},
+	"wUnset": {
+		"message": "未設定"
+	},
+	"wSearching": {
+		"message": "探しています…"
+	},
+	"wNotFound": {
+		"message": "見つかりませんでした。別の書き方（ひらがな・ローマ字・市の名前）で試してください。"
+	},
+	"wSearchFail": {
+		"message": "探せませんでした：$1"
+	},
+	"wGetGeo": {
+		"message": "今の位置を取る"
+	},
+	"wGeoHelp": {
+		"message": "位置は1時間ごとに取り直します。Chrome に位置情報の許可を聞かれたら「許可」を選んでください。"
+	},
+	"geoLast": {
+		"message": "最後に取った位置：$1（$2）"
+	},
+	"geoNone": {
+		"message": "まだ取っていません"
+	},
+	"geoGetting": {
+		"message": "取っています…"
+	},
+	"geoFail": {
+		"message": "取れませんでした：$1"
+	},
+	"geoDenied": {
+		"message": "位置情報が許可されていません"
+	},
+	"wLat": {
+		"message": "緯度"
+	},
+	"wLon": {
+		"message": "経度"
+	},
+	"wRain": {
+		"message": "降水確率を出す"
+	},
+	"wWind": {
+		"message": "風速を出す"
+	},
+	"wNote": {
+		"message": "天気は <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> から30分ごとに取ります（送るのは地点の緯度・経度だけ）。"
+	},
+	"scShow": {
+		"message": "ショートカットを出す"
+	},
+	"scAdd": {
+		"message": "＋ 追加"
+	},
+	"scHelp": {
+		"message": "左のつまみをドラッグして並べ替えられます。アイコンを空にすると、サイトのアイコンを自動で使います。"
+	},
+	"scName": {
+		"message": "名前"
+	},
+	"scIconPh": {
+		"message": "アイコン画像の URL（任意）"
+	},
+	"scDrag": {
+		"message": "ドラッグして並べ替え"
+	},
+	"scUp": {
+		"message": "上へ"
+	},
+	"scDown": {
+		"message": "下へ"
+	},
+	"scDelete": {
+		"message": "消す"
+	},
+	"scCols": {
+		"message": "1行に並べる数"
+	},
+	"unitItems": {
+		"message": "個"
+	},
+	"scSize": {
+		"message": "アイコンの大きさ"
+	},
+	"scLabels": {
+		"message": "名前を出す"
+	},
+	"scNewTab": {
+		"message": "別のタブで開く"
+	}
+}

@@ -24,13 +24,12 @@ async function setupYouTubeReferer() {
 	});
 }
 
-chrome.runtime.onInstalled.addListener(async (details) => {
-	try { await setupYouTubeReferer(); } catch (e) { console.warn('LoopNewTab: rule', e); }
-	if (details.reason === 'install') chrome.runtime.openOptionsPage();
-});
+// 起きるたびに入れ直す（インストール直後・更新後・Chrome の起動時のどれでも確実に入るように）
+const ruleReady = setupYouTubeReferer().catch((e) => console.warn('LoopNewTab: rule', e));
 
-chrome.runtime.onStartup.addListener(() => {
-	setupYouTubeReferer().catch((e) => console.warn('LoopNewTab: rule', e));
+chrome.runtime.onInstalled.addListener(async (details) => {
+	await ruleReady;
+	if (details.reason === 'install') chrome.runtime.openOptionsPage();
 });
 
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());

@@ -7,14 +7,24 @@
 | | |
 |---|---|
 | 背景 | **YouTube**（プレイリストか動画の URL）または **自分のサーバーの動画**（mp4 / WebM）を、音なしでループ再生 |
-| 時計 | 24時間／12時間、秒、日付、大きさ、位置 |
+| 時計 | 24時間／12時間、秒、日付、太さ（極細〜極太）、大きさ、位置（初期は右下） |
 | 天気 | [Open-Meteo](https://open-meteo.com/)（無料・登録不要）。地点は地名検索／現在地／緯度・経度。降水確率・風速の表示切り替え |
 | ショートカット | 追加・並べ替え（ドラッグ）・アイコン（自動 or 画像 URL）・1行の数・大きさ・名前・別タブで開く |
 | 配置 | 時計・天気・ショートカットは、画面の 9 か所（左上〜右下）から好きな位置に |
+| 共有 | 設定は Google アカウントで共有（同じアカウントの Chrome すべてに同期）。動画ファイルは端末ごとに保存 |
+| 言語 | 日本語・English・简体中文・한국어（Chrome の言語に自動で合わせるか、設定で選ぶ） |
 
 ## 設定
 
-ツールバーのアイコン、または新しいタブ右下の歯車から開きます。変更はすぐ保存され、開いている新しいタブにもその場で反映されます。
+ツールバーのアイコン、または新しいタブ左下の歯車から開きます。変更はすぐ保存され、開いている新しいタブにもその場で反映されます。
+
+### Google アカウントで共有
+
+「全般」の「設定を Google アカウントで共有する」がオン（初期値）だと、設定を `chrome.storage.sync` に保存します。同じアカウントでログインして同期をオンにしている Chrome すべてで、背景・時計・天気・ショートカットの設定（サーバーの認証の値も含む）がそろいます。
+
+- 動画ファイルそのものは容量の都合で共有しません。各端末が一覧からダウンロードして保存します
+- 現在地と天気のキャッシュは端末ごとです
+- オフにすると、その端末だけの設定になります。オンに戻したとき、アカウントに設定があればそちらを使います
 
 ### YouTube
 
@@ -58,13 +68,19 @@ ffmpeg -i input.mov -an -vf "scale=-2:1080,fps=30" -c:v libx264 -crf 26 -preset 
 ```
 extension/
   manifest.json              … 拡張全体の設定。バージョンはここ
-  src/common.js              … 設定の初期値・読み書き、URL の読み取り
+  _locales/<言語>/messages.json … 画面の文言（tools/locales.py から作る）
+  src/common.js              … 設定の初期値・読み書き（sync／local、分割保存）、URL の読み取り
+  src/i18n.js                … 表示の言語の切り替え
   src/background.js          … YouTube 埋め込み用のヘッダー設定、インストール時に設定画面を開く
   newtab/newtab.html, .css   … 新しいタブ
   newtab/background-video.js … 背景の動画（YouTube／サーバー＋キャッシュ）
   newtab/widgets.js          … 時計・天気・ショートカット
   options/                   … 設定画面
 ```
+
+## 文言を直す・言語を足す
+
+`tools/locales.py` の表を直して `python3 tools/locales.py` を実行すると、`extension/_locales/` の JSON が作り直されます。言語を足すときは `LANGS` と各行に列を足し、`extension/src/i18n.js` の `LNT_LANGS`・`LNT_TAGS` にも足します。
 
 ## 更新のしかた
 
@@ -90,7 +106,7 @@ version が上がっていれば GitHub Actions（`.github/workflows/release.yml
 | 権限 | 使い道 |
 |---|---|
 | 新しいタブの置き換え | 新しいタブをこの拡張のページにする |
-| `storage`, `unlimitedStorage` | 設定と、サーバーから落とした動画をこの端末に保存する |
+| `storage`, `unlimitedStorage` | 設定（Google アカウントで同期）と、サーバーから落とした動画（この端末だけ）を保存する |
 | `favicon` | ショートカットのアイコンを Chrome から取る（外部に問い合わせない） |
 | `declarativeNetRequestWithHostAccess` + `youtube-nocookie.com` | YouTube の埋め込みは Referer がないと再生できない（エラー153）ため、この拡張が開く埋め込みにだけ Referer（`https://nk7.jp/`）を付ける |
 | `api.open-meteo.com`, `geocoding-api.open-meteo.com` | 天気と地名検索 |
@@ -100,7 +116,7 @@ version が上がっていれば GitHub Actions（`.github/workflows/release.yml
 
 プライバシーポリシー：https://nk7.jp/policy/privacy/loopnewtab/ （利用規約：https://nk7.jp/policy/app-terms/）
 
-この拡張機能は、利用者のデータを集めたり販売したりしません。通信するのは、設定した YouTube の動画、設定したサーバー、天気（Open-Meteo に地点の緯度・経度だけ）です。設定・現在地・動画はこの端末の中だけに保存します。
+この拡張機能は、利用者のデータを集めたり販売したりしません。通信するのは、設定した YouTube の動画、設定したサーバー、天気（Open-Meteo に地点の緯度・経度だけ）です。設定は Chrome の同期（Google アカウント）に、現在地と動画はこの端末の中だけに保存します。
 
 ## ライセンス
 

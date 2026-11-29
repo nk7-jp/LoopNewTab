@@ -2,12 +2,15 @@
 'use strict';
 
 const LNT_POSITIONS = [
-	['top-left', '左上'], ['top-center', '上'], ['top-right', '右上'],
-	['middle-left', '左'], ['center', '中央'], ['middle-right', '右'],
-	['bottom-left', '左下'], ['bottom-center', '下'], ['bottom-right', '右下'],
+	'top-left', 'top-center', 'top-right',
+	'middle-left', 'center', 'middle-right',
+	'bottom-left', 'bottom-center', 'bottom-right',
 ];
 
 const LNT_DEFAULTS = {
+	general: {
+		lang: 'auto', // auto | en | ja | zh_CN | ko
+	},
 	bg: {
 		mode: 'none', // none | youtube | server
 		dim: 25, // 背景を暗くする（%）
@@ -29,8 +32,9 @@ const LNT_DEFAULTS = {
 		h24: true,
 		seconds: false,
 		date: true,
-		pos: 'center',
+		pos: 'bottom-right',
 		size: 96,
+		weight: 300,
 	},
 	weather: {
 		show: true,
@@ -75,15 +79,75 @@ function lntMerge(base, over) {
 	return over === undefined || typeof over !== typeof base ? base : over;
 }
 
+// ---------- 保存先 ----------
+// 設定は Google アカウント（chrome.storage.sync）で共有する。共有をオフにした端末は local。
+// sync は1項目 8KB までなので、JSON を細かく分けて cfg_0, cfg_1 … に入れる。
+const LNT_CHUNK = 2000; // 文字数（日本語でも 8KB に収まるように小さめ）
+
+async function lntArea() {
+	const { syncOff } = await chrome.storage.local.get('syncOff');
+	return syncOff ? 'local' : 'sync';
+}
+
+async function lntReadFrom(area) {
+	const all = await chrome.storage[area].get(null);
+	const n = all.cfg_count | 0;
+	if (!n) return null;
+	let s = '';
+	for (let i = 0; i < n; i++) s += all['cfg_' + i] || '';
+	try { return JSON.parse(s); } catch (_) { return null; }
+}
+
+async function lntWriteTo(area, settings) {
+	const str = JSON.stringify(settings);
+	const n = Math.max(1, Math.ceil(str.length / LNT_CHUNK));
+	const { cfg_count: old = 0 } = await chrome.storage[area].get('cfg_count');
+	const obj = { cfg_count: n };
+	for (let i = 0; i < n; i++) obj['cfg_' + i] = str.slice(i * LNT_CHUNK, (i + 1) * LNT_CHUNK);
+	await chrome.storage[area].set(obj);
+	const stale = [];
+	for (let i = n; i < old; i++) stale.push('cfg_' + i);
+	if (stale.length) await chrome.storage[area].remove(stale);
+}
+
 async function lntLoad() {
-	const { settings } = await chrome.storage.local.get('settings');
-	return lntMerge(LNT_DEFAULTS, settings || {});
+	const area = await lntArea();
+	let raw = await lntReadFrom(area);
+	if (!raw) {
+		// 0.1.0 は local の settings に1つで入れていたので、引っ越す
+		const { settings } = await chrome.storage.local.get('settings');
+		if (settings) {
+			raw = settings;
+			await lntWriteTo(area, lntMerge(LNT_DEFAULTS, raw));
+			await chrome.storage.local.remove('settings');
+		}
+	}
+	return lntMerge(LNT_DEFAULTS, raw || {});
 }
 
 async function lntSave(settings) {
-	await chrome.storage.local.set({ settings });
+	await lntWriteTo(await lntArea(), settings);
 }
 
+// 共有のオン・オフ。オンにしたとき、アカウントにもう設定があればそちらを使う
+async function lntSetSync(on, current) {
+	if (on) {
+		await chrome.storage.local.remove('syncOff');
+		const remote = await lntReadFrom('sync');
+		if (remote) return lntMerge(LNT_DEFAULTS, remote);
+		await lntWriteTo('sync', current);
+		return current;
+	}
+	await chrome.storage.local.set({ syncOff: true });
+	await lntWriteTo('local', current);
+	return current;
+}
+
+function lntIsCfgChange(changes) {
+	return Object.keys(changes).some((k) => k.startsWith('cfg_') || k === 'syncOff');
+}
+
+// ---------- URL の読み取り ----------
 // YouTube の URL からプレイリストIDと動画IDを取り出す
 function lntParseYouTube(text) {
 	const out = { list: '', videos: [] };

@@ -6,6 +6,7 @@ function lntClock(cfg) {
 	const el = document.createElement('div');
 	el.className = 'clock shadow';
 	el.style.setProperty('--clock-size', Math.max(24, Math.min(240, cfg.size | 0)) + 'px');
+	el.style.setProperty('--clock-weight', Math.max(100, Math.min(900, cfg.weight | 0)));
 	const time = document.createElement('div');
 	time.className = 'time';
 	const date = document.createElement('div');
@@ -19,11 +20,12 @@ function lntClock(cfg) {
 		const d = new Date();
 		let h = d.getHours();
 		time.textContent = '';
+		let ap = null;
 		if (!cfg.h24) {
-			const ap = document.createElement('span');
-			ap.className = 'ampm';
-			ap.textContent = h < 12 ? '午前' : '午後';
-			time.append(ap);
+			ap = document.createElement('span');
+			ap.className = 'ampm' + (LNT_LANG === 'en' ? ' after' : '');
+			ap.textContent = t(h < 12 ? 'am' : 'pm');
+			if (LNT_LANG !== 'en') time.append(ap);
 			h = h % 12 || 12;
 		}
 		time.append(`${cfg.h24 ? pad(h) : h}:${pad(d.getMinutes())}`);
@@ -33,7 +35,8 @@ function lntClock(cfg) {
 			s.textContent = pad(d.getSeconds());
 			time.append(s);
 		}
-		if (cfg.date) date.textContent = d.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
+		if (ap && LNT_LANG === 'en') time.append(ap);
+		if (cfg.date) date.textContent = d.toLocaleDateString(lntLocaleTag(), { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
 		timer = setTimeout(tick, cfg.seconds ? 1000 - d.getMilliseconds() : 60000 - d.getSeconds() * 1000 - d.getMilliseconds());
 	};
 	tick();
@@ -42,13 +45,12 @@ function lntClock(cfg) {
 
 // ---------- 天気（Open-Meteo） ----------
 const LNT_WMO = {
-	0: ['☀️', '快晴'], 1: ['🌤️', '晴れ'], 2: ['⛅', '晴れ時々くもり'], 3: ['☁️', 'くもり'],
-	45: ['🌫️', '霧'], 48: ['🌫️', '霧（着氷）'],
-	51: ['🌦️', '弱い霧雨'], 53: ['🌦️', '霧雨'], 55: ['🌦️', '強い霧雨'], 56: ['🌧️', '着氷性の霧雨'], 57: ['🌧️', '着氷性の霧雨'],
-	61: ['🌧️', '小雨'], 63: ['🌧️', '雨'], 65: ['🌧️', '大雨'], 66: ['🌧️', '着氷性の雨'], 67: ['🌧️', '着氷性の雨'],
-	71: ['🌨️', '小雪'], 73: ['🌨️', '雪'], 75: ['❄️', '大雪'], 77: ['🌨️', '霧雪'],
-	80: ['🌦️', 'にわか雨'], 81: ['🌧️', 'にわか雨'], 82: ['⛈️', '激しいにわか雨'], 85: ['🌨️', 'にわか雪'], 86: ['❄️', '強いにわか雪'],
-	95: ['⛈️', '雷雨'], 96: ['⛈️', '雷雨（ひょう）'], 99: ['⛈️', '激しい雷雨（ひょう）'],
+	0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️', 45: '🌫️', 48: '🌫️',
+	51: '🌦️', 53: '🌦️', 55: '🌦️', 56: '🌧️', 57: '🌧️',
+	61: '🌧️', 63: '🌧️', 65: '🌧️', 66: '🌧️', 67: '🌧️',
+	71: '🌨️', 73: '🌨️', 75: '❄️', 77: '🌨️',
+	80: '🌦️', 81: '🌧️', 82: '⛈️', 85: '🌨️', 86: '❄️',
+	95: '⛈️', 96: '⛈️', 99: '⛈️',
 };
 
 async function lntWeatherPlace(cfg) {
@@ -59,14 +61,14 @@ async function lntWeatherPlace(cfg) {
 	}
 	// 現在地：1時間以内に取れた位置があればそれを使う
 	const { geo } = await chrome.storage.local.get('geo');
-	if (geo && Date.now() - geo.at < 3600e3) return { lat: geo.lat, lon: geo.lon, name: '現在地' };
+	if (geo && Date.now() - geo.at < 3600e3) return { lat: geo.lat, lon: geo.lon, name: t('here') };
 	try {
 		const pos = await new Promise((ok, ng) => navigator.geolocation.getCurrentPosition(ok, ng, { timeout: 8000, maximumAge: 3600e3 }));
 		const g = { lat: +pos.coords.latitude.toFixed(3), lon: +pos.coords.longitude.toFixed(3), at: Date.now() };
 		await chrome.storage.local.set({ geo: g });
-		return { lat: g.lat, lon: g.lon, name: '現在地' };
+		return { lat: g.lat, lon: g.lon, name: t('here') };
 	} catch (_) {
-		return geo ? { lat: geo.lat, lon: geo.lon, name: '現在地' } : null;
+		return geo ? { lat: geo.lat, lon: geo.lon, name: t('here') } : null;
 	}
 }
 
@@ -90,8 +92,8 @@ function lntWeather(cfg) {
 	const el = document.createElement('div');
 	el.className = 'weather shadow msg';
 	el.style.setProperty('--weather-scale', Math.max(50, Math.min(250, cfg.size | 0)) / 100);
-	el.title = '天気：Open-Meteo.com';
-	el.textContent = '天気を読み込み中…';
+	el.title = t('wSource');
+	el.textContent = t('wLoading');
 	let alive = true;
 	let timer = 0;
 
@@ -99,12 +101,13 @@ function lntWeather(cfg) {
 		try {
 			const place = await lntWeatherPlace(cfg);
 			if (!alive) return;
-			if (!place) { el.textContent = '天気の地点が未設定です（設定から選べます）'; return; }
+			if (!place) { el.textContent = t('wNoPlace'); return; }
 			const d = await lntWeatherData(place.lat, place.lon);
 			if (!alive) return;
 			const c = d.current || {};
 			const day = d.daily || {};
-			const [icon, label] = LNT_WMO[c.weather_code] || ['🌡️', ''];
+			const icon = LNT_WMO[c.weather_code] || '🌡️';
+			const label = LNT_WMO[c.weather_code] ? t('wmo' + c.weather_code) : '';
 			const night = c.is_day === 0 && (c.weather_code === 0 || c.weather_code === 1);
 			el.className = 'weather shadow';
 			el.textContent = '';
@@ -127,14 +130,14 @@ function lntWeather(cfg) {
 			const parts = [];
 			if (day.temperature_2m_max) parts.push(`${Math.round(day.temperature_2m_max[0])}° / ${Math.round(day.temperature_2m_min[0])}°`);
 			if (cfg.rain && day.precipitation_probability_max && day.precipitation_probability_max[0] != null) parts.push(`☂ ${day.precipitation_probability_max[0]}%`);
-			if (cfg.wind && c.wind_speed_10m != null) parts.push(`風 ${c.wind_speed_10m.toFixed(1)}m/s`);
+			if (cfg.wind && c.wind_speed_10m != null) parts.push(t('wWindFmt', c.wind_speed_10m.toFixed(1)));
 			const l2 = document.createElement('div');
-			l2.textContent = parts.join('　');
+			l2.textContent = parts.join('  ');
 			sub.append(l1, l2);
 			el.append(ic, tp, sub);
 		} catch (e) {
 			console.warn('LoopNewTab: weather', e);
-			if (alive) { el.className = 'weather shadow msg'; el.textContent = '天気を取得できませんでした'; }
+			if (alive) { el.className = 'weather shadow msg'; el.textContent = t('wFail'); }
 		}
 		if (alive) timer = setTimeout(load, 30 * 60e3);
 	};

@@ -1,0 +1,509 @@
+{
+	"extName": {
+		"message": "LoopNewTab - 视频背景、时钟、天气和快捷方式"
+	},
+	"extDesc": {
+		"message": "在新标签页背景循环播放 YouTube 播放列表或你自己服务器上的视频，并可自由放置时钟、天气和快捷方式。"
+	},
+	"actionTitle": {
+		"message": "LoopNewTab 设置"
+	},
+	"newTab": {
+		"message": "新标签页"
+	},
+	"settings": {
+		"message": "设置"
+	},
+	"am": {
+		"message": "上午"
+	},
+	"pm": {
+		"message": "下午"
+	},
+	"ytBadUrl": {
+		"message": "无法识别 YouTube 网址（请检查设置）"
+	},
+	"ytError": {
+		"message": "无法播放此 YouTube 视频（可能禁止嵌入）"
+	},
+	"srvNoUrl": {
+		"message": "尚未设置视频列表网址"
+	},
+	"srvListFail": {
+		"message": "无法读取视频列表（请检查网址、访问权限和认证）"
+	},
+	"srvEmpty": {
+		"message": "视频列表为空"
+	},
+	"srvPlayFail": {
+		"message": "无法播放视频"
+	},
+	"srvAuthFail": {
+		"message": "无法读取视频（请检查认证）"
+	},
+	"wLoading": {
+		"message": "正在加载天气…"
+	},
+	"wNoPlace": {
+		"message": "尚未设置天气地点（可在设置中选择）"
+	},
+	"wFail": {
+		"message": "无法获取天气"
+	},
+	"wSource": {
+		"message": "天气：Open-Meteo.com"
+	},
+	"wWindFmt": {
+		"message": "风 $1 m/s"
+	},
+	"here": {
+		"message": "当前位置"
+	},
+	"wmo0": {
+		"message": "晴朗"
+	},
+	"wmo1": {
+		"message": "大致晴朗"
+	},
+	"wmo2": {
+		"message": "局部多云"
+	},
+	"wmo3": {
+		"message": "阴"
+	},
+	"wmo45": {
+		"message": "雾"
+	},
+	"wmo48": {
+		"message": "冻雾"
+	},
+	"wmo51": {
+		"message": "小毛毛雨"
+	},
+	"wmo53": {
+		"message": "毛毛雨"
+	},
+	"wmo55": {
+		"message": "大毛毛雨"
+	},
+	"wmo56": {
+		"message": "冻毛毛雨"
+	},
+	"wmo57": {
+		"message": "强冻毛毛雨"
+	},
+	"wmo61": {
+		"message": "小雨"
+	},
+	"wmo63": {
+		"message": "中雨"
+	},
+	"wmo65": {
+		"message": "大雨"
+	},
+	"wmo66": {
+		"message": "冻雨"
+	},
+	"wmo67": {
+		"message": "强冻雨"
+	},
+	"wmo71": {
+		"message": "小雪"
+	},
+	"wmo73": {
+		"message": "中雪"
+	},
+	"wmo75": {
+		"message": "大雪"
+	},
+	"wmo77": {
+		"message": "米雪"
+	},
+	"wmo80": {
+		"message": "小阵雨"
+	},
+	"wmo81": {
+		"message": "阵雨"
+	},
+	"wmo82": {
+		"message": "强阵雨"
+	},
+	"wmo85": {
+		"message": "阵雪"
+	},
+	"wmo86": {
+		"message": "强阵雪"
+	},
+	"wmo95": {
+		"message": "雷暴"
+	},
+	"wmo96": {
+		"message": "雷暴伴冰雹"
+	},
+	"wmo99": {
+		"message": "强雷暴伴冰雹"
+	},
+	"optTitle": {
+		"message": "LoopNewTab 设置"
+	},
+	"openNewTab": {
+		"message": "打开新标签页查看"
+	},
+	"navGeneral": {
+		"message": "常规"
+	},
+	"navBg": {
+		"message": "背景"
+	},
+	"navClock": {
+		"message": "时钟"
+	},
+	"navWeather": {
+		"message": "天气"
+	},
+	"navShortcuts": {
+		"message": "快捷方式"
+	},
+	"saving": {
+		"message": "正在保存…"
+	},
+	"saved": {
+		"message": "已保存"
+	},
+	"saveFail": {
+		"message": "无法保存：$1"
+	},
+	"loaded": {
+		"message": "已导入"
+	},
+	"size": {
+		"message": "大小"
+	},
+	"position": {
+		"message": "位置"
+	},
+	"privacy": {
+		"message": "隐私政策"
+	},
+	"changelog": {
+		"message": "更新记录"
+	},
+	"posTopLeft": {
+		"message": "左上"
+	},
+	"posTopCenter": {
+		"message": "上"
+	},
+	"posTopRight": {
+		"message": "右上"
+	},
+	"posMiddleLeft": {
+		"message": "左"
+	},
+	"posCenter": {
+		"message": "中间"
+	},
+	"posMiddleRight": {
+		"message": "右"
+	},
+	"posBottomLeft": {
+		"message": "左下"
+	},
+	"posBottomCenter": {
+		"message": "下"
+	},
+	"posBottomRight": {
+		"message": "右下"
+	},
+	"genLang": {
+		"message": "显示语言"
+	},
+	"langAuto": {
+		"message": "自动（Chrome 语言）"
+	},
+	"genSync": {
+		"message": "通过 Google 账号同步设置"
+	},
+	"genSyncHelp": {
+		"message": "背景、时钟、天气和快捷方式的设置（包括服务器认证值）会同步到登录同一账号并开启同步的所有 Chrome。视频文件本身不同步，由各设备分别下载保存。"
+	},
+	"syncOnLoaded": {
+		"message": "已载入账号中保存的设置"
+	},
+	"export": {
+		"message": "将设置导出为文件"
+	},
+	"import": {
+		"message": "从文件导入"
+	},
+	"reset": {
+		"message": "恢复默认设置"
+	},
+	"resetConfirm": {
+		"message": "要将所有设置恢复为默认值吗？"
+	},
+	"importFail": {
+		"message": "无法导入：$1"
+	},
+	"exportNote": {
+		"message": "导出的文件不包含服务器认证值。"
+	},
+	"bgMode": {
+		"message": "背景内容"
+	},
+	"bgNone": {
+		"message": "无（仅颜色）"
+	},
+	"bgYouTube": {
+		"message": "YouTube"
+	},
+	"bgServer": {
+		"message": "我服务器上的视频"
+	},
+	"ytSource": {
+		"message": "播放列表或视频网址"
+	},
+	"ytSourcePh": {
+		"message": "https://www.youtube.com/playlist?list=PL… 或每行一个视频网址"
+	},
+	"ytSourceHelp": {
+		"message": "填入播放列表网址后，会按顺序（或随机）播放其中的视频。也可以每行填一个视频网址。静音播放。"
+	},
+	"ytShuffle": {
+		"message": "随机播放"
+	},
+	"ytNote": {
+		"message": "使用 YouTube 嵌入式播放器播放。可能会出现广告，禁止嵌入的视频无法播放。角落会显示当前视频的链接。"
+	},
+	"srvList": {
+		"message": "视频列表（JSON）网址"
+	},
+	"srvListHelp": {
+		"message": "格式：<code>[\"a.mp4\", \"b.mp4\"]</code> 或 <code>{\"videos\": [{\"url\": \"a.mp4\"}]}</code>。相对路径以 JSON 所在位置为准。推荐 MP4（H.264）或 WebM。"
+	},
+	"srvGrant": {
+		"message": "允许访问此服务器"
+	},
+	"srvTest": {
+		"message": "测试读取列表"
+	},
+	"srvAuth": {
+		"message": "认证（可选）"
+	},
+	"srvAuthPh": {
+		"message": "例如：Bearer xxxxx / Basic dXNlcjpwYXNz"
+	},
+	"srvAuthHelp": {
+		"message": "读取列表和视频时作为 <code>Authorization</code> 请求头发送。"
+	},
+	"srvCacheMax": {
+		"message": "在此设备上保存的视频数"
+	},
+	"unitVideos": {
+		"message": "个"
+	},
+	"srvRefresh": {
+		"message": "重新读取列表间隔"
+	},
+	"unitHours": {
+		"message": "小时"
+	},
+	"srvNext": {
+		"message": "一个视频结束后切换到下一个（关闭则循环一个视频）"
+	},
+	"srvClear": {
+		"message": "删除已保存的视频"
+	},
+	"srvNote": {
+		"message": "每次打开新标签页，会从已保存的视频中随机播放一个。视频每次只添加一个（间隔至少 10 分钟），不会每次都重新下载。"
+	},
+	"needUrl": {
+		"message": "请先输入网址"
+	},
+	"granted": {
+		"message": "✓ 已允许 $1"
+	},
+	"notGranted": {
+		"message": "尚未允许 $1"
+	},
+	"loading": {
+		"message": "正在读取…"
+	},
+	"foundVideos": {
+		"message": "✓ 找到 $1 个视频"
+	},
+	"zeroVideos": {
+		"message": "列表已读取，但没有视频（请检查 JSON 格式）"
+	},
+	"readFail": {
+		"message": "无法读取：$1"
+	},
+	"grantFirst": {
+		"message": "（请先允许访问）"
+	},
+	"cacheNow": {
+		"message": "已保存 $1 个"
+	},
+	"cacheMB": {
+		"message": "（约 $1 MB）"
+	},
+	"bgDim": {
+		"message": "背景变暗"
+	},
+	"bgColor": {
+		"message": "背景颜色（无视频时）"
+	},
+	"clockShow": {
+		"message": "显示时钟"
+	},
+	"clock24": {
+		"message": "24 小时制"
+	},
+	"clockSec": {
+		"message": "显示秒"
+	},
+	"clockDate": {
+		"message": "显示日期"
+	},
+	"clockWeight": {
+		"message": "粗细"
+	},
+	"wt100": {
+		"message": "极细"
+	},
+	"wt200": {
+		"message": "特细"
+	},
+	"wt300": {
+		"message": "细"
+	},
+	"wt400": {
+		"message": "常规"
+	},
+	"wt500": {
+		"message": "中等"
+	},
+	"wt600": {
+		"message": "半粗"
+	},
+	"wt700": {
+		"message": "粗"
+	},
+	"wt800": {
+		"message": "特粗"
+	},
+	"clockWeightHelp": {
+		"message": "可用的粗细取决于电脑上安装的字体。"
+	},
+	"weatherShow": {
+		"message": "显示天气"
+	},
+	"wPlace": {
+		"message": "地点"
+	},
+	"wByName": {
+		"message": "按地名选择"
+	},
+	"wLatLon": {
+		"message": "经纬度"
+	},
+	"wSearchPh": {
+		"message": "例如：东京、大阪、上海"
+	},
+	"wSearch": {
+		"message": "搜索"
+	},
+	"wNow": {
+		"message": "当前："
+	},
+	"wUnset": {
+		"message": "未设置"
+	},
+	"wSearching": {
+		"message": "正在搜索…"
+	},
+	"wNotFound": {
+		"message": "未找到。请尝试其他写法或城市名。"
+	},
+	"wSearchFail": {
+		"message": "搜索失败：$1"
+	},
+	"wGetGeo": {
+		"message": "获取当前位置"
+	},
+	"wGeoHelp": {
+		"message": "位置每小时更新一次。如果 Chrome 询问位置权限，请选择“允许”。"
+	},
+	"geoLast": {
+		"message": "上次位置：$1（$2）"
+	},
+	"geoNone": {
+		"message": "尚未获取"
+	},
+	"geoGetting": {
+		"message": "正在获取…"
+	},
+	"geoFail": {
+		"message": "无法获取：$1"
+	},
+	"geoDenied": {
+		"message": "未允许位置权限"
+	},
+	"wLat": {
+		"message": "纬度"
+	},
+	"wLon": {
+		"message": "经度"
+	},
+	"wRain": {
+		"message": "显示降水概率"
+	},
+	"wWind": {
+		"message": "显示风速"
+	},
+	"wNote": {
+		"message": "天气每 30 分钟从 <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> 获取（只发送经纬度）。"
+	},
+	"scShow": {
+		"message": "显示快捷方式"
+	},
+	"scAdd": {
+		"message": "+ 添加"
+	},
+	"scHelp": {
+		"message": "拖动左侧手柄可调整顺序。图标留空则自动使用网站图标。"
+	},
+	"scName": {
+		"message": "名称"
+	},
+	"scIconPh": {
+		"message": "图标图片网址（可选）"
+	},
+	"scDrag": {
+		"message": "拖动以调整顺序"
+	},
+	"scUp": {
+		"message": "上移"
+	},
+	"scDown": {
+		"message": "下移"
+	},
+	"scDelete": {
+		"message": "删除"
+	},
+	"scCols": {
+		"message": "每行数量"
+	},
+	"unitItems": {
+		"message": "个"
+	},
+	"scSize": {
+		"message": "图标大小"
+	},
+	"scLabels": {
+		"message": "显示名称"
+	},
+	"scNewTab": {
+		"message": "在新标签页中打开"
+	}
+}

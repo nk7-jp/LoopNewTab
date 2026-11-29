@@ -1,0 +1,509 @@
+{
+	"extName": {
+		"message": "LoopNewTab - Video Background, Clock, Weather & Shortcuts"
+	},
+	"extDesc": {
+		"message": "Loop YouTube playlists or videos from your own server behind your new tab, plus a clock, weather and shortcuts anywhere."
+	},
+	"actionTitle": {
+		"message": "LoopNewTab settings"
+	},
+	"newTab": {
+		"message": "New Tab"
+	},
+	"settings": {
+		"message": "Settings"
+	},
+	"am": {
+		"message": "AM"
+	},
+	"pm": {
+		"message": "PM"
+	},
+	"ytBadUrl": {
+		"message": "Could not read the YouTube URL (check the settings)"
+	},
+	"ytError": {
+		"message": "This YouTube video cannot be played (embedding may be disabled)"
+	},
+	"srvNoUrl": {
+		"message": "Video list URL is not set"
+	},
+	"srvListFail": {
+		"message": "Could not load the video list (check URL, access and auth)"
+	},
+	"srvEmpty": {
+		"message": "The video list is empty"
+	},
+	"srvPlayFail": {
+		"message": "Could not play the video"
+	},
+	"srvAuthFail": {
+		"message": "Could not load the video (check auth)"
+	},
+	"wLoading": {
+		"message": "Loading weather…"
+	},
+	"wNoPlace": {
+		"message": "Weather location is not set (choose it in settings)"
+	},
+	"wFail": {
+		"message": "Could not get the weather"
+	},
+	"wSource": {
+		"message": "Weather: Open-Meteo.com"
+	},
+	"wWindFmt": {
+		"message": "Wind $1 m/s"
+	},
+	"here": {
+		"message": "Current location"
+	},
+	"wmo0": {
+		"message": "Clear"
+	},
+	"wmo1": {
+		"message": "Mostly clear"
+	},
+	"wmo2": {
+		"message": "Partly cloudy"
+	},
+	"wmo3": {
+		"message": "Overcast"
+	},
+	"wmo45": {
+		"message": "Fog"
+	},
+	"wmo48": {
+		"message": "Rime fog"
+	},
+	"wmo51": {
+		"message": "Light drizzle"
+	},
+	"wmo53": {
+		"message": "Drizzle"
+	},
+	"wmo55": {
+		"message": "Dense drizzle"
+	},
+	"wmo56": {
+		"message": "Freezing drizzle"
+	},
+	"wmo57": {
+		"message": "Heavy freezing drizzle"
+	},
+	"wmo61": {
+		"message": "Light rain"
+	},
+	"wmo63": {
+		"message": "Rain"
+	},
+	"wmo65": {
+		"message": "Heavy rain"
+	},
+	"wmo66": {
+		"message": "Freezing rain"
+	},
+	"wmo67": {
+		"message": "Heavy freezing rain"
+	},
+	"wmo71": {
+		"message": "Light snow"
+	},
+	"wmo73": {
+		"message": "Snow"
+	},
+	"wmo75": {
+		"message": "Heavy snow"
+	},
+	"wmo77": {
+		"message": "Snow grains"
+	},
+	"wmo80": {
+		"message": "Light showers"
+	},
+	"wmo81": {
+		"message": "Showers"
+	},
+	"wmo82": {
+		"message": "Violent showers"
+	},
+	"wmo85": {
+		"message": "Snow showers"
+	},
+	"wmo86": {
+		"message": "Heavy snow showers"
+	},
+	"wmo95": {
+		"message": "Thunderstorm"
+	},
+	"wmo96": {
+		"message": "Thunderstorm with hail"
+	},
+	"wmo99": {
+		"message": "Severe thunderstorm with hail"
+	},
+	"optTitle": {
+		"message": "LoopNewTab Settings"
+	},
+	"openNewTab": {
+		"message": "Open a new tab to check"
+	},
+	"navGeneral": {
+		"message": "General"
+	},
+	"navBg": {
+		"message": "Background"
+	},
+	"navClock": {
+		"message": "Clock"
+	},
+	"navWeather": {
+		"message": "Weather"
+	},
+	"navShortcuts": {
+		"message": "Shortcuts"
+	},
+	"saving": {
+		"message": "Saving…"
+	},
+	"saved": {
+		"message": "Saved"
+	},
+	"saveFail": {
+		"message": "Could not save: $1"
+	},
+	"loaded": {
+		"message": "Imported"
+	},
+	"size": {
+		"message": "Size"
+	},
+	"position": {
+		"message": "Position"
+	},
+	"privacy": {
+		"message": "Privacy policy"
+	},
+	"changelog": {
+		"message": "Changelog"
+	},
+	"posTopLeft": {
+		"message": "Top left"
+	},
+	"posTopCenter": {
+		"message": "Top"
+	},
+	"posTopRight": {
+		"message": "Top right"
+	},
+	"posMiddleLeft": {
+		"message": "Left"
+	},
+	"posCenter": {
+		"message": "Center"
+	},
+	"posMiddleRight": {
+		"message": "Right"
+	},
+	"posBottomLeft": {
+		"message": "Bottom left"
+	},
+	"posBottomCenter": {
+		"message": "Bottom"
+	},
+	"posBottomRight": {
+		"message": "Bottom right"
+	},
+	"genLang": {
+		"message": "Language"
+	},
+	"langAuto": {
+		"message": "Automatic (Chrome language)"
+	},
+	"genSync": {
+		"message": "Share settings with your Google account"
+	},
+	"genSyncHelp": {
+		"message": "Background, clock, weather and shortcut settings (including the server auth value) are synced to every Chrome signed in to the same account with sync on. Video files themselves are not synced; each device downloads and stores them."
+	},
+	"syncOnLoaded": {
+		"message": "Loaded the settings saved in your account"
+	},
+	"export": {
+		"message": "Export settings to a file"
+	},
+	"import": {
+		"message": "Import from a file"
+	},
+	"reset": {
+		"message": "Reset to defaults"
+	},
+	"resetConfirm": {
+		"message": "Reset all settings to their defaults?"
+	},
+	"importFail": {
+		"message": "Could not import: $1"
+	},
+	"exportNote": {
+		"message": "The exported file does not include the server auth value."
+	},
+	"bgMode": {
+		"message": "Background"
+	},
+	"bgNone": {
+		"message": "None (color only)"
+	},
+	"bgYouTube": {
+		"message": "YouTube"
+	},
+	"bgServer": {
+		"message": "Videos on my server"
+	},
+	"ytSource": {
+		"message": "Playlist or video URL"
+	},
+	"ytSourcePh": {
+		"message": "https://www.youtube.com/playlist?list=PL… or one video URL per line"
+	},
+	"ytSourceHelp": {
+		"message": "With a playlist URL, its videos play in order (or shuffled). You can also list several video URLs. Sound is muted."
+	},
+	"ytShuffle": {
+		"message": "Shuffle"
+	},
+	"ytNote": {
+		"message": "Videos play in the YouTube embedded player. Ads may play, and videos that disallow embedding cannot be played. A link to the current video appears in the corner."
+	},
+	"srvList": {
+		"message": "Video list (JSON) URL"
+	},
+	"srvListHelp": {
+		"message": "Format: <code>[\"a.mp4\", \"b.mp4\"]</code> or <code>{\"videos\": [{\"url\": \"a.mp4\"}]}</code>. Relative paths are resolved from the JSON location. MP4 (H.264) or WebM is recommended."
+	},
+	"srvGrant": {
+		"message": "Allow access to this server"
+	},
+	"srvTest": {
+		"message": "Test the list"
+	},
+	"srvAuth": {
+		"message": "Authentication (optional)"
+	},
+	"srvAuthPh": {
+		"message": "e.g. Bearer xxxxx / Basic dXNlcjpwYXNz"
+	},
+	"srvAuthHelp": {
+		"message": "Sent as the <code>Authorization</code> header when loading the list and videos."
+	},
+	"srvCacheMax": {
+		"message": "Videos stored on this device"
+	},
+	"unitVideos": {
+		"message": "videos"
+	},
+	"srvRefresh": {
+		"message": "Reload the list every"
+	},
+	"unitHours": {
+		"message": "hours"
+	},
+	"srvNext": {
+		"message": "Switch to the next video when one ends (off = loop one video)"
+	},
+	"srvClear": {
+		"message": "Delete stored videos"
+	},
+	"srvNote": {
+		"message": "Each new tab plays a random stored video. Videos are added one at a time (at least 10 minutes apart), so nothing is downloaded on every tab."
+	},
+	"needUrl": {
+		"message": "Enter the URL first"
+	},
+	"granted": {
+		"message": "✓ $1 is allowed"
+	},
+	"notGranted": {
+		"message": "$1 is not allowed yet"
+	},
+	"loading": {
+		"message": "Loading…"
+	},
+	"foundVideos": {
+		"message": "✓ Found $1 videos"
+	},
+	"zeroVideos": {
+		"message": "The list loaded but has no videos (check the JSON format)"
+	},
+	"readFail": {
+		"message": "Could not load: $1"
+	},
+	"grantFirst": {
+		"message": " (allow access first)"
+	},
+	"cacheNow": {
+		"message": "$1 stored"
+	},
+	"cacheMB": {
+		"message": " (about $1 MB)"
+	},
+	"bgDim": {
+		"message": "Darken background"
+	},
+	"bgColor": {
+		"message": "Background color (without video)"
+	},
+	"clockShow": {
+		"message": "Show clock"
+	},
+	"clock24": {
+		"message": "24-hour"
+	},
+	"clockSec": {
+		"message": "Show seconds"
+	},
+	"clockDate": {
+		"message": "Show date"
+	},
+	"clockWeight": {
+		"message": "Weight"
+	},
+	"wt100": {
+		"message": "Thin"
+	},
+	"wt200": {
+		"message": "Extra light"
+	},
+	"wt300": {
+		"message": "Light"
+	},
+	"wt400": {
+		"message": "Regular"
+	},
+	"wt500": {
+		"message": "Medium"
+	},
+	"wt600": {
+		"message": "Semibold"
+	},
+	"wt700": {
+		"message": "Bold"
+	},
+	"wt800": {
+		"message": "Extra bold"
+	},
+	"clockWeightHelp": {
+		"message": "Available weights depend on the fonts on your computer."
+	},
+	"weatherShow": {
+		"message": "Show weather"
+	},
+	"wPlace": {
+		"message": "Location"
+	},
+	"wByName": {
+		"message": "Search by name"
+	},
+	"wLatLon": {
+		"message": "Latitude / longitude"
+	},
+	"wSearchPh": {
+		"message": "e.g. Tokyo, Osaka, Seoul"
+	},
+	"wSearch": {
+		"message": "Search"
+	},
+	"wNow": {
+		"message": "Now:"
+	},
+	"wUnset": {
+		"message": "Not set"
+	},
+	"wSearching": {
+		"message": "Searching…"
+	},
+	"wNotFound": {
+		"message": "Not found. Try another spelling or a city name."
+	},
+	"wSearchFail": {
+		"message": "Search failed: $1"
+	},
+	"wGetGeo": {
+		"message": "Get my location"
+	},
+	"wGeoHelp": {
+		"message": "The location is refreshed every hour. If Chrome asks for location access, choose Allow."
+	},
+	"geoLast": {
+		"message": "Last location: $1 ($2)"
+	},
+	"geoNone": {
+		"message": "Not yet"
+	},
+	"geoGetting": {
+		"message": "Getting location…"
+	},
+	"geoFail": {
+		"message": "Could not get the location: $1"
+	},
+	"geoDenied": {
+		"message": "location access is not allowed"
+	},
+	"wLat": {
+		"message": "Latitude"
+	},
+	"wLon": {
+		"message": "Longitude"
+	},
+	"wRain": {
+		"message": "Show chance of rain"
+	},
+	"wWind": {
+		"message": "Show wind speed"
+	},
+	"wNote": {
+		"message": "Weather comes from <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> every 30 minutes (only the latitude/longitude is sent)."
+	},
+	"scShow": {
+		"message": "Show shortcuts"
+	},
+	"scAdd": {
+		"message": "+ Add"
+	},
+	"scHelp": {
+		"message": "Drag the handle on the left to reorder. Leave the icon empty to use the site icon."
+	},
+	"scName": {
+		"message": "Name"
+	},
+	"scIconPh": {
+		"message": "Icon image URL (optional)"
+	},
+	"scDrag": {
+		"message": "Drag to reorder"
+	},
+	"scUp": {
+		"message": "Move up"
+	},
+	"scDown": {
+		"message": "Move down"
+	},
+	"scDelete": {
+		"message": "Delete"
+	},
+	"scCols": {
+		"message": "Per row"
+	},
+	"unitItems": {
+		"message": ""
+	},
+	"scSize": {
+		"message": "Icon size"
+	},
+	"scLabels": {
+		"message": "Show names"
+	},
+	"scNewTab": {
+		"message": "Open in a new tab"
+	}
+}

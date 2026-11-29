@@ -3,6 +3,22 @@
 (async () => {
 	const $ = (id) => document.getElementById(id);
 	let s = await lntLoad();
+	await lntI18nInit(s.general.lang);
+	document.title = t('optTitle');
+	lntApplyI18n();
+
+	// 言語の選択肢
+	for (const [v, label] of LNT_LANGS) {
+		const o = document.createElement('option');
+		o.value = v;
+		o.textContent = label;
+		$('lang').append(o);
+	}
+	const POS_KEYS = {
+		'top-left': 'posTopLeft', 'top-center': 'posTopCenter', 'top-right': 'posTopRight',
+		'middle-left': 'posMiddleLeft', center: 'posCenter', 'middle-right': 'posMiddleRight',
+		'bottom-left': 'posBottomLeft', 'bottom-center': 'posBottomCenter', 'bottom-right': 'posBottomRight',
+	};
 
 	const get = (path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), s);
 	const set = (path, v) => {
@@ -15,11 +31,15 @@
 	let saveTimer = 0;
 	const save = () => {
 		clearTimeout(saveTimer);
-		$('saved').textContent = '…';
+		$('saved').textContent = t('saving');
 		saveTimer = setTimeout(async () => {
-			await lntSave(s);
-			$('saved').textContent = '保存しました';
-		}, 300);
+			try {
+				await lntSave(s);
+				$('saved').textContent = t('saved');
+			} catch (e) {
+				$('saved').textContent = t('saveFail', e.message || e);
+			}
+		}, 600);
 	};
 
 	// ---------- data-k の入力欄をつなぐ ----------
@@ -35,6 +55,7 @@
 		for (const p of document.querySelectorAll('[data-pos-k]')) {
 			for (const b of p.children) b.setAttribute('aria-pressed', String(b.dataset.v === get(p.dataset.posK)));
 		}
+		for (const b of $('weights').children) b.setAttribute('aria-pressed', String(+b.dataset.v === s.clock.weight));
 		showHide();
 		placeNow();
 		renderShortcuts();
@@ -59,17 +80,17 @@
 			showHide();
 			if (k === 'bg.server.listUrl') grantState();
 			save();
+			if (k === 'general.lang') relabel();
 		});
 	}
 
 	// 位置を選ぶ 3×3
 	for (const p of document.querySelectorAll('[data-pos-k]')) {
-		for (const [v, label] of LNT_POSITIONS) {
+		for (const v of LNT_POSITIONS) {
 			const b = document.createElement('button');
 			b.type = 'button';
 			b.dataset.v = v;
-			b.title = label;
-			b.setAttribute('aria-label', label);
+			b.dataset.i18nTitle = POS_KEYS[v];
 			b.addEventListener('click', () => {
 				set(p.dataset.posK, v);
 				for (const x of p.children) x.setAttribute('aria-pressed', String(x === b));
@@ -87,35 +108,35 @@
 		const o = listOrigin();
 		if (!o) { $('grantState').textContent = ''; return; }
 		const ok = await chrome.permissions.contains({ origins: [o] });
-		$('grantState').textContent = ok ? `✓ ${o.replace('/*', '')} は許可済み` : `${o.replace('/*', '')} はまだ許可されていません`;
+		$('grantState').textContent = t(ok ? 'granted' : 'notGranted', o.replace('/*', ''));
 	};
 	$('grant').addEventListener('click', async () => {
 		const o = listOrigin();
-		if (!o) { $('grantState').textContent = '先に URL を入れてください'; return; }
+		if (!o) { $('grantState').textContent = t('needUrl'); return; }
 		try { await chrome.permissions.request({ origins: [o] }); } catch (e) { $('grantState').textContent = String(e.message || e); return; }
 		grantState();
 	});
 	$('testList').addEventListener('click', async () => {
 		const url = get('bg.server.listUrl');
-		if (!url) { $('grantState').textContent = '先に URL を入れてください'; return; }
-		$('grantState').textContent = '読み込み中…';
+		if (!url) { $('grantState').textContent = t('needUrl'); return; }
+		$('grantState').textContent = t('loading');
 		try {
 			const auth = get('bg.server.auth');
 			const res = await fetch(url, { headers: auth ? { Authorization: auth } : {}, cache: 'no-cache', credentials: 'omit' });
 			if (!res.ok) throw new Error('HTTP ' + res.status);
 			const urls = lntParseVideoList(await res.json(), res.url || url);
 			await chrome.storage.local.remove('serverList'); // 次に開くタブで読み直す
-			$('grantState').textContent = urls.length ? `✓ 動画 ${urls.length} 本が見つかりました` : '一覧は読めましたが、動画が0本でした（JSON の形を確認）';
+			$('grantState').textContent = urls.length ? t('foundVideos', urls.length) : t('zeroVideos');
 		} catch (e) {
 			const granted = listOrigin() && await chrome.permissions.contains({ origins: [listOrigin()] });
-			$('grantState').textContent = `読めませんでした：${e.message || e}` + (granted ? '' : '（先にアクセスを許可してください）');
+			$('grantState').textContent = t('readFail', e.message || e) + (granted ? '' : t('grantFirst'));
 		}
 	});
 	const cacheState = async () => {
 		try {
 			const n = (await (await caches.open('lnt-videos-v1')).keys()).length;
 			const est = navigator.storage?.estimate ? await navigator.storage.estimate() : null;
-			$('cacheState').textContent = `いま ${n} 本` + (est ? `（約 ${Math.round(est.usage / 1048576)} MB）` : '');
+			$('cacheState').textContent = t('cacheNow', n) + (est ? t('cacheMB', Math.round(est.usage / 1048576)) : '');
 		} catch (_) { $('cacheState').textContent = ''; }
 	};
 	$('clearCache').addEventListener('click', async () => {
@@ -125,26 +146,27 @@
 	});
 
 	// ---------- 天気の地点 ----------
-	const placeNow = () => { $('placeNow').textContent = s.weather.place ? s.weather.place.name : '未設定'; };
+	const placeNow = () => { $('placeNow').textContent = s.weather.place ? s.weather.place.name : t('wUnset'); };
 	const searchPlace = async () => {
 		const q = $('placeQ').value.trim();
 		const list = $('placeList');
 		list.textContent = '';
 		if (!q) return;
-		list.innerHTML = '<li class="state">探しています…</li>';
+		const msgLi = (text) => { list.textContent = ''; const li = document.createElement('li'); li.className = 'state'; li.textContent = text; list.append(li); };
+		msgLi(t('wSearching'));
 		try {
-			const p = new URLSearchParams({ name: q, count: '10', language: 'ja', format: 'json' });
+			const p = new URLSearchParams({ name: q, count: '10', language: LNT_LANG.slice(0, 2), format: 'json' });
 			const res = await fetch('https://geocoding-api.open-meteo.com/v1/search?' + p, { credentials: 'omit' });
 			const data = await res.json();
 			list.textContent = '';
 			const results = data.results || [];
-			if (!results.length) { list.innerHTML = '<li class="state">見つかりませんでした。別の書き方（ひらがな・ローマ字・市の名前）で試してください。</li>'; return; }
+			if (!results.length) { msgLi(t('wNotFound')); return; }
 			for (const r of results) {
 				const li = document.createElement('li');
 				const b = document.createElement('button');
 				b.type = 'button';
-				const area = [r.admin1, r.country].filter(Boolean).join('、');
-				b.textContent = `${r.name}（${area}）`;
+				const area = [r.admin1, r.country].filter(Boolean).join(', ');
+				b.textContent = `${r.name} (${area})`;
 				b.addEventListener('click', () => {
 					s.weather.place = { name: r.name, lat: +r.latitude.toFixed(3), lon: +r.longitude.toFixed(3) };
 					list.textContent = '';
@@ -155,11 +177,7 @@
 				list.append(li);
 			}
 		} catch (e) {
-			list.innerHTML = '';
-			const li = document.createElement('li');
-			li.className = 'state';
-			li.textContent = '探せませんでした：' + (e.message || e);
-			list.append(li);
+			msgLi(t('wSearchFail', e.message || e));
 		}
 	};
 	$('placeSearch').addEventListener('click', searchPlace);
@@ -167,16 +185,16 @@
 
 	const geoShow = async () => {
 		const { geo } = await chrome.storage.local.get('geo');
-		$('geoState').textContent = geo ? `最後に取った位置：${geo.lat}, ${geo.lon}（${new Date(geo.at).toLocaleString('ja-JP')}）` : 'まだ取っていません';
+		$('geoState').textContent = geo ? t('geoLast', `${geo.lat}, ${geo.lon}`, new Date(geo.at).toLocaleString(lntLocaleTag())) : t('geoNone');
 	};
 	$('geoBtn').addEventListener('click', () => {
-		$('geoState').textContent = '取っています…';
+		$('geoState').textContent = t('geoGetting');
 		navigator.geolocation.getCurrentPosition(async (pos) => {
 			await chrome.storage.local.set({ geo: { lat: +pos.coords.latitude.toFixed(3), lon: +pos.coords.longitude.toFixed(3), at: Date.now() } });
 			await chrome.storage.local.remove('weatherCache');
 			geoShow();
 		}, (err) => {
-			$('geoState').textContent = '取れませんでした：' + (err.code === 1 ? '位置情報が許可されていません' : err.message);
+			$('geoState').textContent = t('geoFail', err.code === 1 ? t('geoDenied') : err.message);
 		}, { timeout: 10000 });
 	});
 
@@ -199,7 +217,7 @@
 			const grip = document.createElement('span');
 			grip.className = 'grip';
 			grip.textContent = '⋮⋮';
-			grip.title = 'ドラッグして並べ替え';
+			grip.title = t('scDrag');
 			grip.addEventListener('mousedown', () => { li.draggable = true; });
 			li.addEventListener('dragstart', (e) => { dragFrom = i; li.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; });
 			li.addEventListener('dragend', () => { li.draggable = false; li.classList.remove('drag'); });
@@ -248,11 +266,11 @@
 				return b;
 			};
 			acts.append(
-				btn('↑', '上へ', () => { if (i > 0) { [items[i - 1], items[i]] = [items[i], items[i - 1]]; renderShortcuts(); save(); } }),
-				btn('↓', '下へ', () => { if (i < items.length - 1) { [items[i + 1], items[i]] = [items[i], items[i + 1]]; renderShortcuts(); save(); } }),
-				btn('✕', '消す', () => { items.splice(i, 1); renderShortcuts(); save(); }),
+				btn('↑', t('scUp'), () => { if (i > 0) { [items[i - 1], items[i]] = [items[i], items[i - 1]]; renderShortcuts(); save(); } }),
+				btn('↓', t('scDown'), () => { if (i < items.length - 1) { [items[i + 1], items[i]] = [items[i], items[i + 1]]; renderShortcuts(); save(); } }),
+				btn('✕', t('scDelete'), () => { items.splice(i, 1); renderShortcuts(); save(); }),
 			);
-			li.append(grip, prev, mk('t', 'title', '名前'), mk('u', 'url', 'https://…', 'url'), mk('i', 'icon', 'アイコン画像の URL（任意）', 'url'), acts);
+			li.append(grip, prev, mk('t', 'title', t('scName')), mk('u', 'url', 'https://…', 'url'), mk('i', 'icon', t('scIconPh'), 'url'), acts);
 			ol.append(li);
 		});
 	};
@@ -283,21 +301,70 @@
 			const auth = s.bg.server.auth;
 			s = lntMerge(LNT_DEFAULTS, j.settings || j);
 			if (!s.bg.server.auth) s.bg.server.auth = auth; // 認証は書き出さないので、今の値を残す
+			await relabel();
 			fill();
 			save();
-			$('saved').textContent = '読み込みました';
+			$('saved').textContent = t('loaded');
 		} catch (err) {
-			alert('読み込めませんでした：' + (err.message || err));
+			alert(t('importFail', err.message || err));
 		}
 	});
 	$('reset').addEventListener('click', async () => {
-		if (!confirm('すべての設定を初期状態に戻します。よろしいですか？')) return;
+		if (!confirm(t('resetConfirm'))) return;
 		s = lntClone(LNT_DEFAULTS);
+		await relabel();
 		fill();
 		save();
 	});
 
+	// ---------- 時計の太さ ----------
+	for (const w of [100, 200, 300, 400, 500, 600, 700, 800]) {
+		const b = document.createElement('button');
+		b.type = 'button';
+		b.dataset.v = w;
+		b.dataset.i18n = 'wt' + w;
+		b.style.fontWeight = w;
+		b.addEventListener('click', () => {
+			s.clock.weight = w;
+			for (const x of $('weights').children) x.setAttribute('aria-pressed', String(x === b));
+			save();
+		});
+		$('weights').append(b);
+	}
+
+	// ---------- アカウントで共有 ----------
+	$('sync').checked = (await lntArea()) === 'sync';
+	$('sync').addEventListener('change', async () => {
+		clearTimeout(saveTimer);
+		const before = JSON.stringify(s);
+		try {
+			s = await lntSetSync($('sync').checked, s);
+			if (JSON.stringify(s) !== before) {
+				await relabel();
+				fill();
+				$('saved').textContent = t('syncOnLoaded');
+			} else {
+				$('saved').textContent = t('saved');
+			}
+		} catch (e) {
+			$('saved').textContent = t('saveFail', e.message || e);
+		}
+	});
+
+	// 言語を変えたら、画面の文言を入れ直す
+	const relabel = async () => {
+		await lntI18nInit(s.general.lang);
+		document.title = t('optTitle');
+		lntApplyI18n();
+		placeNow();
+		renderShortcuts();
+		grantState();
+		cacheState();
+		geoShow();
+	};
+
 	$('ver').textContent = 'v' + chrome.runtime.getManifest().version;
+	lntApplyI18n();
 	fill();
 	grantState();
 	cacheState();

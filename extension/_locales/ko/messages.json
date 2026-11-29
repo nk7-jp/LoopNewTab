@@ -1,0 +1,509 @@
+{
+	"extName": {
+		"message": "LoopNewTab - 동영상 배경, 시계, 날씨, 바로가기"
+	},
+	"extDesc": {
+		"message": "새 탭 배경에 YouTube 재생목록이나 내 서버의 동영상을 반복 재생하고, 시계·날씨·바로가기를 원하는 위치에 배치합니다."
+	},
+	"actionTitle": {
+		"message": "LoopNewTab 설정"
+	},
+	"newTab": {
+		"message": "새 탭"
+	},
+	"settings": {
+		"message": "설정"
+	},
+	"am": {
+		"message": "오전"
+	},
+	"pm": {
+		"message": "오후"
+	},
+	"ytBadUrl": {
+		"message": "YouTube URL을 읽을 수 없습니다(설정을 확인하세요)"
+	},
+	"ytError": {
+		"message": "YouTube 동영상을 재생할 수 없습니다(퍼가기가 막혀 있을 수 있음)"
+	},
+	"srvNoUrl": {
+		"message": "동영상 목록 URL이 설정되지 않았습니다"
+	},
+	"srvListFail": {
+		"message": "동영상 목록을 읽을 수 없습니다(URL·접근 허용·인증 확인)"
+	},
+	"srvEmpty": {
+		"message": "동영상 목록이 비어 있습니다"
+	},
+	"srvPlayFail": {
+		"message": "동영상을 재생할 수 없습니다"
+	},
+	"srvAuthFail": {
+		"message": "동영상을 읽을 수 없습니다(인증 확인)"
+	},
+	"wLoading": {
+		"message": "날씨 불러오는 중…"
+	},
+	"wNoPlace": {
+		"message": "날씨 지역이 설정되지 않았습니다(설정에서 선택)"
+	},
+	"wFail": {
+		"message": "날씨를 가져올 수 없습니다"
+	},
+	"wSource": {
+		"message": "날씨: Open-Meteo.com"
+	},
+	"wWindFmt": {
+		"message": "바람 $1m/s"
+	},
+	"here": {
+		"message": "현재 위치"
+	},
+	"wmo0": {
+		"message": "맑음"
+	},
+	"wmo1": {
+		"message": "대체로 맑음"
+	},
+	"wmo2": {
+		"message": "구름 조금"
+	},
+	"wmo3": {
+		"message": "흐림"
+	},
+	"wmo45": {
+		"message": "안개"
+	},
+	"wmo48": {
+		"message": "착빙 안개"
+	},
+	"wmo51": {
+		"message": "약한 이슬비"
+	},
+	"wmo53": {
+		"message": "이슬비"
+	},
+	"wmo55": {
+		"message": "강한 이슬비"
+	},
+	"wmo56": {
+		"message": "어는 이슬비"
+	},
+	"wmo57": {
+		"message": "강한 어는 이슬비"
+	},
+	"wmo61": {
+		"message": "약한 비"
+	},
+	"wmo63": {
+		"message": "비"
+	},
+	"wmo65": {
+		"message": "강한 비"
+	},
+	"wmo66": {
+		"message": "어는 비"
+	},
+	"wmo67": {
+		"message": "강한 어는 비"
+	},
+	"wmo71": {
+		"message": "약한 눈"
+	},
+	"wmo73": {
+		"message": "눈"
+	},
+	"wmo75": {
+		"message": "폭설"
+	},
+	"wmo77": {
+		"message": "싸락눈"
+	},
+	"wmo80": {
+		"message": "약한 소나기"
+	},
+	"wmo81": {
+		"message": "소나기"
+	},
+	"wmo82": {
+		"message": "강한 소나기"
+	},
+	"wmo85": {
+		"message": "소낙눈"
+	},
+	"wmo86": {
+		"message": "강한 소낙눈"
+	},
+	"wmo95": {
+		"message": "뇌우"
+	},
+	"wmo96": {
+		"message": "우박을 동반한 뇌우"
+	},
+	"wmo99": {
+		"message": "강한 우박 뇌우"
+	},
+	"optTitle": {
+		"message": "LoopNewTab 설정"
+	},
+	"openNewTab": {
+		"message": "새 탭을 열어 확인"
+	},
+	"navGeneral": {
+		"message": "일반"
+	},
+	"navBg": {
+		"message": "배경"
+	},
+	"navClock": {
+		"message": "시계"
+	},
+	"navWeather": {
+		"message": "날씨"
+	},
+	"navShortcuts": {
+		"message": "바로가기"
+	},
+	"saving": {
+		"message": "저장 중…"
+	},
+	"saved": {
+		"message": "저장됨"
+	},
+	"saveFail": {
+		"message": "저장할 수 없습니다: $1"
+	},
+	"loaded": {
+		"message": "불러왔습니다"
+	},
+	"size": {
+		"message": "크기"
+	},
+	"position": {
+		"message": "위치"
+	},
+	"privacy": {
+		"message": "개인정보 처리방침"
+	},
+	"changelog": {
+		"message": "변경 내역"
+	},
+	"posTopLeft": {
+		"message": "왼쪽 위"
+	},
+	"posTopCenter": {
+		"message": "위"
+	},
+	"posTopRight": {
+		"message": "오른쪽 위"
+	},
+	"posMiddleLeft": {
+		"message": "왼쪽"
+	},
+	"posCenter": {
+		"message": "가운데"
+	},
+	"posMiddleRight": {
+		"message": "오른쪽"
+	},
+	"posBottomLeft": {
+		"message": "왼쪽 아래"
+	},
+	"posBottomCenter": {
+		"message": "아래"
+	},
+	"posBottomRight": {
+		"message": "오른쪽 아래"
+	},
+	"genLang": {
+		"message": "표시 언어"
+	},
+	"langAuto": {
+		"message": "자동(Chrome 언어)"
+	},
+	"genSync": {
+		"message": "Google 계정으로 설정 공유"
+	},
+	"genSyncHelp": {
+		"message": "배경·시계·날씨·바로가기 설정(서버 인증 값 포함)을 같은 계정으로 로그인해 동기화를 켠 모든 Chrome에서 공유합니다. 동영상 파일 자체는 공유하지 않고 기기마다 내려받아 저장합니다."
+	},
+	"syncOnLoaded": {
+		"message": "계정에 저장된 설정을 불러왔습니다"
+	},
+	"export": {
+		"message": "설정을 파일로 내보내기"
+	},
+	"import": {
+		"message": "파일에서 불러오기"
+	},
+	"reset": {
+		"message": "기본값으로 초기화"
+	},
+	"resetConfirm": {
+		"message": "모든 설정을 기본값으로 되돌릴까요?"
+	},
+	"importFail": {
+		"message": "불러올 수 없습니다: $1"
+	},
+	"exportNote": {
+		"message": "내보낸 파일에는 서버 인증 값이 들어가지 않습니다."
+	},
+	"bgMode": {
+		"message": "배경으로 쓸 것"
+	},
+	"bgNone": {
+		"message": "없음(색만)"
+	},
+	"bgYouTube": {
+		"message": "YouTube"
+	},
+	"bgServer": {
+		"message": "내 서버의 동영상"
+	},
+	"ytSource": {
+		"message": "재생목록 또는 동영상 URL"
+	},
+	"ytSourcePh": {
+		"message": "https://www.youtube.com/playlist?list=PL… 또는 한 줄에 동영상 URL 하나"
+	},
+	"ytSourceHelp": {
+		"message": "재생목록 URL을 넣으면 그 안의 동영상을 차례로(또는 무작위로) 재생합니다. 동영상 URL을 여러 줄 넣어도 됩니다. 소리는 나지 않습니다."
+	},
+	"ytShuffle": {
+		"message": "무작위 재생"
+	},
+	"ytNote": {
+		"message": "YouTube 퍼가기 플레이어로 재생합니다. 광고가 나올 수 있고, 퍼가기가 허용되지 않은 동영상은 재생되지 않습니다. 화면 구석에 재생 중인 동영상 링크가 표시됩니다."
+	},
+	"srvList": {
+		"message": "동영상 목록(JSON) URL"
+	},
+	"srvListHelp": {
+		"message": "형식: <code>[\"a.mp4\", \"b.mp4\"]</code> 또는 <code>{\"videos\": [{\"url\": \"a.mp4\"}]}</code>. 상대 경로는 JSON 위치 기준입니다. MP4(H.264)나 WebM을 권장합니다."
+	},
+	"srvGrant": {
+		"message": "이 서버 접근 허용"
+	},
+	"srvTest": {
+		"message": "목록 읽어 보기"
+	},
+	"srvAuth": {
+		"message": "인증(선택)"
+	},
+	"srvAuthPh": {
+		"message": "예: Bearer xxxxx / Basic dXNlcjpwYXNz"
+	},
+	"srvAuthHelp": {
+		"message": "목록과 동영상을 읽을 때 <code>Authorization</code> 헤더로 보냅니다."
+	},
+	"srvCacheMax": {
+		"message": "기기에 저장할 동영상 수"
+	},
+	"unitVideos": {
+		"message": "개"
+	},
+	"srvRefresh": {
+		"message": "목록 다시 읽기 간격"
+	},
+	"unitHours": {
+		"message": "시간마다"
+	},
+	"srvNext": {
+		"message": "한 편이 끝나면 다음 동영상으로 전환(끄면 한 편 반복)"
+	},
+	"srvClear": {
+		"message": "저장된 동영상 삭제"
+	},
+	"srvNote": {
+		"message": "새 탭을 열 때마다 저장된 동영상 중 하나를 무작위로 재생합니다. 저장은 한 번에 한 편씩(10분 이상 간격) 추가되므로 매번 다시 내려받지 않습니다."
+	},
+	"needUrl": {
+		"message": "먼저 URL을 입력하세요"
+	},
+	"granted": {
+		"message": "✓ $1 허용됨"
+	},
+	"notGranted": {
+		"message": "$1 은(는) 아직 허용되지 않았습니다"
+	},
+	"loading": {
+		"message": "읽는 중…"
+	},
+	"foundVideos": {
+		"message": "✓ 동영상 $1개를 찾았습니다"
+	},
+	"zeroVideos": {
+		"message": "목록은 읽었지만 동영상이 0개입니다(JSON 형식 확인)"
+	},
+	"readFail": {
+		"message": "읽을 수 없습니다: $1"
+	},
+	"grantFirst": {
+		"message": "(먼저 접근을 허용하세요)"
+	},
+	"cacheNow": {
+		"message": "현재 $1개"
+	},
+	"cacheMB": {
+		"message": "(약 $1 MB)"
+	},
+	"bgDim": {
+		"message": "배경 어둡게"
+	},
+	"bgColor": {
+		"message": "배경색(동영상이 없을 때)"
+	},
+	"clockShow": {
+		"message": "시계 표시"
+	},
+	"clock24": {
+		"message": "24시간 표시"
+	},
+	"clockSec": {
+		"message": "초 표시"
+	},
+	"clockDate": {
+		"message": "날짜 표시"
+	},
+	"clockWeight": {
+		"message": "굵기"
+	},
+	"wt100": {
+		"message": "아주 가늘게"
+	},
+	"wt200": {
+		"message": "가늘게"
+	},
+	"wt300": {
+		"message": "조금 가늘게"
+	},
+	"wt400": {
+		"message": "보통"
+	},
+	"wt500": {
+		"message": "중간"
+	},
+	"wt600": {
+		"message": "조금 굵게"
+	},
+	"wt700": {
+		"message": "굵게"
+	},
+	"wt800": {
+		"message": "아주 굵게"
+	},
+	"clockWeightHelp": {
+		"message": "사용 가능한 굵기는 컴퓨터에 설치된 글꼴에 따라 다릅니다."
+	},
+	"weatherShow": {
+		"message": "날씨 표시"
+	},
+	"wPlace": {
+		"message": "지역"
+	},
+	"wByName": {
+		"message": "지명으로 선택"
+	},
+	"wLatLon": {
+		"message": "위도·경도"
+	},
+	"wSearchPh": {
+		"message": "예: 서울, 부산, 도쿄"
+	},
+	"wSearch": {
+		"message": "검색"
+	},
+	"wNow": {
+		"message": "현재:"
+	},
+	"wUnset": {
+		"message": "설정 안 됨"
+	},
+	"wSearching": {
+		"message": "검색 중…"
+	},
+	"wNotFound": {
+		"message": "찾을 수 없습니다. 다른 표기나 도시 이름으로 시도해 보세요."
+	},
+	"wSearchFail": {
+		"message": "검색할 수 없습니다: $1"
+	},
+	"wGetGeo": {
+		"message": "현재 위치 가져오기"
+	},
+	"wGeoHelp": {
+		"message": "위치는 1시간마다 다시 가져옵니다. Chrome이 위치 권한을 물으면 \"허용\"을 선택하세요."
+	},
+	"geoLast": {
+		"message": "마지막 위치: $1 ($2)"
+	},
+	"geoNone": {
+		"message": "아직 가져오지 않음"
+	},
+	"geoGetting": {
+		"message": "가져오는 중…"
+	},
+	"geoFail": {
+		"message": "가져올 수 없습니다: $1"
+	},
+	"geoDenied": {
+		"message": "위치 권한이 허용되지 않았습니다"
+	},
+	"wLat": {
+		"message": "위도"
+	},
+	"wLon": {
+		"message": "경도"
+	},
+	"wRain": {
+		"message": "강수 확률 표시"
+	},
+	"wWind": {
+		"message": "풍속 표시"
+	},
+	"wNote": {
+		"message": "날씨는 <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a>에서 30분마다 가져옵니다(위도·경도만 전송)."
+	},
+	"scShow": {
+		"message": "바로가기 표시"
+	},
+	"scAdd": {
+		"message": "+ 추가"
+	},
+	"scHelp": {
+		"message": "왼쪽 손잡이를 끌어 순서를 바꿀 수 있습니다. 아이콘을 비워 두면 사이트 아이콘을 자동으로 사용합니다."
+	},
+	"scName": {
+		"message": "이름"
+	},
+	"scIconPh": {
+		"message": "아이콘 이미지 URL(선택)"
+	},
+	"scDrag": {
+		"message": "끌어서 순서 변경"
+	},
+	"scUp": {
+		"message": "위로"
+	},
+	"scDown": {
+		"message": "아래로"
+	},
+	"scDelete": {
+		"message": "삭제"
+	},
+	"scCols": {
+		"message": "한 줄에 놓을 수"
+	},
+	"unitItems": {
+		"message": "개"
+	},
+	"scSize": {
+		"message": "아이콘 크기"
+	},
+	"scLabels": {
+		"message": "이름 표시"
+	},
+	"scNewTab": {
+		"message": "새 탭에서 열기"
+	}
+}

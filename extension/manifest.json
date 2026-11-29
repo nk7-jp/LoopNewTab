@@ -1,9 +1,10 @@
 {
 	"manifest_version": 3,
-	"name": "LoopNewTab - 動画の背景と時計・天気・ショートカット",
+	"name": "__MSG_extName__",
 	"short_name": "LoopNewTab",
-	"description": "新しいタブの背景に YouTube のプレイリストや自分のサーバーの動画をループ再生。時計・天気・ショートカットも自由に配置。Looping video new tab.",
-	"version": "0.1.0",
+	"description": "__MSG_extDesc__",
+	"version": "0.2.0",
+	"default_locale": "en",
 	"icons": {
 		"16": "icons/icon16.png",
 		"32": "icons/icon32.png",
@@ -18,7 +19,7 @@
 		"open_in_tab": true
 	},
 	"action": {
-		"default_title": "LoopNewTab の設定"
+		"default_title": "__MSG_actionTitle__"
 	},
 	"background": {
 		"service_worker": "src/background.js"

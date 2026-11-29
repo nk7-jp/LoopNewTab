@@ -82,13 +82,14 @@ html, body {
 .clock { line-height: 1; user-select: none; }
 .clock .time {
 	font-size: calc(var(--clock-size, 96px));
-	font-weight: 300;
+	font-weight: var(--clock-weight, 300);
 	letter-spacing: .01em;
 	font-variant-numeric: tabular-nums;
 }
 .clock .time .sec { font-size: .42em; margin-left: .12em; opacity: .85; }
 .clock .time .ampm { font-size: .3em; margin-right: .25em; opacity: .85; }
-.clock .date { margin-top: .5em; font-size: calc(var(--clock-size, 96px) * .2); opacity: .9; }
+.clock .date { margin-top: .5em; font-size: calc(var(--clock-size, 96px) * .2); font-weight: max(400, var(--clock-weight, 300) - 100); opacity: .9; }
+.clock .time .ampm.after { margin: 0 0 0 .25em; }
 
 /* 天気 */
 .weather {
@@ -155,7 +156,7 @@ html, body {
 /* 右下：出典と設定ボタン */
 #corner {
 	position: fixed;
-	right: 14px;
+	left: 14px;
 	bottom: 12px;
 	display: flex;
 	align-items: center;

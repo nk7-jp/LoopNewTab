@@ -51,7 +51,7 @@ class LntBackground {
 	startYouTube(cfg) {
 		const { list, videos } = lntParseYouTube(cfg.source);
 		if (!list && !videos.length) {
-			this.setSource('YouTube の URL が読めませんでした（設定を確認）');
+			this.setSource(t('ytBadUrl'));
 			return;
 		}
 		const p = new URLSearchParams({
@@ -94,7 +94,7 @@ class LntBackground {
 			if (!data || typeof data !== 'object') return;
 			const info = data.info || {};
 			if (data.event === 'onReady') send('mute');
-			if (data.event === 'onError') this.setSource('YouTube を再生できませんでした（埋め込み不可の動画かもしれません）', fallbackHref);
+			if (data.event === 'onError') this.setSource(t('ytError'), fallbackHref);
 			// プレイリストの長さがわかったら、ランダムな位置から始める
 			if (!shuffled && Array.isArray(info.playlist) && info.playlist.length > 1) {
 				shuffled = true;
@@ -124,7 +124,7 @@ class LntBackground {
 	// ---------- 自分のサーバー ----------
 	async startServer(cfg) {
 		if (!cfg.listUrl) {
-			this.setSource('動画一覧の URL が未設定です');
+			this.setSource(t('srvNoUrl'));
 			return;
 		}
 		const headers = cfg.auth ? { Authorization: cfg.auth } : {};
@@ -133,11 +133,11 @@ class LntBackground {
 			urls = await this.getList(cfg, headers);
 		} catch (e) {
 			console.warn('LoopNewTab: list', e);
-			this.setSource('動画一覧を読めませんでした（URL・アクセス許可・認証を確認）');
+			this.setSource(t('srvListFail'));
 			return;
 		}
 		if (!urls.length) {
-			this.setSource('動画一覧が空です');
+			this.setSource(t('srvEmpty'));
 			return;
 		}
 
@@ -182,7 +182,7 @@ class LntBackground {
 		};
 
 		video.addEventListener('playing', () => video.classList.add('show'), { once: true });
-		video.addEventListener('error', () => this.setSource('動画を再生できませんでした'));
+		video.addEventListener('error', () => this.setSource(t('srvPlayFail')));
 		if (cfg.next) {
 			video.addEventListener('ended', async () => {
 				const pool = (cache ? (await cache.keys()).map((r) => r.url).filter((k) => urls.includes(k)) : urls)
@@ -196,7 +196,7 @@ class LntBackground {
 			await play(first);
 		} catch (e) {
 			console.warn('LoopNewTab: play', e);
-			this.setSource('動画を読めませんでした（認証を確認）');
+			this.setSource(t('srvAuthFail'));
 			return;
 		}
 

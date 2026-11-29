@@ -9,6 +9,9 @@
 	const place = (pos, el) => (cells[pos] || cells.center).append(el);
 
 	const render = async (s) => {
+		await lntI18nInit(s.general.lang);
+		document.title = t('newTab');
+		lntApplyI18n();
 		const root = document.documentElement.style;
 		root.setProperty('--dim', Math.max(0, Math.min(90, s.bg.dim)) / 100);
 		root.setProperty('--bg-color', s.bg.color);
@@ -32,8 +35,12 @@
 
 	document.getElementById('settings').addEventListener('click', () => chrome.runtime.openOptionsPage());
 
-	chrome.storage.onChanged.addListener((changes, area) => {
-		if (area === 'local' && changes.settings) lntLoad().then(render);
+	// 設定が変わったら（ほかの端末からの同期も）その場で反映
+	let reloadTimer = 0;
+	chrome.storage.onChanged.addListener((changes) => {
+		if (!lntIsCfgChange(changes)) return;
+		clearTimeout(reloadTimer);
+		reloadTimer = setTimeout(() => lntLoad().then(render), 150);
 	});
 
 	// 裏に回ったタブでは動画を止めて、電池と通信を節約する
