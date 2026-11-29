@@ -2,7 +2,7 @@
 
 **新しいタブの背景に動画をループ再生して、時計・天気・ショートカットを自由に並べられる Chrome 拡張機能**
 
-- ストア：（公開後に追記）
+- ストア：https://chromewebstore.google.com/detail/facjnpnccklbnfidhbgpbgdggdbkcnbn （審査中）
 
 | | |
 |---|---|
