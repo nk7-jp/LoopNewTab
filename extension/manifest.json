@@ -1,0 +1,41 @@
+{
+	"manifest_version": 3,
+	"name": "LoopNewTab - 動画の背景と時計・天気・ショートカット",
+	"short_name": "LoopNewTab",
+	"description": "新しいタブの背景に YouTube のプレイリストや自分のサーバーの動画をループ再生。時計・天気・ショートカットも自由に配置。Looping video new tab.",
+	"version": "0.1.0",
+	"icons": {
+		"16": "icons/icon16.png",
+		"32": "icons/icon32.png",
+		"48": "icons/icon48.png",
+		"128": "icons/icon128.png"
+	},
+	"chrome_url_overrides": {
+		"newtab": "newtab/newtab.html"
+	},
+	"options_ui": {
+		"page": "options/options.html",
+		"open_in_tab": true
+	},
+	"action": {
+		"default_title": "LoopNewTab の設定"
+	},
+	"background": {
+		"service_worker": "src/background.js"
+	},
+	"permissions": [
+		"storage",
+		"unlimitedStorage",
+		"favicon",
+		"declarativeNetRequestWithHostAccess"
+	],
+	"host_permissions": [
+		"https://www.youtube-nocookie.com/*",
+		"https://api.open-meteo.com/*",
+		"https://geocoding-api.open-meteo.com/*"
+	],
+	"optional_host_permissions": [
+		"https://*/*",
+		"http://*/*"
+	]
+}

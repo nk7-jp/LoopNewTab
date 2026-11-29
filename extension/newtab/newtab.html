@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<title>新しいタブ</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+	<div id="bg" aria-hidden="true"></div>
+	<div id="dim" aria-hidden="true"></div>
+
+	<main id="grid">
+		<div class="cell" data-pos="top-left"></div>
+		<div class="cell" data-pos="top-center"></div>
+		<div class="cell" data-pos="top-right"></div>
+		<div class="cell" data-pos="middle-left"></div>
+		<div class="cell" data-pos="center"></div>
+		<div class="cell" data-pos="middle-right"></div>
+		<div class="cell" data-pos="bottom-left"></div>
+		<div class="cell" data-pos="bottom-center"></div>
+		<div class="cell" data-pos="bottom-right"></div>
+	</main>
+
+	<div id="corner">
+		<a id="source" target="_blank" rel="noopener" hidden></a>
+		<button id="settings" type="button" title="設定" aria-label="設定">
+			<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.3 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+		</button>
+	</div>
+
+	<script src="../src/common.js"></script>
+	<script src="background-video.js"></script>
+	<script src="widgets.js"></script>
+	<script src="newtab.js"></script>
+</body>
+</html>

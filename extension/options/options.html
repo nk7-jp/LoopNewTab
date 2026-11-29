@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<title>LoopNewTab の設定</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="options.css">
+</head>
+<body>
+	<header>
+		<img src="../icons/icon48.png" alt="" width="32" height="32">
+		<h1>LoopNewTab の設定</h1>
+		<span id="saved" aria-live="polite"></span>
+		<a class="btn" href="../newtab/newtab.html" target="_blank">新しいタブを開いて確認</a>
+	</header>
+
+	<nav id="toc">
+		<a href="#s-bg">背景</a><a href="#s-clock">時計</a><a href="#s-weather">天気</a><a href="#s-sc">ショートカット</a><a href="#s-backup">書き出し・読み込み</a>
+	</nav>
+
+	<main>
+		<!-- 背景 -->
+		<section id="s-bg">
+			<h2>背景</h2>
+			<div class="row">
+				<span class="lab">背景にするもの</span>
+				<div class="seg">
+					<label><input type="radio" name="bgmode" data-k="bg.mode" value="none"> なし（色だけ）</label>
+					<label><input type="radio" name="bgmode" data-k="bg.mode" value="youtube"> YouTube</label>
+					<label><input type="radio" name="bgmode" data-k="bg.mode" value="server"> 自分のサーバーの動画</label>
+				</div>
+			</div>
+
+			<div class="sub" data-show="bg.mode=youtube">
+				<label class="row col">
+					<span class="lab">プレイリストか動画の URL</span>
+					<textarea data-k="bg.youtube.source" rows="3" placeholder="https://www.youtube.com/playlist?list=PL...&#10;または動画の URL を1行に1つ"></textarea>
+					<small>プレイリストの URL を入れると、その中の動画を順番に（またはランダムに）流します。動画の URL を何行か並べてもかまいません。音は出ません。</small>
+				</label>
+				<label class="row"><input type="checkbox" data-k="bg.youtube.shuffle"> ランダムな順番で流す</label>
+				<p class="note">YouTube の埋め込みプレーヤーで再生します。広告が流れることや、埋め込みが許可されていない動画は再生できないことがあります。右下に再生中の動画へのリンクが出ます。</p>
+			</div>
+
+			<div class="sub" data-show="bg.mode=server">
+				<label class="row col">
+					<span class="lab">動画一覧（JSON）の URL</span>
+					<input type="url" data-k="bg.server.listUrl" placeholder="https://example.com/videos/videos.json">
+					<small>中身は <code>["a.mp4", "b.mp4"]</code> か <code>{"videos": [{"url": "a.mp4"}]}</code> の形。相対パスは JSON の場所から数えます。動画は mp4（H.264）か WebM がおすすめです。</small>
+				</label>
+				<div class="row">
+					<button type="button" id="grant">このサーバーへのアクセスを許可</button>
+					<button type="button" id="testList">一覧を読んでみる</button>
+					<span id="grantState" class="state"></span>
+				</div>
+				<label class="row col">
+					<span class="lab">認証（任意）</span>
+					<input type="password" data-k="bg.server.auth" autocomplete="off" placeholder="例：Bearer xxxxx　／　Basic dXNlcjpwYXNz">
+					<small>入れると、一覧と動画を読むときに <code>Authorization</code> ヘッダーとして送ります。この端末の中だけに保存されます。</small>
+				</label>
+				<label class="row"><span class="lab">端末に保存しておく本数</span><input type="number" min="1" max="50" data-k="bg.server.cacheMax"> 本</label>
+				<label class="row"><span class="lab">一覧を読み直す間隔</span><input type="number" min="1" max="168" data-k="bg.server.refreshHours"> 時間ごと</label>
+				<label class="row"><input type="checkbox" data-k="bg.server.next"> 1本が終わったら次の動画に切り替える（オフなら1本をループ）</label>
+				<div class="row">
+					<button type="button" id="clearCache">保存した動画を消す</button>
+					<span id="cacheState" class="state"></span>
+				</div>
+				<p class="note">新しいタブを開くたびに、保存済みの動画からランダムに1本流します。保存は1回に1本ずつ（10分以上あけて）足していくので、毎回ダウンロードし直すことはありません。</p>
+			</div>
+
+			<label class="row"><span class="lab">背景を暗くする</span><input type="range" min="0" max="80" data-k="bg.dim"><output data-o="bg.dim"></output>%</label>
+			<label class="row"><span class="lab">背景色（動画がないとき）</span><input type="color" data-k="bg.color"></label>
+		</section>
+
+		<!-- 時計 -->
+		<section id="s-clock">
+			<h2>時計</h2>
+			<label class="row"><input type="checkbox" data-k="clock.show"> 時計を出す</label>
+			<div class="sub" data-show="clock.show">
+				<label class="row"><input type="checkbox" data-k="clock.h24"> 24時間表示</label>
+				<label class="row"><input type="checkbox" data-k="clock.seconds"> 秒も出す</label>
+				<label class="row"><input type="checkbox" data-k="clock.date"> 日付を出す</label>
+				<label class="row"><span class="lab">大きさ</span><input type="range" min="32" max="220" data-k="clock.size"><output data-o="clock.size"></output>px</label>
+				<div class="row"><span class="lab">位置</span><div class="pos" data-pos-k="clock.pos"></div></div>
+			</div>
+		</section>
+
+		<!-- 天気 -->
+		<section id="s-weather">
+			<h2>天気</h2>
+			<label class="row"><input type="checkbox" data-k="weather.show"> 天気を出す</label>
+			<div class="sub" data-show="weather.show">
+				<div class="row">
+					<span class="lab">地点</span>
+					<div class="seg">
+						<label><input type="radio" name="wsrc" data-k="weather.source" value="place"> 地名で選ぶ</label>
+						<label><input type="radio" name="wsrc" data-k="weather.source" value="current"> 現在地</label>
+						<label><input type="radio" name="wsrc" data-k="weather.source" value="latlon"> 緯度・経度</label>
+					</div>
+				</div>
+				<div class="sub" data-show="weather.source=place">
+					<div class="row">
+						<input type="search" id="placeQ" placeholder="例：岩出、紀の川、高山">
+						<button type="button" id="placeSearch">探す</button>
+						<span class="state">今：<b id="placeNow">未設定</b></span>
+					</div>
+					<ul id="placeList"></ul>
+				</div>
+				<div class="sub" data-show="weather.source=current">
+					<div class="row">
+						<button type="button" id="geoBtn">今の位置を取る</button>
+						<span id="geoState" class="state"></span>
+					</div>
+					<small>位置は1時間ごとに取り直します。Chrome に位置情報の許可を聞かれたら「許可」を選んでください。</small>
+				</div>
+				<div class="sub" data-show="weather.source=latlon">
+					<div class="row">
+						<label>緯度 <input type="text" inputmode="decimal" data-k="weather.latlon.lat" placeholder="34.27" size="9"></label>
+						<label>経度 <input type="text" inputmode="decimal" data-k="weather.latlon.lon" placeholder="135.31" size="9"></label>
+					</div>
+				</div>
+				<label class="row"><input type="checkbox" data-k="weather.rain"> 降水確率を出す</label>
+				<label class="row"><input type="checkbox" data-k="weather.wind"> 風速を出す</label>
+				<label class="row"><span class="lab">大きさ</span><input type="range" min="60" max="200" data-k="weather.size"><output data-o="weather.size"></output>%</label>
+				<div class="row"><span class="lab">位置</span><div class="pos" data-pos-k="weather.pos"></div></div>
+				<p class="note">天気は <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> から30分ごとに取ります（送るのは地点の緯度・経度だけ）。</p>
+			</div>
+		</section>
+
+		<!-- ショートカット -->
+		<section id="s-sc">
+			<h2>ショートカット</h2>
+			<label class="row"><input type="checkbox" data-k="shortcuts.show"> ショートカットを出す</label>
+			<div class="sub" data-show="shortcuts.show">
+				<ol id="scList"></ol>
+				<div class="row">
+					<button type="button" id="scAdd">＋ 追加</button>
+					<small>左のつまみをドラッグして並べ替えられます。アイコンを空にすると、サイトのアイコンを自動で使います。</small>
+				</div>
+				<label class="row"><span class="lab">1行に並べる数</span><input type="number" min="1" max="12" data-k="shortcuts.cols"> 個</label>
+				<label class="row"><span class="lab">アイコンの大きさ</span><input type="range" min="28" max="112" data-k="shortcuts.size"><output data-o="shortcuts.size"></output>px</label>
+				<label class="row"><input type="checkbox" data-k="shortcuts.labels"> 名前を出す</label>
+				<label class="row"><input type="checkbox" data-k="shortcuts.newTab"> 別のタブで開く</label>
+				<div class="row"><span class="lab">位置</span><div class="pos" data-pos-k="shortcuts.pos"></div></div>
+			</div>
+		</section>
+
+		<!-- バックアップ -->
+		<section id="s-backup">
+			<h2>書き出し・読み込み</h2>
+			<div class="row">
+				<button type="button" id="export">設定をファイルに書き出す</button>
+				<label class="btn">ファイルから読み込む<input type="file" id="import" accept="application/json,.json" hidden></label>
+				<button type="button" id="reset" class="danger">初期設定に戻す</button>
+			</div>
+			<small>書き出したファイルには、認証の値は入れません。</small>
+		</section>
+
+		<footer>
+			<a href="https://github.com/nk7-jp/LoopNewTab" target="_blank" rel="noopener">GitHub</a> ・
+			<a href="https://nk7.jp/policy/privacy/loopnewtab/" target="_blank" rel="noopener">プライバシーポリシー</a> ・
+			<span id="ver"></span>
+		</footer>
+	</main>
+
+	<script src="../src/common.js"></script>
+	<script src="options.js"></script>
+</body>
+</html>

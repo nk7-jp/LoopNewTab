@@ -1,0 +1,122 @@
+:root {
+	--fg: #1f2328;
+	--mute: #59636e;
+	--line: #d8dee4;
+	--card: #fff;
+	--page: #f4f6f8;
+	--accent: #e8620c;
+	color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+	:root { --fg: #e6edf3; --mute: #9da7b3; --line: #30363d; --card: #161b22; --page: #0d1117; }
+}
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	font: 14px/1.6 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+	color: var(--fg);
+	background: var(--page);
+	accent-color: var(--accent);
+}
+header {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 24px;
+	background: var(--card);
+	border-bottom: 1px solid var(--line);
+}
+header h1 { font-size: 18px; margin: 0; }
+#saved { color: var(--mute); font-size: 13px; margin-left: auto; }
+#toc { display: flex; gap: 18px; justify-content: center; padding: 12px; flex-wrap: wrap; }
+#toc a { color: var(--mute); text-decoration: none; }
+#toc a:hover { color: var(--accent); }
+main { max-width: 760px; margin: 0 auto 60px; padding: 0 16px; }
+section {
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	padding: 6px 22px 16px;
+	margin: 0 0 18px;
+	scroll-margin-top: 80px;
+}
+h2 { font-size: 16px; margin: 14px 0 6px; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.row.col { flex-direction: column; align-items: stretch; gap: 4px; }
+.lab { min-width: 9.5em; font-weight: 600; }
+.row.col .lab { min-width: 0; }
+.sub { margin: 4px 0 8px 4px; padding-left: 14px; border-left: 3px solid var(--line); }
+small, .note, .state { color: var(--mute); font-size: 12.5px; }
+.note { margin: 6px 0; }
+code { font-size: 12px; background: rgba(127,127,127,.14); padding: 1px 4px; border-radius: 4px; }
+input[type=text], input[type=url], input[type=search], input[type=password], input[type=number], textarea {
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: 1px solid var(--line);
+	border-radius: 7px;
+	padding: 6px 9px;
+}
+input[type=number] { width: 5.5em; }
+input[type=search] { width: 16em; }
+textarea { resize: vertical; width: 100%; }
+input[type=range] { width: 220px; }
+output { min-width: 2.5em; text-align: right; font-variant-numeric: tabular-nums; }
+button, .btn {
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: 1px solid var(--line);
+	border-radius: 7px;
+	padding: 5px 12px;
+	cursor: pointer;
+	text-decoration: none;
+}
+button:hover, .btn:hover { border-color: var(--accent); }
+.danger { color: #cf222e; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg label {
+	border: 1px solid var(--line);
+	border-radius: 99px;
+	padding: 3px 12px 3px 8px;
+	cursor: pointer;
+}
+.seg label:has(input:checked) { border-color: var(--accent); background: rgba(232,98,12,.1); }
+
+/* 位置を選ぶ 3×3 */
+.pos { display: grid; grid-template-columns: repeat(3, 34px); gap: 4px; }
+.pos button { width: 34px; height: 24px; padding: 0; border-radius: 5px; }
+.pos button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); }
+
+#placeList { list-style: none; margin: 4px 0; padding: 0; }
+#placeList li button { width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 6px 4px; }
+#placeList li button:hover { background: rgba(232,98,12,.08); }
+
+/* ショートカットの一覧 */
+#scList { list-style: none; margin: 8px 0; padding: 0; }
+#scList li {
+	display: grid;
+	grid-template-columns: 22px 34px 1fr 1.6fr 1.2fr auto;
+	gap: 8px;
+	align-items: center;
+	padding: 6px 4px;
+	border-bottom: 1px solid var(--line);
+	background: var(--card);
+}
+#scList li.drag { opacity: .4; }
+#scList li.over { box-shadow: inset 0 2px 0 var(--accent); }
+#scList .grip { cursor: grab; color: var(--mute); text-align: center; user-select: none; }
+#scList .prev { width: 30px; height: 30px; border-radius: 8px; background: #fff; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); }
+#scList .prev img { width: 70%; height: 70%; object-fit: contain; }
+#scList input { width: 100%; min-width: 0; }
+#scList .acts { display: flex; gap: 2px; }
+#scList .acts button { padding: 2px 7px; }
+footer { text-align: center; color: var(--mute); font-size: 12.5px; }
+footer a { color: inherit; }
+@media (max-width: 640px) {
+	#scList li { grid-template-columns: 22px 34px 1fr auto; }
+	#scList li .u, #scList li .i { grid-column: 3 / 5; }
+}
