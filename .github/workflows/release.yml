@@ -52,7 +52,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v=${{ steps.ver.outputs.version }}
-          gh release create "v$v" dist/*.zip --title "v$v" --generate-notes --target "$GITHUB_SHA"
+          # CHANGELOG.md のこのバージョンの項をリリースノートにする（なければ自動生成）
+          awk -v v="$v" '/^## / { if (p) exit; if ($2 == v || $2 == "v" v) { p = 1; next } } p' CHANGELOG.md 2>/dev/null > notes.md || true
+          if [ -s notes.md ]; then
+            gh release create "v$v" dist/*.zip --title "v$v" --notes-file notes.md --target "$GITHUB_SHA"
+          else
+            gh release create "v$v" dist/*.zip --title "v$v" --generate-notes --target "$GITHUB_SHA"
+          fi
 
       - name: Chrome ウェブストアにアップロードして審査に出す
         if: steps.ver.outputs.new == 'true' && (github.event_name == 'push' || inputs.submit)

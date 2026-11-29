@@ -86,7 +86,8 @@ extension/
 
 1. `extension/` の中のファイルを直す
 2. `extension/manifest.json` の `version` を上げる（例：0.1.0 → 0.1.1）
-3. main に push する
+3. `CHANGELOG.md` のいちばん上に「## バージョン — 日付」と変更点を足す（nk7.jp の Tools ページとリリースノートに出る）
+4. main に push する
 
 version が上がっていれば GitHub Actions（`.github/workflows/release.yml`）が zip を作ってリリースに付け、Chrome ウェブストアにアップロードして審査に出す（Secrets とアイテム ID が設定してあるときだけ）。
 
