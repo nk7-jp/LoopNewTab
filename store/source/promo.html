@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden;font-family:"Inter","Noto Sans CJK JP",sans-serif}
+.bg{position:absolute;inset:0;background:url(scene.png) center 62%/cover}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,25,.55),rgba(10,10,25,0) 60%)}
+.logo{position:absolute;left:6vh;top:6vh;width:22vh;height:22vh;filter:drop-shadow(0 .8vh 2vh rgba(0,0,0,.45))}
+.clock{position:absolute;right:6vh;bottom:5vh;color:#fff;font-weight:200;font-size:30vh;line-height:1;letter-spacing:.01em;text-shadow:0 .4vh 2vh rgba(0,0,0,.35)}
+.row{position:absolute;left:6vh;bottom:7vh;display:flex;gap:2.6vh}
+.row span{width:11vh;height:11vh;border-radius:28%;box-shadow:0 .6vh 1.6vh rgba(0,0,0,.3)}
+.weather{position:absolute;right:6vh;top:6vh;width:30vh;height:11vh;border-radius:2.6vh;background:rgba(0,0,0,.28);backdrop-filter:blur(6px);display:flex;align-items:center;gap:2vh;padding:0 2.4vh;box-sizing:border-box}
+.weather i{width:6.5vh;height:6.5vh;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffe08a,#f7b733)}
+.weather b{flex:1;height:2vh;border-radius:1vh;background:rgba(255,255,255,.55)}
+</style></head><body>
+<div class="bg"></div><div class="shade"></div>
+<img class="logo" src="icon128.png">
+<div class="weather"><i></i><b></b></div>
+<div class="row"><span style="background:#3b82f6"></span><span style="background:#10b981"></span><span style="background:#f59e0b"></span><span style="background:#e9e9ef"></span><span style="background:#8b5cf6"></span></div>
+<div class="clock">08:42</div>
+</body></html>

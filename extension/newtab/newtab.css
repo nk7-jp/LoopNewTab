@@ -62,7 +62,8 @@ html, body {
 	position: fixed;
 	inset: 0;
 	display: grid;
-	grid-template-columns: 1fr 1fr 1fr;
+	/* 真ん中の列は中身の幅（ショートカットの列など）、左右はその残りを分ける。狭い画面でも重ならないように */
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 	grid-template-rows: 1fr 1fr 1fr;
 	padding: 28px 32px;
 	gap: 16px;
@@ -115,6 +116,7 @@ html, body {
 .weather .icon { font-size: 2.2em; line-height: 1; }
 .weather .temp { font-size: 1.9em; font-weight: 300; line-height: 1; }
 .weather .sub { font-size: .82em; opacity: .9; line-height: 1.45; text-align: left; }
+.weather .sub > div { white-space: nowrap; }
 .weather .place { font-weight: 600; }
 .weather.msg { font-size: .85em; opacity: .85; }
 
