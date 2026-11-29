@@ -127,54 +127,113 @@ class LntBackground {
 			return;
 		}
 
+		// YouTube は再生が始まってから数秒、真ん中に一時停止などのボタンを出す。
+		// なので次の動画は見えないところで先に再生し始め、ボタンが消えてから表と入れ替える。
+		const HIDE_MS = 3500; // ボタンが消えるまで
+		const AHEAD_S = 6; // 終わる何秒前に次を始めるか（ボタンが消えるまで＋巻き戻しの分）
 		let order = cfg.shuffle ? lntShuffle(ids) : ids;
 		let pos = 0;
-		const frame = document.createElement('iframe');
-		frame.src = `${LNT_YT_ORIGIN}/embed/${order[0]}?${this.ytParams({})}`;
-		frame.allow = 'autoplay; encrypted-media';
-		frame.referrerPolicy = 'strict-origin-when-cross-origin';
-		frame.title = 'YouTube';
-		frame.tabIndex = -1;
-		this.bgEl.appendChild(frame);
-
-		const send = (func, args) => this.ytSend(frame, func, args);
 		const linkFor = (id) => `https://www.youtube.com/watch?v=${id}${list ? '&list=' + list : ''}`;
+
+		// 最初の動画が出るまでは、サムネイルを出しておく
+		const poster = document.createElement('img');
+		poster.className = 'poster show';
+		poster.alt = '';
+		poster.src = `https://i.ytimg.com/vi/${order[0]}/maxresdefault.jpg`;
+		poster.addEventListener('error', () => { if (!poster.src.includes('hqdefault')) poster.src = `https://i.ytimg.com/vi/${order[0]}/hqdefault.jpg`; });
+		this.bgEl.appendChild(poster);
 		this.setSource('▶ YouTube', linkFor(order[0]));
 
-		// 再生が始まったら見せる（読み込み中の黒い画面を出さないため）
-		const showTimer = setTimeout(() => frame.classList.add('show'), 8000);
-
+		let front = null; // いま見えているプレーヤー
+		let back = null; // 裏で準備中のプレーヤー
 		let errors = 0;
-		const next = () => {
-			if (order.length === 1) { send('seekTo', [0, true]); send('playVideo'); return; }
+		let stopped = false;
+
+		const nextId = () => {
+			if (order.length === 1) return order[0];
 			pos++;
 			if (pos >= order.length) { pos = 0; if (cfg.shuffle) order = lntShuffle(ids); }
-			send('loadVideoById', [{ videoId: order[pos] }]);
-			this.setSource('▶ YouTube', linkFor(order[pos]));
+			return order[pos];
 		};
 
-		let currentId = '';
-		const off = this.ytListen(frame, (d) => {
+		const destroy = (pl) => {
+			if (!pl) return;
+			pl.off();
+			clearTimeout(pl.swapTimer);
+			setTimeout(() => pl.frame.remove(), 1000); // 上に重なった新しい動画がはっきり出てから消す
+		};
+
+		const makePlayer = (id) => {
+			const frame = document.createElement('iframe');
+			frame.src = `${LNT_YT_ORIGIN}/embed/${id}?${this.ytParams({})}`;
+			frame.allow = 'autoplay; encrypted-media';
+			frame.referrerPolicy = 'strict-origin-when-cross-origin';
+			frame.title = 'YouTube';
+			frame.tabIndex = -1;
+			const pl = { id, frame, playing: false, rewinding: false, swapTimer: 0, off: () => {} };
+			pl.off = this.ytListen(frame, (d) => onData(pl, d));
+			this.bgEl.appendChild(frame);
+			return pl;
+		};
+
+		// 裏のプレーヤーを表に出す
+		const swap = (pl) => {
+			if (stopped || pl !== back && pl !== front) return;
+			if (pl === back) {
+				const old = front;
+				front = pl;
+				back = null;
+				destroy(old);
+			}
+			pl.frame.classList.add('show');
+			poster.classList.remove('show');
+			this.setSource(pl.title ? '▶ ' + pl.title : '▶ YouTube', linkFor(pl.id));
+		};
+
+		const startBack = () => {
+			if (back || stopped) return;
+			back = makePlayer(nextId());
+		};
+
+		const onData = (pl, d) => {
+			if (stopped) return;
+			const send = (func, args) => this.ytSend(pl.frame, func, args);
 			const info = d.info || {};
 			if (d.event === 'onReady') send('mute');
 			if (d.event === 'onError') {
-				// 埋め込みできない動画などは飛ばす（全部だめなら知らせる）
-				if (++errors >= Math.min(order.length, 5)) { this.setSource(t('ytError'), listHref || linkFor(order[pos])); return; }
-				next();
+				// 埋め込みできない動画などは飛ばす（何本も続けてだめなら知らせる）
+				if (++errors >= Math.min(order.length, 5)) { this.setSource(t('ytError'), listHref || linkFor(pl.id)); return; }
+				if (pl === back) { destroy(back); back = null; startBack(); }
+				else { destroy(front); front = null; back = null; front = makePlayer(nextId()); }
 				return;
 			}
-			const st = info.playerState;
-			if (st === 1) { errors = 0; clearTimeout(showTimer); frame.classList.add('show'); }
-			if (st === 0) next(); // 終わったら次（1本ならはじめから）
 			const vd = info.videoData;
-			if (vd && vd.video_id && vd.video_id !== currentId) {
-				currentId = vd.video_id;
-				const tt = [vd.title, vd.author].filter(Boolean).join(' — ');
-				if (tt) this.setSource('▶ ' + tt, linkFor(currentId));
-			}
-		});
+			if (vd && (vd.title || vd.author)) pl.title = [vd.title, vd.author].filter(Boolean).join(' — ');
+			if (pl.title && pl === front && pl.frame.classList.contains('show')) this.setSource('▶ ' + pl.title, linkFor(pl.id));
 
-		this.cleanup.push(off, () => clearTimeout(showTimer));
+			if (info.playerState === 1 && !pl.playing) {
+				pl.playing = true;
+				errors = 0;
+				// ボタンが消えたら頭に巻き戻して、再生が戻ったら表に出す（見える部分は頭から）
+				pl.swapTimer = setTimeout(() => {
+					pl.rewinding = true;
+					send('seekTo', [0, true]);
+					pl.swapTimer = setTimeout(() => swap(pl), 1500); // 再生の知らせが来なくても出す
+				}, HIDE_MS);
+			} else if (info.playerState === 1 && pl.rewinding && typeof info.currentTime === 'number' && info.currentTime < 1) {
+				pl.rewinding = false;
+				clearTimeout(pl.swapTimer);
+				swap(pl);
+			}
+			// 終わりが近づいたら、次の動画を裏で始める
+			if (pl === front && !back && typeof info.currentTime === 'number' && info.duration > 0
+				&& info.currentTime >= info.duration - AHEAD_S) startBack();
+			// 裏の準備が間に合わずに終わったときは、そのまま最後の画面を出しておき、裏が始まり次第入れ替える
+			if (pl === front && info.playerState === 0 && !back) startBack();
+		};
+
+		front = makePlayer(order[0]);
+		this.cleanup.push(() => { stopped = true; for (const pl of [front, back]) if (pl) { pl.off(); clearTimeout(pl.swapTimer); } });
 	}
 
 	// ---------- 自分のサーバー ----------
