@@ -10,9 +10,11 @@ const LNT_POSITIONS = [
 const LNT_DEFAULTS = {
 	general: {
 		lang: 'auto', // auto | en | ja | zh_CN | ko
+		favicon: 'none', // none（タブにアイコンを出さない）| ext（LoopNewTab のアイコン）
 	},
 	bg: {
 		mode: 'none', // none | youtube | server
+		fit: 'cover', // cover（画面いっぱいに拡大）| contain（全体を表示）
 		dim: 25, // 背景を暗くする（%）
 		color: '#1d2430', // 動画がないときの背景色
 		youtube: {
@@ -53,6 +55,12 @@ const LNT_DEFAULTS = {
 			{ title: 'YouTube', url: 'https://www.youtube.com/', icon: '' },
 			{ title: 'GitHub', url: 'https://github.com/', icon: '' },
 		],
+		bookmarks: {
+			on: false, // ブックマークのフォルダと同期する
+			folderId: '1', // 1 = ブックマーク バー
+			folderPath: [], // 別の端末で ID が違うとき用に、フォルダ名の並びも持つ
+		},
+		icons: {}, // ブックマーク同期のときの { URL: アイコン画像の URL }
 		cols: 6,
 		size: 56,
 		labels: true,
@@ -69,6 +77,8 @@ function lntClone(v) {
 function lntMerge(base, over) {
 	if (Array.isArray(base)) return Array.isArray(over) ? over : base;
 	if (base && typeof base === 'object') {
+		// 中身が自由な入れ物（icons など）は、保存された値をそのまま使う
+		if (!Object.keys(base).length) return over && typeof over === 'object' && !Array.isArray(over) ? over : {};
 		const out = {};
 		for (const k of Object.keys(base)) {
 			out[k] = over && k in over ? lntMerge(base[k], over[k]) : lntClone(base[k]);

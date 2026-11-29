@@ -39,6 +39,13 @@ html, body {
 	transition: opacity .8s ease;
 }
 #bg .show { opacity: 1; }
+/* 全体を表示（余白は背景色） */
+#bg.contain video { object-fit: contain; }
+#bg.contain iframe {
+	width: min(100vw, 177.78vh);
+	height: min(100vh, 56.25vw);
+	transform: translate(-50%, -50%);
+}
 
 #dim {
 	position: fixed;

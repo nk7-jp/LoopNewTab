@@ -193,6 +193,21 @@ M = {
 	'scSize': ('Icon size', 'アイコンの大きさ', '图标大小', '아이콘 크기'),
 	'scLabels': ('Show names', '名前を出す', '显示名称', '이름 표시'),
 	'scNewTab': ('Open in a new tab', '別のタブで開く', '在新标签页中打开', '새 탭에서 열기'),
+	# ---- 0.3.0 で追加
+	'bgFit': ('Video display', '動画の表示', '视频显示方式', '동영상 표시'),
+	'fitCover': ('Fill the screen (crop edges)', '画面いっぱいに拡大（はみ出しは切る）', '铺满屏幕（裁剪边缘）', '화면 가득 확대(넘치는 부분은 자름)'),
+	'fitContain': ('Show the whole video (with margins)', '全体を表示（余白が出る）', '显示完整视频（有留白）', '전체 표시(여백 생김)'),
+	'genFavicon': ('Tab icon', 'タブのアイコン', '标签页图标', '탭 아이콘'),
+	'favNone': ('None', '出さない', '不显示', '표시 안 함'),
+	'favExt': ('LoopNewTab icon', 'LoopNewTab のアイコン', 'LoopNewTab 图标', 'LoopNewTab 아이콘'),
+	'footerNote': ('The bar at the bottom of the new tab (with "Customize Chrome") is added by Chrome and cannot be removed by extensions. To hide it, right-click the bar and choose to hide the footer, or turn off the footer in "Customize Chrome".', '新しいタブのいちばん下の帯（「Chrome をカスタマイズ」があるもの）は Chrome が付けているもので、拡張機能からは消せません。帯を右クリックして「フッターを非表示」を選ぶか、「Chrome をカスタマイズ」の中でフッターの表示をオフにすると消えます。', '新标签页底部的横条（带有“自定义 Chrome”）由 Chrome 添加，扩展程序无法移除。可以右键点击横条选择隐藏页脚，或在“自定义 Chrome”中关闭页脚显示。', '새 탭 맨 아래의 띠("Chrome 맞춤설정"이 있는 부분)는 Chrome이 붙이는 것이라 확장 프로그램으로는 없앨 수 없습니다. 띠를 마우스 오른쪽 버튼으로 클릭해 바닥글 숨기기를 선택하거나, "Chrome 맞춤설정"에서 바닥글 표시를 끄면 사라집니다.'),
+	'bmSync': ('Sync with a bookmark folder', 'ブックマークのフォルダと同期する', '与书签文件夹同步', '북마크 폴더와 동기화'),
+	'bmGrant': ('Allow access to bookmarks', 'ブックマークへのアクセスを許可', '允许访问书签', '북마크 접근 허용'),
+	'bmNeedPerm': ('Bookmark access is not allowed on this device yet.', 'この端末では、まだブックマークへのアクセスが許可されていません。', '此设备尚未允许访问书签。', '이 기기에서는 아직 북마크 접근이 허용되지 않았습니다.'),
+	'bmFolder': ('Folder', 'フォルダ', '文件夹', '폴더'),
+	'bmHelp': ('Adding, deleting, reordering or renaming shortcuts here also changes the bookmarks, and changes to the bookmarks show up on the new tab right away. Icons are saved in LoopNewTab settings.', 'ここで追加・削除・並べ替え・名前の変更をすると、ブックマークにも反映されます。ブックマーク側の変更も、新しいタブにすぐ反映されます。アイコンは LoopNewTab の設定に保存します。', '在这里添加、删除、排序或重命名会同步到书签，书签的更改也会立即显示在新标签页上。图标保存在 LoopNewTab 设置中。', '여기서 추가·삭제·순서 변경·이름 변경을 하면 북마크에도 반영되고, 북마크 쪽 변경도 새 탭에 바로 반영됩니다. 아이콘은 LoopNewTab 설정에 저장됩니다.'),
+	'bmExport': ('Add my current shortcuts to this folder', '今のショートカットをこのフォルダに追加', '将当前快捷方式添加到此文件夹', '현재 바로가기를 이 폴더에 추가'),
+	'bmExported': ('Added $1', '$1 件追加しました', '已添加 $1 个', '$1개 추가했습니다'),
 }
 
 root = pathlib.Path(__file__).resolve().parent.parent / 'extension' / '_locales'

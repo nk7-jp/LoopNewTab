@@ -28,6 +28,14 @@
 			<label class="row"><input type="checkbox" id="sync"> <span data-i18n="genSync"></span></label>
 			<small class="block" data-i18n="genSyncHelp"></small>
 			<div class="row">
+				<span class="lab" data-i18n="genFavicon"></span>
+				<div class="seg">
+					<label><input type="radio" name="fav" data-k="general.favicon" value="none"> <span data-i18n="favNone"></span></label>
+					<label><input type="radio" name="fav" data-k="general.favicon" value="ext"> <span data-i18n="favExt"></span></label>
+				</div>
+			</div>
+			<p class="note" data-i18n="footerNote"></p>
+			<div class="row">
 				<button type="button" id="export" data-i18n="export"></button>
 				<label class="btn"><span data-i18n="import"></span><input type="file" id="import" accept="application/json,.json" hidden></label>
 				<button type="button" id="reset" class="danger" data-i18n="reset"></button>
@@ -83,6 +91,13 @@
 				<p class="note" data-i18n="srvNote"></p>
 			</div>
 
+			<div class="row" data-show-not="bg.mode=none">
+				<span class="lab" data-i18n="bgFit"></span>
+				<div class="seg">
+					<label><input type="radio" name="fit" data-k="bg.fit" value="cover"> <span data-i18n="fitCover"></span></label>
+					<label><input type="radio" name="fit" data-k="bg.fit" value="contain"> <span data-i18n="fitContain"></span></label>
+				</div>
+			</div>
 			<label class="row"><span class="lab" data-i18n="bgDim"></span><input type="range" min="0" max="80" data-k="bg.dim"><output data-o="bg.dim"></output>%</label>
 			<label class="row"><span class="lab" data-i18n="bgColor"></span><input type="color" data-k="bg.color"></label>
 		</section>
@@ -152,6 +167,21 @@
 			<h2 data-i18n="navShortcuts"></h2>
 			<label class="row"><input type="checkbox" data-k="shortcuts.show"> <span data-i18n="scShow"></span></label>
 			<div class="sub" data-show="shortcuts.show">
+				<label class="row"><input type="checkbox" id="bmOn"> <span data-i18n="bmSync"></span></label>
+				<div class="sub" id="bmBox" hidden>
+					<div class="row" id="bmPermRow" hidden>
+						<button type="button" id="bmGrant" data-i18n="bmGrant"></button>
+						<small data-i18n="bmNeedPerm"></small>
+					</div>
+					<div id="bmMain">
+						<label class="row"><span class="lab" data-i18n="bmFolder"></span><select id="bmFolder"></select></label>
+						<small class="block" data-i18n="bmHelp"></small>
+						<div class="row">
+							<button type="button" id="bmExport" data-i18n="bmExport"></button>
+							<span id="bmState" class="state"></span>
+						</div>
+					</div>
+				</div>
 				<ol id="scList"></ol>
 				<div class="row">
 					<button type="button" id="scAdd" data-i18n="scAdd"></button>
@@ -175,6 +205,7 @@
 
 	<script src="../src/common.js"></script>
 	<script src="../src/i18n.js"></script>
+	<script src="../src/bookmarks.js"></script>
 	<script src="options.js"></script>
 </body>
 </html>

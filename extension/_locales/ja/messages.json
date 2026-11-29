@@ -505,5 +505,47 @@
 	},
 	"scNewTab": {
 		"message": "別のタブで開く"
+	},
+	"bgFit": {
+		"message": "動画の表示"
+	},
+	"fitCover": {
+		"message": "画面いっぱいに拡大（はみ出しは切る）"
+	},
+	"fitContain": {
+		"message": "全体を表示（余白が出る）"
+	},
+	"genFavicon": {
+		"message": "タブのアイコン"
+	},
+	"favNone": {
+		"message": "出さない"
+	},
+	"favExt": {
+		"message": "LoopNewTab のアイコン"
+	},
+	"footerNote": {
+		"message": "新しいタブのいちばん下の帯（「Chrome をカスタマイズ」があるもの）は Chrome が付けているもので、拡張機能からは消せません。帯を右クリックして「フッターを非表示」を選ぶか、「Chrome をカスタマイズ」の中でフッターの表示をオフにすると消えます。"
+	},
+	"bmSync": {
+		"message": "ブックマークのフォルダと同期する"
+	},
+	"bmGrant": {
+		"message": "ブックマークへのアクセスを許可"
+	},
+	"bmNeedPerm": {
+		"message": "この端末では、まだブックマークへのアクセスが許可されていません。"
+	},
+	"bmFolder": {
+		"message": "フォルダ"
+	},
+	"bmHelp": {
+		"message": "ここで追加・削除・並べ替え・名前の変更をすると、ブックマークにも反映されます。ブックマーク側の変更も、新しいタブにすぐ反映されます。アイコンは LoopNewTab の設定に保存します。"
+	},
+	"bmExport": {
+		"message": "今のショートカットをこのフォルダに追加"
+	},
+	"bmExported": {
+		"message": "$1 件追加しました"
 	}
 }

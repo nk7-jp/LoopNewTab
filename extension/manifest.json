@@ -3,7 +3,7 @@
 	"name": "__MSG_extName__",
 	"short_name": "LoopNewTab",
 	"description": "__MSG_extDesc__",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"default_locale": "en",
 	"icons": {
 		"16": "icons/icon16.png",
@@ -38,5 +38,8 @@
 	"optional_host_permissions": [
 		"https://*/*",
 		"http://*/*"
+	],
+	"optional_permissions": [
+		"bookmarks"
 	]
 }

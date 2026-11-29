@@ -505,5 +505,47 @@
 	},
 	"scNewTab": {
 		"message": "Open in a new tab"
+	},
+	"bgFit": {
+		"message": "Video display"
+	},
+	"fitCover": {
+		"message": "Fill the screen (crop edges)"
+	},
+	"fitContain": {
+		"message": "Show the whole video (with margins)"
+	},
+	"genFavicon": {
+		"message": "Tab icon"
+	},
+	"favNone": {
+		"message": "None"
+	},
+	"favExt": {
+		"message": "LoopNewTab icon"
+	},
+	"footerNote": {
+		"message": "The bar at the bottom of the new tab (with \"Customize Chrome\") is added by Chrome and cannot be removed by extensions. To hide it, right-click the bar and choose to hide the footer, or turn off the footer in \"Customize Chrome\"."
+	},
+	"bmSync": {
+		"message": "Sync with a bookmark folder"
+	},
+	"bmGrant": {
+		"message": "Allow access to bookmarks"
+	},
+	"bmNeedPerm": {
+		"message": "Bookmark access is not allowed on this device yet."
+	},
+	"bmFolder": {
+		"message": "Folder"
+	},
+	"bmHelp": {
+		"message": "Adding, deleting, reordering or renaming shortcuts here also changes the bookmarks, and changes to the bookmarks show up on the new tab right away. Icons are saved in LoopNewTab settings."
+	},
+	"bmExport": {
+		"message": "Add my current shortcuts to this folder"
+	},
+	"bmExported": {
+		"message": "Added $1"
 	}
 }

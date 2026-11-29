@@ -505,5 +505,47 @@
 	},
 	"scNewTab": {
 		"message": "在新标签页中打开"
+	},
+	"bgFit": {
+		"message": "视频显示方式"
+	},
+	"fitCover": {
+		"message": "铺满屏幕（裁剪边缘）"
+	},
+	"fitContain": {
+		"message": "显示完整视频（有留白）"
+	},
+	"genFavicon": {
+		"message": "标签页图标"
+	},
+	"favNone": {
+		"message": "不显示"
+	},
+	"favExt": {
+		"message": "LoopNewTab 图标"
+	},
+	"footerNote": {
+		"message": "新标签页底部的横条（带有“自定义 Chrome”）由 Chrome 添加，扩展程序无法移除。可以右键点击横条选择隐藏页脚，或在“自定义 Chrome”中关闭页脚显示。"
+	},
+	"bmSync": {
+		"message": "与书签文件夹同步"
+	},
+	"bmGrant": {
+		"message": "允许访问书签"
+	},
+	"bmNeedPerm": {
+		"message": "此设备尚未允许访问书签。"
+	},
+	"bmFolder": {
+		"message": "文件夹"
+	},
+	"bmHelp": {
+		"message": "在这里添加、删除、排序或重命名会同步到书签，书签的更改也会立即显示在新标签页上。图标保存在 LoopNewTab 设置中。"
+	},
+	"bmExport": {
+		"message": "将当前快捷方式添加到此文件夹"
+	},
+	"bmExported": {
+		"message": "已添加 $1 个"
 	}
 }

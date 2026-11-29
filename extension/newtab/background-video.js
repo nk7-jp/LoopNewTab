@@ -43,6 +43,7 @@ class LntBackground {
 
 	async start(bg) {
 		this.stop();
+		this.bgEl.classList.toggle('contain', bg.fit === 'contain');
 		if (bg.mode === 'youtube') return this.startYouTube(bg.youtube);
 		if (bg.mode === 'server') return this.startServer(bg.server);
 	}
@@ -85,7 +86,12 @@ class LntBackground {
 		};
 		let shuffled = !list || !cfg.shuffle;
 		let currentId = '';
-		const showTimer = setTimeout(() => frame.classList.add('show'), 4000);
+		// 再生が始まった直後や動画が切り替わるときは、YouTube が一時停止などのボタンを一瞬出すので、
+		// 落ち着くまで隠しておいて、少し待ってから見せる
+		let revealTimer = 0;
+		const reveal = (ms) => { clearTimeout(revealTimer); revealTimer = setTimeout(() => frame.classList.add('show'), ms); };
+		const conceal = () => { clearTimeout(revealTimer); frame.classList.remove('show'); };
+		const showTimer = setTimeout(() => frame.classList.add('show'), 8000);
 
 		const onMsg = (e) => {
 			if (e.origin !== LNT_YT_ORIGIN || e.source !== frame.contentWindow) return;
@@ -102,23 +108,34 @@ class LntBackground {
 				send('setLoop', [true]);
 				send('playVideoAt', [Math.floor(Math.random() * info.playlist.length)]);
 			}
-			if (info.playerState === 1) {
-				clearTimeout(showTimer);
-				frame.classList.add('show');
-			}
 			const vd = info.videoData;
 			if (vd && vd.video_id && vd.video_id !== currentId) {
+				if (currentId) conceal(); // 次の動画に切り替わった
 				currentId = vd.video_id;
 				const t = [vd.title, vd.author].filter(Boolean).join(' — ');
 				if (t) this.setSource('▶ ' + t, `https://www.youtube.com/watch?v=${currentId}${list ? '&list=' + list : ''}`);
 			}
 		};
+		const onState = (e) => {
+			if (e.origin !== LNT_YT_ORIGIN || e.source !== frame.contentWindow) return;
+			let data;
+			try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
+			const st = data && data.info && data.info.playerState;
+			if (st === 1) { clearTimeout(showTimer); if (!frame.classList.contains('show')) reveal(1800); }
+			else if (st === 0 || st === -1) conceal();
+		};
 		window.addEventListener('message', onMsg);
+		window.addEventListener('message', onState);
 		// 埋め込みに「状態を教えて」と頼む（YouTube IFrame API と同じやりとり）
 		const listen = () => frame.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'lnt', channel: 'widget' }), LNT_YT_ORIGIN);
 		frame.addEventListener('load', () => { listen(); setTimeout(listen, 1000); });
 
-		this.cleanup.push(() => window.removeEventListener('message', onMsg), () => clearTimeout(showTimer));
+		this.cleanup.push(
+			() => window.removeEventListener('message', onMsg),
+			() => window.removeEventListener('message', onState),
+			() => clearTimeout(showTimer),
+			() => clearTimeout(revealTimer),
+		);
 	}
 
 	// ---------- 自分のサーバー ----------

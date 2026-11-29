@@ -58,12 +58,16 @@
 		for (const b of $('weights').children) b.setAttribute('aria-pressed', String(+b.dataset.v === s.clock.weight));
 		showHide();
 		placeNow();
-		renderShortcuts();
+		scLoad();
 	};
 	const showHide = () => {
 		for (const el of document.querySelectorAll('[data-show]')) {
 			const [k, v] = el.dataset.show.split('=');
 			el.hidden = v === undefined ? !get(k) : get(k) !== v;
+		}
+		for (const el of document.querySelectorAll('[data-show-not]')) {
+			const [k, v] = el.dataset.showNot.split('=');
+			el.hidden = get(k) === v;
 		}
 	};
 	for (const el of inputs) {
@@ -199,6 +203,7 @@
 	});
 
 	// ---------- ショートカット ----------
+	// 普通は s.shortcuts.items を編集する。ブックマーク同期がオンなら、フォルダの中身を直接編集する
 	const favicon = (url) => {
 		try {
 			const u = new URL(url);
@@ -206,19 +211,92 @@
 		} catch (_) { /* 未入力など */ }
 		return '';
 	};
+	const validUrl = (v) => { try { const u = new URL(v); return /^(https?|ftp|file|chrome|edge|about):$/.test(u.protocol) ? u.href : ''; } catch (_) { return ''; } };
+	let bm = { active: false, folderId: '1', items: [] };
+	let pending = []; // ブックマーク同期中に「追加」した、URL がまだのもの
+
+	const scLoad = async () => {
+		const on = s.shortcuts.bookmarks.on;
+		$('bmOn').checked = on;
+		$('bmBox').hidden = !on;
+		const avail = on && await lntBmAvailable();
+		$('bmPermRow').hidden = !on || avail;
+		$('bmMain').hidden = !avail;
+		bm.active = avail;
+		if (avail) {
+			try {
+				const r = await lntBmItems(s.shortcuts);
+				bm.folderId = r.folderId;
+				bm.items = r.items;
+				const sel = $('bmFolder');
+				sel.textContent = '';
+				for (const f of await lntBmFolders()) {
+					const o = document.createElement('option');
+					o.value = f.id;
+					o.textContent = '　'.repeat(f.depth) + (f.title || '—');
+					sel.append(o);
+				}
+				sel.value = bm.folderId;
+			} catch (e) {
+				$('bmState').textContent = String(e.message || e);
+			}
+		}
+		renderShortcuts();
+	};
+
+	// 入力中にブックマークが変わっても、書いている欄は消さない（書き終わってから読み直す）
+	let scDirty = false;
+	const typing = () => document.activeElement?.tagName === 'INPUT' && $('scList').contains(document.activeElement);
+	const scRefresh = () => {
+		if (typing()) { scDirty = true; return; }
+		scLoad();
+	};
+	$('scList').addEventListener('focusout', () => setTimeout(() => {
+		if (scDirty && !typing()) { scDirty = false; scLoad(); }
+	}, 0));
+
+	// 並べ替え（i 番目を j 番目へ）
+	const scMove = async (i, j) => {
+		if (bm.active) {
+			const a = bm.items[i], b = bm.items[j];
+			if (!a || !b || a.id == null || b.id == null) return;
+			await chrome.bookmarks.move(a.id, { parentId: bm.folderId, index: b.index + (a.index < b.index ? 1 : 0) });
+			return; // 画面はブックマークの変更を受けて描き直す
+		}
+		const items = s.shortcuts.items;
+		const [m] = items.splice(i, 1);
+		items.splice(j, 0, m);
+		renderShortcuts();
+		save();
+	};
+	const scDelete = async (i) => {
+		if (bm.active) {
+			const it = bm.items[i];
+			if (it.id == null) { pending.splice(pending.indexOf(it), 1); renderShortcuts(); return; }
+			await chrome.bookmarks.remove(it.id);
+			return;
+		}
+		s.shortcuts.items.splice(i, 1);
+		renderShortcuts();
+		save();
+	};
+
 	let dragFrom = -1;
 	const renderShortcuts = () => {
 		const ol = $('scList');
 		ol.textContent = '';
-		const items = s.shortcuts.items;
+		const items = bm.active ? bm.items.concat(pending) : s.shortcuts.items;
+		if (bm.active) bm.items = items.slice(0, bm.items.length);
 		items.forEach((it, i) => {
+			const isPending = bm.active && it.id == null;
 			const li = document.createElement('li');
+			if (isPending) li.className = 'pending';
 			li.draggable = false;
 			const grip = document.createElement('span');
 			grip.className = 'grip';
 			grip.textContent = '⋮⋮';
 			grip.title = t('scDrag');
-			grip.addEventListener('mousedown', () => { li.draggable = true; });
+			grip.addEventListener('mousedown', () => { li.draggable = !isPending; });
 			li.addEventListener('dragstart', (e) => { dragFrom = i; li.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; });
 			li.addEventListener('dragend', () => { li.draggable = false; li.classList.remove('drag'); });
 			li.addEventListener('dragover', (e) => { e.preventDefault(); li.classList.add('over'); });
@@ -226,12 +304,10 @@
 			li.addEventListener('drop', (e) => {
 				e.preventDefault();
 				li.classList.remove('over');
-				if (dragFrom < 0 || dragFrom === i) return;
-				const [m] = items.splice(dragFrom, 1);
-				items.splice(i, 0, m);
+				if (dragFrom < 0 || dragFrom === i || isPending) return;
+				const from = dragFrom;
 				dragFrom = -1;
-				renderShortcuts();
-				save();
+				scMove(from, i).catch((err) => { $('bmState').textContent = String(err.message || err); });
 			});
 
 			const prev = document.createElement('span');
@@ -252,34 +328,126 @@
 				inp.className = cls;
 				inp.placeholder = ph;
 				inp.value = it[key] || '';
-				inp.addEventListener('input', () => { it[key] = inp.value.trim(); setPrev(); save(); });
 				return inp;
 			};
+			const tIn = mk('t', 'title', t('scName'));
+			const uIn = mk('u', 'url', 'https://…', 'url');
+			const iIn = mk('i', 'icon', t('scIconPh'), 'url');
+
+			if (!bm.active) {
+				for (const [inp, key] of [[tIn, 'title'], [uIn, 'url'], [iIn, 'icon']]) {
+					inp.addEventListener('input', () => { it[key] = inp.value.trim(); setPrev(); save(); });
+				}
+			} else {
+				// 名前・URL はブックマークに、アイコンはこの拡張の設定に保存
+				let titleTimer = 0;
+				tIn.addEventListener('input', () => {
+					it.title = tIn.value;
+					if (isPending) return;
+					clearTimeout(titleTimer);
+					titleTimer = setTimeout(() => chrome.bookmarks.update(it.id, { title: it.title }).catch(() => {}), 400);
+				});
+				uIn.addEventListener('change', async () => {
+					const url = validUrl(uIn.value.trim());
+					if (!url) { uIn.setCustomValidity('URL'); uIn.reportValidity(); return; }
+					uIn.setCustomValidity('');
+					const old = it.url;
+					it.url = url;
+					setPrev();
+					try {
+						if (isPending) {
+							pending.splice(pending.indexOf(it), 1);
+							await chrome.bookmarks.create({ parentId: bm.folderId, title: it.title || '', url });
+							if (it.icon) { s.shortcuts.icons[url] = it.icon; save(); }
+						} else {
+							await chrome.bookmarks.update(it.id, { url });
+							if (old && s.shortcuts.icons[old]) { s.shortcuts.icons[url] = s.shortcuts.icons[old]; delete s.shortcuts.icons[old]; save(); }
+						}
+					} catch (err) {
+						$('bmState').textContent = String(err.message || err);
+					}
+				});
+				iIn.addEventListener('input', () => {
+					it.icon = iIn.value.trim();
+					setPrev();
+					if (isPending || !it.url) return;
+					if (it.icon) s.shortcuts.icons[it.url] = it.icon; else delete s.shortcuts.icons[it.url];
+					save();
+				});
+			}
+
 			const acts = document.createElement('span');
 			acts.className = 'acts';
-			const btn = (t, title, fn) => {
+			const btn = (txt, title, fn) => {
 				const b = document.createElement('button');
 				b.type = 'button';
-				b.textContent = t;
+				b.textContent = txt;
 				b.title = title;
-				b.addEventListener('click', fn);
+				b.addEventListener('click', () => Promise.resolve(fn()).catch((err) => { $('bmState').textContent = String(err.message || err); }));
 				return b;
 			};
+			const last = (bm.active ? bm.items.length : items.length) - 1;
 			acts.append(
-				btn('↑', t('scUp'), () => { if (i > 0) { [items[i - 1], items[i]] = [items[i], items[i - 1]]; renderShortcuts(); save(); } }),
-				btn('↓', t('scDown'), () => { if (i < items.length - 1) { [items[i + 1], items[i]] = [items[i], items[i + 1]]; renderShortcuts(); save(); } }),
-				btn('✕', t('scDelete'), () => { items.splice(i, 1); renderShortcuts(); save(); }),
+				btn('↑', t('scUp'), () => { if (!isPending && i > 0) return scMove(i, i - 1); }),
+				btn('↓', t('scDown'), () => { if (!isPending && i < last) return scMove(i, i + 1); }),
+				btn('✕', t('scDelete'), () => scDelete(i)),
 			);
-			li.append(grip, prev, mk('t', 'title', t('scName')), mk('u', 'url', 'https://…', 'url'), mk('i', 'icon', t('scIconPh'), 'url'), acts);
+			li.append(grip, prev, tIn, uIn, iIn, acts);
 			ol.append(li);
 		});
 	};
 	$('scAdd').addEventListener('click', () => {
-		s.shortcuts.items.push({ title: '', url: '', icon: '' });
+		const it = { title: '', url: '', icon: '' };
+		if (bm.active) pending.push(it); else { s.shortcuts.items.push(it); save(); }
 		renderShortcuts();
-		const last = $('scList').lastElementChild;
-		last?.querySelector('input.t')?.focus();
+		$('scList').lastElementChild?.querySelector('input.t')?.focus();
 	});
+
+	// ブックマーク同期のオン・オフ
+	$('bmOn').addEventListener('change', async () => {
+		if ($('bmOn').checked) {
+			let ok = false;
+			try { ok = await chrome.permissions.request({ permissions: ['bookmarks'] }); } catch (_) { ok = false; }
+			if (!ok) { $('bmOn').checked = false; return; }
+			s.shortcuts.bookmarks.on = true;
+			if (!s.shortcuts.bookmarks.folderPath.length) {
+				try { s.shortcuts.bookmarks.folderPath = await lntBmPath(s.shortcuts.bookmarks.folderId); } catch (_) { /* そのまま */ }
+			}
+		} else {
+			s.shortcuts.bookmarks.on = false;
+			pending = [];
+		}
+		save();
+		scLoad();
+	});
+	$('bmGrant').addEventListener('click', async () => {
+		try { await chrome.permissions.request({ permissions: ['bookmarks'] }); } catch (_) { /* 断られた */ }
+		location.reload(); // 許可したあとに chrome.bookmarks が使えるよう読み直す
+	});
+	$('bmFolder').addEventListener('change', async () => {
+		const id = $('bmFolder').value;
+		s.shortcuts.bookmarks.folderId = id;
+		s.shortcuts.bookmarks.folderPath = await lntBmPath(id);
+		pending = [];
+		save();
+		scLoad();
+	});
+	// 今のショートカット（ここで作った一覧）を、フォルダに足す（同じ URL があれば飛ばす）
+	$('bmExport').addEventListener('click', async () => {
+		const have = new Set(bm.items.map((x) => x.url));
+		let n = 0;
+		for (const it of s.shortcuts.items) {
+			const url = validUrl(it.url);
+			if (!url || have.has(url)) continue;
+			await chrome.bookmarks.create({ parentId: bm.folderId, title: it.title || '', url });
+			if (it.icon) s.shortcuts.icons[url] = it.icon;
+			have.add(url);
+			n++;
+		}
+		save();
+		$('bmState').textContent = t('bmExported', n);
+	});
+	lntBmWatch(scRefresh);
 
 	// ---------- 書き出し・読み込み ----------
 	$('export').addEventListener('click', () => {

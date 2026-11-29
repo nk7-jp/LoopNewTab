@@ -11,6 +11,7 @@
 	:root { --fg: #e6edf3; --mute: #9da7b3; --line: #30363d; --card: #161b22; --page: #0d1117; }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
 	margin: 0;
 	font: 14px/1.6 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
@@ -54,8 +55,8 @@ small, .note, .state { color: var(--mute); font-size: 12.5px; }
 small.block { display: block; margin: -4px 0 8px; }
 .weights button { padding: 3px 10px; border-radius: 99px; }
 .weights button[aria-pressed=true] { border-color: var(--accent); background: rgba(232,98,12,.1); }
-select { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; }
-select option { color: #000; }
+select { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; }
+select option { color: var(--fg); background: var(--card); }
 code { font-size: 12px; background: rgba(127,127,127,.14); padding: 1px 4px; border-radius: 4px; }
 input[type=text], input[type=url], input[type=search], input[type=password], input[type=number], textarea {
 	font: inherit;
@@ -125,3 +126,5 @@ footer a { color: inherit; }
 	#scList li { grid-template-columns: 22px 34px 1fr auto; }
 	#scList li .u, #scList li .i { grid-column: 3 / 5; }
 }
+
+#scList li.pending { opacity: .75; }
