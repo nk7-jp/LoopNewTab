@@ -222,7 +222,7 @@ M = {
 	'favUrlPh': ('Image URL (https://…)', '画像の URL（https://…）', '图片网址（https://…）', '이미지 URL(https://…)'),
 	'favFile': ('Choose a file', 'ファイルを選ぶ', '选择文件', '파일 선택'),
 	'favFromFile': ('Using the image from a file', 'ファイルから読み込んだ画像を使用中', '正在使用从文件载入的图片', '파일에서 불러온 이미지 사용 중'),
-	'favImageHelp': ('Images from a file are shrunk to 64×64 and saved in the settings (shared with your account).', 'ファイルの画像は 64×64 に縮めて設定に保存します（アカウントでも共有されます）。', '文件中的图片会缩小为 64×64 并保存在设置中（也会通过账号同步）。', '파일 이미지는 64×64로 줄여 설정에 저장합니다(계정으로도 공유됩니다).'),
+	'favImageHelp': ('PNG, JPEG, ICO, SVG and other images can be used. Images from a file are shrunk to 64×64 and saved in the settings (shared with your account).', 'PNG・JPEG・ICO・SVG などの画像が使えます。ファイルの画像は 64×64 に縮めて設定に保存します（アカウントでも共有されます）。', '可使用 PNG、JPEG、ICO、SVG 等图片。文件中的图片会缩小为 64×64 并保存在设置中（也会通过账号同步）。', 'PNG·JPEG·ICO·SVG 등의 이미지를 쓸 수 있습니다. 파일 이미지는 64×64로 줄여 설정에 저장합니다(계정으로도 공유됩니다).'),
 	'sizeHelp': ('100% is the standard size. Sizes follow the size of the window.', '100％が標準の大きさです。大きさは画面（ウィンドウ）に合わせて伸び縮みします。', '100% 为标准大小，会随窗口大小缩放。', '100%가 기본 크기이며, 창 크기에 맞춰 커지고 작아집니다.'),
 }
 

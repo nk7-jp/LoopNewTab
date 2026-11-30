@@ -582,7 +582,7 @@
 		"message": "Using the image from a file"
 	},
 	"favImageHelp": {
-		"message": "Images from a file are shrunk to 64×64 and saved in the settings (shared with your account)."
+		"message": "PNG, JPEG, ICO, SVG and other images can be used. Images from a file are shrunk to 64×64 and saved in the settings (shared with your account)."
 	},
 	"sizeHelp": {
 		"message": "100% is the standard size. Sizes follow the size of the window."
