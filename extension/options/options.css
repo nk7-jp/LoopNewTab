@@ -128,3 +128,8 @@ footer a { color: inherit; }
 }
 
 #scList li.pending { opacity: .75; }
+
+input.emoji-in { font-size: 20px; text-align: center; padding: 2px 6px; }
+.fav-prev { width: 32px; height: 32px; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 6px; background: var(--page); }
+.fav-prev img { width: 16px; height: 16px; image-rendering: auto; }
+#favUrl { width: 22em; }

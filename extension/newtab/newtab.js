@@ -1,8 +1,5 @@
 'use strict';
 
-// 透明な 1×1 の画像（タブにアイコンを出さないとき）
-const LNT_BLANK_ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
-
 (async () => {
 	const bg = new LntBackground(document.getElementById('bg'), document.getElementById('source'));
 	const cells = Object.fromEntries([...document.querySelectorAll('.cell')].map((c) => [c.dataset.pos, c]));
@@ -42,7 +39,7 @@ const LNT_BLANK_ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCA
 		// 背景は設定が変わったときだけ作り直す（時計などを変えても動画は止めない）
 		document.getElementById('bg').classList.toggle('contain', s.bg.fit === 'contain');
 		const fav = document.getElementById('fav');
-		fav.href = s.general.favicon === 'ext' ? '../icons/icon32.png' : LNT_BLANK_ICON;
+		fav.href = lntFaviconHref(s.general);
 
 		const key = JSON.stringify(s.bg.mode === 'youtube' ? [s.bg.mode, s.bg.youtube] : s.bg.mode === 'server' ? [s.bg.mode, s.bg.server] : [s.bg.mode]);
 		if (key !== lastBg) {

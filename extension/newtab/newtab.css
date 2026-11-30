@@ -38,6 +38,16 @@ html, body {
 	opacity: 0;
 	transition: opacity .8s ease;
 }
+#bg img.poster {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: opacity .6s ease;
+}
+#bg.contain img.poster { object-fit: contain; }
+#bg img.poster.gone { opacity: 0; }
 #bg .show { opacity: 1; }
 /* プレイリストを読むだけの見えないプレーヤー */
 #bg iframe.probe { width: 320px; height: 180px; top: -400px; left: -400px; transform: none; opacity: 0; }
@@ -62,8 +72,8 @@ html, body {
 	position: fixed;
 	inset: 0;
 	display: grid;
-	/* 真ん中の列は中身の幅（ショートカットの列など）、左右はその残りを分ける。狭い画面でも重ならないように */
-	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	/* 左右の列は中身（時計・天気）より狭くならない。足りないときは真ん中の列が縮み、ショートカットが折り返す */
+	grid-template-columns: 1fr minmax(0, max-content) 1fr;
 	grid-template-rows: 1fr 1fr 1fr;
 	padding: 28px 32px;
 	gap: 16px;
@@ -73,9 +83,10 @@ html, body {
 	display: flex;
 	flex-direction: column;
 	gap: 18px;
-	min-width: 0;
 	min-height: 0;
 }
+/* 真ん中の列だけは縮んでよい（ショートカットが折り返す）。左右は中身の幅を守る */
+.cell[data-pos$="center"], .cell[data-pos="center"] { min-width: 0; }
 .cell > * { pointer-events: auto; }
 .cell[data-pos^="top"] { justify-content: flex-start; }
 .cell[data-pos^="middle"], .cell[data-pos="center"] { justify-content: center; }
@@ -91,19 +102,22 @@ html, body {
 /* 時計 */
 .clock { line-height: 1; user-select: none; }
 .clock .time {
-	font-size: calc(var(--clock-size, 96px));
+	/* 大きさは画面の短い辺に合わせる（100％で、フルHDの画面のときに約 96px） */
+	--clock-size: calc(10vmin * var(--clock-scale, 1));
+	font-size: var(--clock-size);
+	white-space: nowrap;
 	font-weight: var(--clock-weight, 300);
 	letter-spacing: .01em;
 	font-variant-numeric: tabular-nums;
 }
 .clock .time .sec { font-size: .42em; margin-left: .12em; opacity: .85; }
 .clock .time .ampm { font-size: .3em; margin-right: .25em; opacity: .85; }
-.clock .date { margin-top: .5em; font-size: calc(var(--clock-size, 96px) * .2); font-weight: max(400, var(--clock-weight, 300) - 100); opacity: .9; }
+.clock .date { white-space: nowrap; margin-top: .5em; font-size: calc(10vmin * var(--clock-scale, 1) * .2); font-weight: max(400, var(--clock-weight, 300) - 100); opacity: .9; }
 .clock .time .ampm.after { margin: 0 0 0 .25em; }
 
 /* 天気 */
 .weather {
-	font-size: calc(16px * var(--weather-scale, 1));
+	font-size: calc(1.7vmin * var(--weather-scale, 1));
 	display: flex;
 	align-items: center;
 	gap: .7em;
@@ -122,24 +136,28 @@ html, body {
 
 /* ショートカット */
 .shortcuts {
-	display: grid;
-	grid-template-columns: repeat(var(--sc-cols, 6), auto);
-	gap: 14px 10px;
-	justify-content: inherit;
+	--sc-size: calc(5.9vmin * var(--sc-scale, 1));
+	--sc-w: calc(var(--sc-size) + 2.6vmin);
+	--sc-gap: 1vmin;
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(1.4vmin * var(--sc-scale, 1)) var(--sc-gap);
+	/* 1行に並べる数を上限にして、真ん中が狭いときは折り返す */
+	max-width: calc(var(--sc-cols, 6) * (var(--sc-w) + var(--sc-gap)));
+	justify-content: center;
 }
-.cell[data-pos$="left"] .shortcuts { justify-content: start; }
-.cell[data-pos$="center"] .shortcuts, .cell[data-pos="center"] .shortcuts { justify-content: center; }
-.cell[data-pos$="right"] .shortcuts { justify-content: end; }
+.cell[data-pos$="left"] .shortcuts { justify-content: flex-start; }
+.cell[data-pos$="right"] .shortcuts { justify-content: flex-end; }
 .sc {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 6px;
-	width: calc(var(--sc-size, 56px) + 26px);
+	gap: .6vmin;
+	width: var(--sc-w);
 	color: inherit;
 	text-decoration: none;
 	border-radius: 14px;
-	padding: 8px 2px 6px;
+	padding: .8vmin 2px .6vmin;
 	transition: background .15s;
 	font: inherit;
 	border: 0;
@@ -148,8 +166,8 @@ html, body {
 }
 .sc:hover, .sc:focus-visible { background: rgba(255,255,255,.14); outline: none; }
 .sc .ic {
-	width: var(--sc-size, 56px);
-	height: var(--sc-size, 56px);
+	width: var(--sc-size);
+	height: var(--sc-size);
 	border-radius: 28%;
 	background: rgba(255,255,255,.9);
 	display: grid;
@@ -159,9 +177,9 @@ html, body {
 }
 .sc .ic img { width: 56%; height: 56%; object-fit: contain; }
 .sc .ic img.full { width: 100%; height: 100%; object-fit: cover; }
-.sc .ic .letter { color: #333; font-weight: 700; font-size: calc(var(--sc-size, 56px) * .42); }
+.sc .ic .letter { color: #333; font-weight: 700; font-size: calc(var(--sc-size) * .42); }
 .sc .label {
-	font-size: 12.5px;
+	font-size: max(11px, calc(1.3vmin * var(--sc-scale, 1)));
 	max-width: 100%;
 	overflow: hidden;
 	text-overflow: ellipsis;

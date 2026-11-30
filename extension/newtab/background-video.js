@@ -78,9 +78,20 @@ class LntBackground {
 	}
 
 	// プレイリストの動画IDを取る（6時間覚えておく）。見えない小さなプレーヤーで読む
+	// 前に読んだ一覧があれば、待たずにそれを使う（6時間たっていたら、動画が始まってから裏で読み直す）
 	async ytPlaylistIds(list) {
 		const { ytList } = await chrome.storage.local.get('ytList');
-		if (ytList && ytList.list === list && ytList.ids.length && Date.now() - ytList.at < 6 * 3600e3) return ytList.ids;
+		if (ytList && ytList.list === list && ytList.ids.length) {
+			if (Date.now() - ytList.at > 6 * 3600e3) {
+				const timer = setTimeout(() => this.ytFetchPlaylist(list, ytList).catch(() => {}), 15000);
+				this.cleanup.push(() => clearTimeout(timer));
+			}
+			return ytList.ids;
+		}
+		return this.ytFetchPlaylist(list, ytList);
+	}
+
+	async ytFetchPlaylist(list, ytList) {
 		const ids = await new Promise((resolve) => {
 			const f = document.createElement('iframe');
 			f.className = 'probe';
@@ -142,7 +153,17 @@ class LntBackground {
 		this.setSource('▶ YouTube', linkFor(order[0]));
 
 		// 再生が始まったら見せる（読み込み中の黒い画面を出さないため）
-		const showTimer = setTimeout(() => frame.classList.add('show'), 8000);
+		// 読み込みの間はサムネイルを出しておき、再生が始まったらすぐ動画に切り替える
+		const poster = document.createElement('img');
+		poster.className = 'poster';
+		poster.alt = '';
+		poster.src = `https://i.ytimg.com/vi/${order[0]}/maxresdefault.jpg`;
+		poster.addEventListener('error', () => { if (!poster.src.includes('hqdefault')) poster.src = `https://i.ytimg.com/vi/${order[0]}/hqdefault.jpg`; });
+		poster.addEventListener('load', () => { if (poster.naturalWidth <= 120 && !poster.src.includes('hqdefault')) poster.src = `https://i.ytimg.com/vi/${order[0]}/hqdefault.jpg`; });
+		this.bgEl.insertBefore(poster, frame);
+		const showVideo = () => { frame.classList.add('show'); poster.classList.add('gone'); };
+		const showTimer = setTimeout(showVideo, 8000);
+		let ending = false; // 終わりの直前に次へ切り替え済みか
 
 		let errors = 0;
 		const next = () => {
@@ -164,8 +185,13 @@ class LntBackground {
 				return;
 			}
 			const st = info.playerState;
-			if (st === 1) { errors = 0; clearTimeout(showTimer); frame.classList.add('show'); }
-			if (st === 0) next(); // 終わったら次（1本ならはじめから）
+			if (st === 1) { errors = 0; clearTimeout(showTimer); showVideo(); ending = false; }
+			// 終わりの画面（関連動画など）が出る前に、1秒ほど手前で次へ（1本ならはじめから）
+			if (!ending && typeof info.currentTime === 'number' && info.duration > 3 && info.currentTime >= info.duration - 1.2) {
+				ending = true;
+				next();
+			}
+			if (st === 0 && !ending) next();
 			const vd = info.videoData;
 			if (vd && vd.video_id && vd.video_id !== currentId) {
 				currentId = vd.video_id;

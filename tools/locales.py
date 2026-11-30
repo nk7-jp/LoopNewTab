@@ -188,7 +188,7 @@ M = {
 	'scUp': ('Move up', '上へ', '上移', '위로'),
 	'scDown': ('Move down', '下へ', '下移', '아래로'),
 	'scDelete': ('Delete', '消す', '删除', '삭제'),
-	'scCols': ('Per row', '1行に並べる数', '每行数量', '한 줄에 놓을 수'),
+	'scCols': ('Max per row', '1行に並べる数（最大）', '每行最多数量', '한 줄에 놓을 최대 수'),
 	'unitItems': ('', '個', '个', '개'),
 	'scSize': ('Icon size', 'アイコンの大きさ', '图标大小', '아이콘 크기'),
 	'scLabels': ('Show names', '名前を出す', '显示名称', '이름 표시'),
@@ -215,6 +215,15 @@ M = {
 	# ---- 0.4.1 で追加
 	'bmPermDenied': ('Bookmark access was not allowed. Press the button again and choose Allow.', 'ブックマークへのアクセスが許可されませんでした。もう一度押して「許可」を選んでください。', '未允许访问书签。请再按一次并选择“允许”。', '북마크 접근이 허용되지 않았습니다. 다시 눌러 "허용"을 선택하세요.'),
 	'bmPermError': ('Could not ask for bookmark access: $1 (if you just updated the extension, reload it at chrome://extensions)', 'ブックマークへのアクセスを求められませんでした：$1（拡張機能を更新した直後なら、chrome://extensions で再読み込みしてください）', '无法请求书签权限：$1（如果刚更新了扩展程序，请在 chrome://extensions 中重新加载）', '북마크 접근을 요청할 수 없습니다: $1(확장 프로그램을 방금 업데이트했다면 chrome://extensions에서 새로고침하세요)'),
+	# ---- 0.5.0 で追加
+	'favEmoji': ('Emoji', '絵文字', '表情符号', '이모지'),
+	'favImage': ('Image', '画像', '图片', '이미지'),
+	'favEmojiHelp': ('Enter one emoji (e.g. 🏍️ 🌄 ⭐).', '絵文字を1つ入れてください（例：🏍️ 🌄 ⭐）。', '输入一个表情符号（例如 🏍️ 🌄 ⭐）。', '이모지를 하나 입력하세요(예: 🏍️ 🌄 ⭐).'),
+	'favUrlPh': ('Image URL (https://…)', '画像の URL（https://…）', '图片网址（https://…）', '이미지 URL(https://…)'),
+	'favFile': ('Choose a file', 'ファイルを選ぶ', '选择文件', '파일 선택'),
+	'favFromFile': ('Using the image from a file', 'ファイルから読み込んだ画像を使用中', '正在使用从文件载入的图片', '파일에서 불러온 이미지 사용 중'),
+	'favImageHelp': ('Images from a file are shrunk to 64×64 and saved in the settings (shared with your account).', 'ファイルの画像は 64×64 に縮めて設定に保存します（アカウントでも共有されます）。', '文件中的图片会缩小为 64×64 并保存在设置中（也会通过账号同步）。', '파일 이미지는 64×64로 줄여 설정에 저장합니다(계정으로도 공유됩니다).'),
+	'sizeHelp': ('100% is the standard size. Sizes follow the size of the window.', '100％が標準の大きさです。大きさは画面（ウィンドウ）に合わせて伸び縮みします。', '100% 为标准大小，会随窗口大小缩放。', '100%가 기본 크기이며, 창 크기에 맞춰 커지고 작아집니다.'),
 }
 
 root = pathlib.Path(__file__).resolve().parent.parent / 'extension' / '_locales'

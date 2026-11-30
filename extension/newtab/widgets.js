@@ -5,7 +5,7 @@
 function lntClock(cfg) {
 	const el = document.createElement('div');
 	el.className = 'clock shadow';
-	el.style.setProperty('--clock-size', Math.max(24, Math.min(240, cfg.size | 0)) + 'px');
+	el.style.setProperty('--clock-scale', Math.max(30, Math.min(300, cfg.scale | 0)) / 100);
 	el.style.setProperty('--clock-weight', Math.max(100, Math.min(900, cfg.weight | 0)));
 	const time = document.createElement('div');
 	time.className = 'time';
@@ -91,7 +91,7 @@ async function lntWeatherData(lat, lon) {
 function lntWeather(cfg) {
 	const el = document.createElement('div');
 	el.className = 'weather shadow msg';
-	el.style.setProperty('--weather-scale', Math.max(50, Math.min(250, cfg.size | 0)) / 100);
+	el.style.setProperty('--weather-scale', Math.max(30, Math.min(300, cfg.size | 0)) / 100);
 	el.title = t('wSource');
 	el.textContent = t('wLoading');
 	let alive = true;
@@ -308,7 +308,7 @@ function lntShortcuts(cfg) {
 	const el = document.createElement('nav');
 	el.className = 'shortcuts';
 	el.style.setProperty('--sc-cols', Math.max(1, Math.min(12, cfg.cols | 0)));
-	el.style.setProperty('--sc-size', Math.max(24, Math.min(128, cfg.size | 0)) + 'px');
+	el.style.setProperty('--sc-scale', Math.max(30, Math.min(300, cfg.scale | 0)) / 100);
 	for (const item of cfg.items) {
 		if (!item || (!item.url && !item.folder)) continue;
 		let a;

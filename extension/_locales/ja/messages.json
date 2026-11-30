@@ -492,7 +492,7 @@
 		"message": "消す"
 	},
 	"scCols": {
-		"message": "1行に並べる数"
+		"message": "1行に並べる数（最大）"
 	},
 	"unitItems": {
 		"message": "個"
@@ -562,5 +562,29 @@
 	},
 	"bmPermError": {
 		"message": "ブックマークへのアクセスを求められませんでした：$1（拡張機能を更新した直後なら、chrome://extensions で再読み込みしてください）"
+	},
+	"favEmoji": {
+		"message": "絵文字"
+	},
+	"favImage": {
+		"message": "画像"
+	},
+	"favEmojiHelp": {
+		"message": "絵文字を1つ入れてください（例：🏍️ 🌄 ⭐）。"
+	},
+	"favUrlPh": {
+		"message": "画像の URL（https://…）"
+	},
+	"favFile": {
+		"message": "ファイルを選ぶ"
+	},
+	"favFromFile": {
+		"message": "ファイルから読み込んだ画像を使用中"
+	},
+	"favImageHelp": {
+		"message": "ファイルの画像は 64×64 に縮めて設定に保存します（アカウントでも共有されます）。"
+	},
+	"sizeHelp": {
+		"message": "100％が標準の大きさです。大きさは画面（ウィンドウ）に合わせて伸び縮みします。"
 	}
 }

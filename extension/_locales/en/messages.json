@@ -492,7 +492,7 @@
 		"message": "Delete"
 	},
 	"scCols": {
-		"message": "Per row"
+		"message": "Max per row"
 	},
 	"unitItems": {
 		"message": ""
@@ -562,5 +562,29 @@
 	},
 	"bmPermError": {
 		"message": "Could not ask for bookmark access: $1 (if you just updated the extension, reload it at chrome://extensions)"
+	},
+	"favEmoji": {
+		"message": "Emoji"
+	},
+	"favImage": {
+		"message": "Image"
+	},
+	"favEmojiHelp": {
+		"message": "Enter one emoji (e.g. 🏍️ 🌄 ⭐)."
+	},
+	"favUrlPh": {
+		"message": "Image URL (https://…)"
+	},
+	"favFile": {
+		"message": "Choose a file"
+	},
+	"favFromFile": {
+		"message": "Using the image from a file"
+	},
+	"favImageHelp": {
+		"message": "Images from a file are shrunk to 64×64 and saved in the settings (shared with your account)."
+	},
+	"sizeHelp": {
+		"message": "100% is the standard size. Sizes follow the size of the window."
 	}
 }

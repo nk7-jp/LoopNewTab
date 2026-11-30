@@ -59,6 +59,7 @@
 		showHide();
 		placeNow();
 		scLoad();
+		favPreview();
 	};
 	const showHide = () => {
 		for (const el of document.querySelectorAll('[data-show]')) {
@@ -516,6 +517,50 @@
 		await relabel();
 		fill();
 		save();
+	});
+
+	// ---------- タブのアイコン ----------
+	const favPreview = () => {
+		for (const [id, kind] of [['favPrevEmoji', 'emoji'], ['favPrevImage', 'image']]) {
+			const box = $(id);
+			box.textContent = '';
+			const href = lntFaviconHref({ ...s.general, favicon: kind });
+			if (href === LNT_BLANK_ICON) continue;
+			const img = document.createElement('img');
+			img.alt = '';
+			img.src = href;
+			box.append(img);
+		}
+		$('favUrl').value = s.general.faviconImage.startsWith('data:') ? '' : s.general.faviconImage;
+		$('favUrl').placeholder = s.general.faviconImage.startsWith('data:') ? t('favFromFile') : t('favUrlPh');
+	};
+	document.querySelector('[data-k="general.faviconEmoji"]').addEventListener('input', favPreview);
+	$('favUrl').addEventListener('change', () => {
+		const v = $('favUrl').value.trim();
+		if (v && !/^https?:\/\//.test(v)) { $('favUrl').setCustomValidity('URL'); $('favUrl').reportValidity(); return; }
+		$('favUrl').setCustomValidity('');
+		s.general.faviconImage = v;
+		favPreview();
+		save();
+	});
+	// ファイルの画像は 64×64 に縮めて設定に入れる（アカウントで共有できる大きさにする）
+	$('favFile').addEventListener('change', async (e) => {
+		const f = e.target.files[0];
+		e.target.value = '';
+		if (!f) return;
+		try {
+			const bmp = await createImageBitmap(f);
+			const c = document.createElement('canvas');
+			c.width = c.height = 64;
+			const r = Math.min(64 / bmp.width, 64 / bmp.height);
+			const w = bmp.width * r, h = bmp.height * r;
+			c.getContext('2d').drawImage(bmp, (64 - w) / 2, (64 - h) / 2, w, h);
+			s.general.faviconImage = c.toDataURL('image/png');
+			favPreview();
+			save();
+		} catch (err) {
+			alert(t('importFail', err.message || err));
+		}
 	});
 
 	// ---------- 時計の太さ ----------

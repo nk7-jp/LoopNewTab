@@ -10,7 +10,9 @@ const LNT_POSITIONS = [
 const LNT_DEFAULTS = {
 	general: {
 		lang: 'auto', // auto | en | ja | zh_CN | ko
-		favicon: 'none', // none（タブにアイコンを出さない）| ext（LoopNewTab のアイコン）
+		favicon: 'none', // none（出さない）| ext（LoopNewTab のアイコン）| emoji | image
+		faviconEmoji: '🏍️',
+		faviconImage: '', // 画像の URL、またはファイルから読み込んだ小さな画像（data:）
 	},
 	bg: {
 		mode: 'none', // none | youtube | server
@@ -35,7 +37,7 @@ const LNT_DEFAULTS = {
 		seconds: false,
 		date: true,
 		pos: 'bottom-right',
-		size: 96,
+		scale: 100, // 大きさ（％）。100％が標準で、画面の大きさに合わせて伸び縮みする
 		weight: 300,
 	},
 	weather: {
@@ -46,7 +48,7 @@ const LNT_DEFAULTS = {
 		wind: true,
 		rain: true,
 		pos: 'top-right',
-		size: 100,
+		size: 100, // 大きさ（％）
 	},
 	shortcuts: {
 		show: true,
@@ -61,8 +63,8 @@ const LNT_DEFAULTS = {
 			folderPath: [], // 別の端末で ID が違うとき用に、フォルダ名の並びも持つ
 		},
 		icons: {}, // ブックマーク同期のときの { URL: アイコン画像の URL }
-		cols: 6,
-		size: 56,
+		cols: 6, // 1行に並べる最大の数（狭いときは折り返す）
+		scale: 100, // 大きさ（％）
 		labels: true,
 		newTab: false,
 		pos: 'bottom-center',
@@ -132,7 +134,16 @@ async function lntLoad() {
 			await chrome.storage.local.remove('settings');
 		}
 	}
-	return lntMerge(LNT_DEFAULTS, raw || {});
+	return lntMerge(LNT_DEFAULTS, lntMigrate(raw || {}));
+}
+
+// 0.4 まではの時計・ショートカットの大きさを px で持っていたので、％にする
+// （標準の大きさ＝時計 96px・アイコン 56px を 100％として換算）
+function lntMigrate(raw) {
+	const pct = (px, base) => Math.max(30, Math.min(300, Math.round(px / base * 10) * 10));
+	if (raw.clock && raw.clock.scale === undefined && typeof raw.clock.size === 'number') raw.clock.scale = pct(raw.clock.size, 96);
+	if (raw.shortcuts && raw.shortcuts.scale === undefined && typeof raw.shortcuts.size === 'number') raw.shortcuts.scale = pct(raw.shortcuts.size, 56);
+	return raw;
 }
 
 async function lntSave(settings) {
@@ -155,6 +166,29 @@ async function lntSetSync(on, current) {
 
 function lntIsCfgChange(changes) {
 	return Object.keys(changes).some((k) => k.startsWith('cfg_') || k === 'syncOff');
+}
+
+// ---------- タブのアイコン ----------
+const LNT_BLANK_ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+
+function lntEmojiIcon(text) {
+	const c = document.createElement('canvas');
+	c.width = c.height = 64;
+	const g = c.getContext('2d');
+	g.textAlign = 'center';
+	g.textBaseline = 'middle';
+	g.font = '52px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
+	g.fillText(String(text || '').trim(), 32, 36);
+	return c.toDataURL('image/png');
+}
+
+function lntFaviconHref(general) {
+	switch (general.favicon) {
+		case 'ext': return chrome.runtime.getURL('icons/icon32.png');
+		case 'emoji': return general.faviconEmoji.trim() ? lntEmojiIcon(general.faviconEmoji) : LNT_BLANK_ICON;
+		case 'image': return /^(https?:|data:image\/)/.test(general.faviconImage) ? general.faviconImage : LNT_BLANK_ICON;
+		default: return LNT_BLANK_ICON;
+	}
 }
 
 // ---------- URL の読み取り ----------

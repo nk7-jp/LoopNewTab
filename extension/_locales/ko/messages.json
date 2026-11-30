@@ -492,7 +492,7 @@
 		"message": "삭제"
 	},
 	"scCols": {
-		"message": "한 줄에 놓을 수"
+		"message": "한 줄에 놓을 최대 수"
 	},
 	"unitItems": {
 		"message": "개"
@@ -562,5 +562,29 @@
 	},
 	"bmPermError": {
 		"message": "북마크 접근을 요청할 수 없습니다: $1(확장 프로그램을 방금 업데이트했다면 chrome://extensions에서 새로고침하세요)"
+	},
+	"favEmoji": {
+		"message": "이모지"
+	},
+	"favImage": {
+		"message": "이미지"
+	},
+	"favEmojiHelp": {
+		"message": "이모지를 하나 입력하세요(예: 🏍️ 🌄 ⭐)."
+	},
+	"favUrlPh": {
+		"message": "이미지 URL(https://…)"
+	},
+	"favFile": {
+		"message": "파일 선택"
+	},
+	"favFromFile": {
+		"message": "파일에서 불러온 이미지 사용 중"
+	},
+	"favImageHelp": {
+		"message": "파일 이미지는 64×64로 줄여 설정에 저장합니다(계정으로도 공유됩니다)."
+	},
+	"sizeHelp": {
+		"message": "100%가 기본 크기이며, 창 크기에 맞춰 커지고 작아집니다."
 	}
 }

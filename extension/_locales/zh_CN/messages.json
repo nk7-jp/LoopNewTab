@@ -492,7 +492,7 @@
 		"message": "删除"
 	},
 	"scCols": {
-		"message": "每行数量"
+		"message": "每行最多数量"
 	},
 	"unitItems": {
 		"message": "个"
@@ -562,5 +562,29 @@
 	},
 	"bmPermError": {
 		"message": "无法请求书签权限：$1（如果刚更新了扩展程序，请在 chrome://extensions 中重新加载）"
+	},
+	"favEmoji": {
+		"message": "表情符号"
+	},
+	"favImage": {
+		"message": "图片"
+	},
+	"favEmojiHelp": {
+		"message": "输入一个表情符号（例如 🏍️ 🌄 ⭐）。"
+	},
+	"favUrlPh": {
+		"message": "图片网址（https://…）"
+	},
+	"favFile": {
+		"message": "选择文件"
+	},
+	"favFromFile": {
+		"message": "正在使用从文件载入的图片"
+	},
+	"favImageHelp": {
+		"message": "文件中的图片会缩小为 64×64 并保存在设置中（也会通过账号同步）。"
+	},
+	"sizeHelp": {
+		"message": "100% 为标准大小，会随窗口大小缩放。"
 	}
 }
