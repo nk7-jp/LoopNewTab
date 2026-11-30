@@ -143,7 +143,7 @@ html, body {
 	flex-wrap: wrap;
 	gap: calc(1.4vmin * var(--sc-scale, 1)) var(--sc-gap);
 	/* 1行に並べる数を上限にして、真ん中が狭いときは折り返す */
-	max-width: calc(var(--sc-cols, 6) * (var(--sc-w) + var(--sc-gap)));
+	max-width: calc(var(--sc-per, var(--sc-cols, 6)) * (var(--sc-w) + var(--sc-gap)));
 	justify-content: center;
 }
 .cell[data-pos$="left"] .shortcuts { justify-content: flex-start; }

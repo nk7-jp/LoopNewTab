@@ -335,5 +335,23 @@ function lntShortcuts(cfg) {
 		}
 		el.append(a);
 	}
-	return { el, stop: lntClosePop };
+
+	// 折り返すときは、各段の数をそろえる（8個なら 4・4、7個なら 4・3）
+	let raf = 0;
+	const balance = () => {
+		cancelAnimationFrame(raf);
+		el.style.removeProperty('--sc-per');
+		raf = requestAnimationFrame(() => {
+			const kids = [...el.children];
+			if (kids.length < 2 || !el.isConnected) return;
+			const top = kids[0].offsetTop;
+			const fit = kids.filter((k) => k.offsetTop === top).length;
+			if (fit >= kids.length) return;
+			const rows = Math.ceil(kids.length / fit);
+			el.style.setProperty('--sc-per', Math.ceil(kids.length / rows));
+		});
+	};
+	requestAnimationFrame(balance);
+	window.addEventListener('resize', balance);
+	return { el, stop: () => { lntClosePop(); cancelAnimationFrame(raf); window.removeEventListener('resize', balance); } };
 }
