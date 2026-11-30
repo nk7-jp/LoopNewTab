@@ -225,7 +225,7 @@
 		"message": "通过 Google 账号同步设置"
 	},
 	"genSyncHelp": {
-		"message": "背景、时钟、天气和快捷方式的设置（包括服务器认证值）会同步到登录同一账号并开启同步的所有 Chrome。视频文件本身不同步，由各设备分别下载保存。"
+		"message": "背景、时钟、天气和快捷方式的设置（包括服务器认证值）会同步到登录同一账号并开启同步的所有 Chrome。视频文件本身不同步，由各设备分别下载保存。只有“打开新标签页时的声音”按电脑分别设置。"
 	},
 	"syncOnLoaded": {
 		"message": "已载入账号中保存的设置"
@@ -586,5 +586,38 @@
 	},
 	"sizeHelp": {
 		"message": "100% 为标准大小，会随窗口大小缩放。"
+	},
+	"soundOn": {
+		"message": "打开声音"
+	},
+	"soundOff": {
+		"message": "静音"
+	},
+	"volume": {
+		"message": "音量"
+	},
+	"audioStart": {
+		"message": "打开新标签页时的声音"
+	},
+	"audioMuted": {
+		"message": "始终静音开始"
+	},
+	"audioLast": {
+		"message": "沿用上一个标签页的状态"
+	},
+	"audioSound": {
+		"message": "始终有声开始"
+	},
+	"audioNote": {
+		"message": "可以用新标签页左下角的扬声器按钮切换声音（有声音时，将鼠标移到按钮上即可调节音量）。只有前台的标签页会发出声音。如果 Chrome 的自动播放限制导致无法有声开始，会以静音开始，请按下按钮。"
+	},
+	"ytPlaylistPlayer": {
+		"message": "使用 YouTube 播放列表播放器"
+	},
+	"ytPlaylistPlayerHelp": {
+		"message": "由 YouTube 自行切换到下一个视频，衔接可能更自然。切换时屏幕中央会短暂出现“上一个・暂停・下一个”按钮。"
+	},
+	"audioStartLocal": {
+		"message": "此设置按电脑分别保存，不会通过 Google 账号与其他设备同步。"
 	}
 }

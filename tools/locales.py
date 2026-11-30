@@ -91,7 +91,7 @@ M = {
 	'genLang': ('Language', '表示する言語', '显示语言', '표시 언어'),
 	'langAuto': ('Automatic (Chrome language)', '自動（Chrome の言語）', '自动（Chrome 语言）', '자동(Chrome 언어)'),
 	'genSync': ('Share settings with your Google account', '設定を Google アカウントで共有する', '通过 Google 账号同步设置', 'Google 계정으로 설정 공유'),
-	'genSyncHelp': ('Background, clock, weather and shortcut settings (including the server auth value) are synced to every Chrome signed in to the same account with sync on. Video files themselves are not synced; each device downloads and stores them.', '背景・時計・天気・ショートカットの設定（サーバーの認証の値も含む）を、同じアカウントでログインして同期をオンにしている Chrome すべてで共有します。動画ファイルそのものは共有せず、端末ごとにダウンロードして保存します。', '背景、时钟、天气和快捷方式的设置（包括服务器认证值）会同步到登录同一账号并开启同步的所有 Chrome。视频文件本身不同步，由各设备分别下载保存。', '배경·시계·날씨·바로가기 설정(서버 인증 값 포함)을 같은 계정으로 로그인해 동기화를 켠 모든 Chrome에서 공유합니다. 동영상 파일 자체는 공유하지 않고 기기마다 내려받아 저장합니다.'),
+	'genSyncHelp': ('Background, clock, weather and shortcut settings (including the server auth value) are synced to every Chrome signed in to the same account with sync on. Video files themselves are not synced; each device downloads and stores them. Only "Sound when opening a new tab" is kept per computer.', '背景・時計・天気・ショートカットの設定（サーバーの認証の値も含む）を、同じアカウントでログインして同期をオンにしている Chrome すべてで共有します。動画ファイルそのものは共有せず、端末ごとにダウンロードして保存します。「新しいタブを開いたときの音」だけは PC ごとの設定です。', '背景、时钟、天气和快捷方式的设置（包括服务器认证值）会同步到登录同一账号并开启同步的所有 Chrome。视频文件本身不同步，由各设备分别下载保存。只有“打开新标签页时的声音”按电脑分别设置。', '배경·시계·날씨·바로가기 설정(서버 인증 값 포함)을 같은 계정으로 로그인해 동기화를 켠 모든 Chrome에서 공유합니다. 동영상 파일 자체는 공유하지 않고 기기마다 내려받아 저장합니다. "새 탭을 열 때 소리"만 PC마다 따로 설정합니다.'),
 	'syncOnLoaded': ('Loaded the settings saved in your account', 'アカウントに保存されていた設定を読み込みました', '已载入账号中保存的设置', '계정에 저장된 설정을 불러왔습니다'),
 	'export': ('Export settings to a file', '設定をファイルに書き出す', '将设置导出为文件', '설정을 파일로 내보내기'),
 	'import': ('Import from a file', 'ファイルから読み込む', '从文件导入', '파일에서 불러오기'),
@@ -224,6 +224,18 @@ M = {
 	'favFromFile': ('Using the image from a file', 'ファイルから読み込んだ画像を使用中', '正在使用从文件载入的图片', '파일에서 불러온 이미지 사용 중'),
 	'favImageHelp': ('PNG, JPEG, ICO, SVG and other images can be used. Images from a file are shrunk to 64×64 and saved in the settings (shared with your account).', 'PNG・JPEG・ICO・SVG などの画像が使えます。ファイルの画像は 64×64 に縮めて設定に保存します（アカウントでも共有されます）。', '可使用 PNG、JPEG、ICO、SVG 等图片。文件中的图片会缩小为 64×64 并保存在设置中（也会通过账号同步）。', 'PNG·JPEG·ICO·SVG 등의 이미지를 쓸 수 있습니다. 파일 이미지는 64×64로 줄여 설정에 저장합니다(계정으로도 공유됩니다).'),
 	'sizeHelp': ('100% is the standard size. Sizes follow the size of the window.', '100％が標準の大きさです。大きさは画面（ウィンドウ）に合わせて伸び縮みします。', '100% 为标准大小，会随窗口大小缩放。', '100%가 기본 크기이며, 창 크기에 맞춰 커지고 작아집니다.'),
+	# ---- 0.6.0 で追加
+	'soundOn': ('Turn sound on', '音を出す', '打开声音', '소리 켜기'),
+	'soundOff': ('Mute', '消音にする', '静音', '음소거'),
+	'volume': ('Volume', '音量', '音量', '음량'),
+	'audioStart': ('Sound when opening a new tab', '新しいタブを開いたときの音', '打开新标签页时的声音', '새 탭을 열 때 소리'),
+	'audioMuted': ('Always start muted', 'いつも消音で始める', '始终静音开始', '항상 음소거로 시작'),
+	'audioLast': ('Same as the last tab', '前のタブの状態を引き継ぐ', '沿用上一个标签页的状态', '이전 탭 상태 유지'),
+	'audioSound': ('Always start with sound', 'いつも音ありで始める', '始终有声开始', '항상 소리 켜고 시작'),
+	'audioNote': ('Use the speaker button at the bottom left of the new tab to turn sound on or off (hover it to change the volume). Only the tab in front plays sound. If Chrome blocks starting with sound, the video starts muted; press the button to turn sound on.', '新しいタブの左下のスピーカーのボタンで、音を出す・消すを切り替えられます（音が出ているときは、ボタンにカーソルを乗せると音量を変えられます）。音が出るのは、表に出ているタブだけです。Chrome の自動再生の制限で音ありで始められないときは消音で始まるので、ボタンを押してください。', '可以用新标签页左下角的扬声器按钮切换声音（有声音时，将鼠标移到按钮上即可调节音量）。只有前台的标签页会发出声音。如果 Chrome 的自动播放限制导致无法有声开始，会以静音开始，请按下按钮。', '새 탭 왼쪽 아래의 스피커 버튼으로 소리를 켜고 끌 수 있습니다(소리가 나는 동안 버튼에 마우스를 올리면 음량을 바꿀 수 있습니다). 소리는 앞에 보이는 탭에서만 납니다. Chrome의 자동 재생 제한으로 소리를 켠 채 시작할 수 없으면 음소거로 시작하므로 버튼을 눌러 주세요.'),
+	'ytPlaylistPlayer': ('Use the YouTube playlist player', 'YouTube のプレイリスト用プレーヤーを使う', '使用 YouTube 播放列表播放器', 'YouTube 재생목록 플레이어 사용'),
+	'ytPlaylistPlayerHelp': ('YouTube switches to the next video itself, which may make transitions smoother. Previous/pause/next buttons appear briefly in the center when videos switch.', '次の動画への切り替えを YouTube に任せます。つなぎ目が自然になることがありますが、切り替わるときに画面の真ん中に「前へ・一時停止・次へ」のボタンが少しの間出ます。', '由 YouTube 自行切换到下一个视频，衔接可能更自然。切换时屏幕中央会短暂出现“上一个・暂停・下一个”按钮。', '다음 동영상으로의 전환을 YouTube에 맡깁니다. 이어짐이 자연스러워질 수 있지만, 전환할 때 화면 가운데에 "이전·일시정지·다음" 버튼이 잠시 나타납니다.'),
+	'audioStartLocal': ('This setting is per computer and is not shared with your Google account.', 'この設定は PC ごとで、Google アカウントでほかの端末とは共有しません。', '此设置按电脑分别保存，不会通过 Google 账号与其他设备同步。', '이 설정은 PC마다 따로 저장되며 Google 계정으로 다른 기기와 공유하지 않습니다.'),
 }
 
 root = pathlib.Path(__file__).resolve().parent.parent / 'extension' / '_locales'

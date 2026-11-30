@@ -79,6 +79,8 @@
 					<small data-i18n="ytSourceHelp"></small>
 				</label>
 				<label class="row"><input type="checkbox" data-k="bg.youtube.shuffle"> <span data-i18n="ytShuffle"></span></label>
+				<label class="row"><input type="checkbox" data-k="bg.youtube.playlistPlayer"> <span data-i18n="ytPlaylistPlayer"></span></label>
+				<small class="block" data-i18n="ytPlaylistPlayerHelp"></small>
 				<p class="note" data-i18n="ytNote"></p>
 			</div>
 
@@ -114,6 +116,19 @@
 					<label><input type="radio" name="fit" data-k="bg.fit" value="cover"> <span data-i18n="fitCover"></span></label>
 					<label><input type="radio" name="fit" data-k="bg.fit" value="contain"> <span data-i18n="fitContain"></span></label>
 				</div>
+			</div>
+			<div data-show-not="bg.mode=none">
+				<div class="row">
+					<span class="lab" data-i18n="audioStart"></span>
+					<div class="seg">
+						<label><input type="radio" name="astart" data-k="bg.audio.start" value="muted"> <span data-i18n="audioMuted"></span></label>
+						<label><input type="radio" name="astart" data-k="bg.audio.start" value="last"> <span data-i18n="audioLast"></span></label>
+						<label><input type="radio" name="astart" data-k="bg.audio.start" value="sound"> <span data-i18n="audioSound"></span></label>
+					</div>
+				</div>
+				<small class="block" data-i18n="audioStartLocal"></small>
+				<label class="row"><span class="lab" data-i18n="volume"></span><input type="range" min="0" max="100" data-k="bg.audio.volume"><output data-o="bg.audio.volume"></output>%</label>
+				<small class="block" data-i18n="audioNote"></small>
 			</div>
 			<label class="row"><span class="lab" data-i18n="bgDim"></span><input type="range" min="0" max="80" data-k="bg.dim"><output data-o="bg.dim"></output>%</label>
 			<label class="row"><span class="lab" data-i18n="bgColor"></span><input type="color" data-k="bg.color"></label>

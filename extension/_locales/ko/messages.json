@@ -225,7 +225,7 @@
 		"message": "Google 계정으로 설정 공유"
 	},
 	"genSyncHelp": {
-		"message": "배경·시계·날씨·바로가기 설정(서버 인증 값 포함)을 같은 계정으로 로그인해 동기화를 켠 모든 Chrome에서 공유합니다. 동영상 파일 자체는 공유하지 않고 기기마다 내려받아 저장합니다."
+		"message": "배경·시계·날씨·바로가기 설정(서버 인증 값 포함)을 같은 계정으로 로그인해 동기화를 켠 모든 Chrome에서 공유합니다. 동영상 파일 자체는 공유하지 않고 기기마다 내려받아 저장합니다. \"새 탭을 열 때 소리\"만 PC마다 따로 설정합니다."
 	},
 	"syncOnLoaded": {
 		"message": "계정에 저장된 설정을 불러왔습니다"
@@ -586,5 +586,38 @@
 	},
 	"sizeHelp": {
 		"message": "100%가 기본 크기이며, 창 크기에 맞춰 커지고 작아집니다."
+	},
+	"soundOn": {
+		"message": "소리 켜기"
+	},
+	"soundOff": {
+		"message": "음소거"
+	},
+	"volume": {
+		"message": "음량"
+	},
+	"audioStart": {
+		"message": "새 탭을 열 때 소리"
+	},
+	"audioMuted": {
+		"message": "항상 음소거로 시작"
+	},
+	"audioLast": {
+		"message": "이전 탭 상태 유지"
+	},
+	"audioSound": {
+		"message": "항상 소리 켜고 시작"
+	},
+	"audioNote": {
+		"message": "새 탭 왼쪽 아래의 스피커 버튼으로 소리를 켜고 끌 수 있습니다(소리가 나는 동안 버튼에 마우스를 올리면 음량을 바꿀 수 있습니다). 소리는 앞에 보이는 탭에서만 납니다. Chrome의 자동 재생 제한으로 소리를 켠 채 시작할 수 없으면 음소거로 시작하므로 버튼을 눌러 주세요."
+	},
+	"ytPlaylistPlayer": {
+		"message": "YouTube 재생목록 플레이어 사용"
+	},
+	"ytPlaylistPlayerHelp": {
+		"message": "다음 동영상으로의 전환을 YouTube에 맡깁니다. 이어짐이 자연스러워질 수 있지만, 전환할 때 화면 가운데에 \"이전·일시정지·다음\" 버튼이 잠시 나타납니다."
+	},
+	"audioStartLocal": {
+		"message": "이 설정은 PC마다 따로 저장되며 Google 계정으로 다른 기기와 공유하지 않습니다."
 	}
 }

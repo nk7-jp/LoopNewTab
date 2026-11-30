@@ -22,9 +22,45 @@ class LntBackground {
 		this.bgEl = bgEl;
 		this.sourceEl = sourceEl;
 		this.cleanup = [];
+		this.audio = { muted: true, volume: 50 };
+		this.player = null; // { kind: 'yt', frame } | { kind: 'video', el }
+		this.onBlocked = null; // 音ありで再生できなかったとき（自動再生の制限）に呼ぶ
+	}
+
+	// ---------- 音 ----------
+	// 音が出るのは表に出ているタブだけ（裏に回ったら消音にする）
+	setAudio(a) {
+		this.audio = { ...this.audio, ...a };
+		this.applyAudio();
+	}
+
+	applyAudio() {
+		const pl = this.player;
+		if (!pl) return;
+		const muted = this.audio.muted || document.hidden;
+		const vol = Math.max(0, Math.min(100, this.audio.volume | 0));
+		if (pl.kind === 'yt') {
+			this.ytSend(pl.frame, 'setVolume', [vol]);
+			this.ytSend(pl.frame, muted ? 'mute' : 'unMute');
+		} else if (pl.kind === 'video') {
+			const v = pl.el;
+			v.volume = vol / 100;
+			v.muted = muted;
+			if (!muted) {
+				// 操作なしで音を出そうとして止められたら、消音に戻して再生を続ける
+				setTimeout(() => {
+					if (v.paused && !document.hidden && !v.ended) {
+						v.muted = true;
+						v.play().catch(() => {});
+						this.onBlocked?.();
+					}
+				}, 300);
+			}
+		}
 	}
 
 	stop() {
+		this.player = null;
 		for (const fn of this.cleanup.splice(0)) {
 			try { fn(); } catch (_) { /* 片付けの失敗は無視 */ }
 		}
@@ -44,7 +80,11 @@ class LntBackground {
 	async start(bg) {
 		this.stop();
 		this.bgEl.classList.toggle('contain', bg.fit === 'contain');
-		if (bg.mode === 'youtube') return this.startYouTube(bg.youtube);
+		if (bg.mode === 'youtube') {
+			const { list } = lntParseYouTube(bg.youtube.source);
+			if (list && bg.youtube.playlistPlayer) return this.startYouTubePlaylist(bg.youtube, list);
+			return this.startYouTube(bg.youtube);
+		}
 		if (bg.mode === 'server') return this.startServer(bg.server);
 	}
 
@@ -147,6 +187,7 @@ class LntBackground {
 		frame.title = 'YouTube';
 		frame.tabIndex = -1;
 		this.bgEl.appendChild(frame);
+		this.player = { kind: 'yt', frame };
 
 		const send = (func, args) => this.ytSend(frame, func, args);
 		const linkFor = (id) => `https://www.youtube.com/watch?v=${id}${list ? '&list=' + list : ''}`;
@@ -177,7 +218,7 @@ class LntBackground {
 		let currentId = '';
 		const off = this.ytListen(frame, (d) => {
 			const info = d.info || {};
-			if (d.event === 'onReady') send('mute');
+			if (d.event === 'onReady') this.applyAudio();
 			if (d.event === 'onError') {
 				// 埋め込みできない動画などは飛ばす（全部だめなら知らせる）
 				if (++errors >= Math.min(order.length, 5)) { this.setSource(t('ytError'), listHref || linkFor(order[pos])); return; }
@@ -185,7 +226,7 @@ class LntBackground {
 				return;
 			}
 			const st = info.playerState;
-			if (st === 1) { errors = 0; clearTimeout(showTimer); showVideo(); ending = false; }
+			if (st === 1) { errors = 0; clearTimeout(showTimer); showVideo(); if (ending) this.applyAudio(); ending = false; }
 			// 終わりの画面（関連動画など）が出る前に、1秒ほど手前で次へ（1本ならはじめから）
 			if (!ending && typeof info.currentTime === 'number' && info.duration > 3 && info.currentTime >= info.duration - 1.2) {
 				ending = true;
@@ -200,6 +241,46 @@ class LntBackground {
 			}
 		});
 
+		this.cleanup.push(off, () => clearTimeout(showTimer));
+	}
+
+	// プレイリスト用のプレーヤー：次の動画への切り替えを YouTube に任せる
+	// （つなぎ目が自然になることがあるが、切り替わるときに「前へ・一時停止・次へ」のボタンが出る）
+	startYouTubePlaylist(cfg, list) {
+		const frame = document.createElement('iframe');
+		frame.src = `${LNT_YT_ORIGIN}/embed/videoseries?${this.ytParams({ list, loop: '1' })}`;
+		frame.allow = 'autoplay; encrypted-media';
+		frame.referrerPolicy = 'strict-origin-when-cross-origin';
+		frame.title = 'YouTube';
+		frame.tabIndex = -1;
+		this.bgEl.appendChild(frame);
+		this.player = { kind: 'yt', frame };
+		const send = (func, args) => this.ytSend(frame, func, args);
+		const listHref = `https://www.youtube.com/playlist?list=${list}`;
+		this.setSource('▶ YouTube', listHref);
+		const showTimer = setTimeout(() => frame.classList.add('show'), 8000);
+		let shuffled = !cfg.shuffle;
+		let currentId = '';
+		const off = this.ytListen(frame, (d) => {
+			const info = d.info || {};
+			if (d.event === 'onReady') this.applyAudio();
+			if (d.event === 'onError') this.setSource(t('ytError'), listHref);
+			// プレイリストの長さがわかったら、ランダムな位置から始める
+			if (!shuffled && Array.isArray(info.playlist) && info.playlist.length > 1) {
+				shuffled = true;
+				send('setShuffle', [true]);
+				send('setLoop', [true]);
+				send('playVideoAt', [Math.floor(Math.random() * info.playlist.length)]);
+			}
+			if (info.playerState === 1) { clearTimeout(showTimer); frame.classList.add('show'); }
+			const vd = info.videoData;
+			if (vd && vd.video_id && vd.video_id !== currentId) {
+				currentId = vd.video_id;
+				this.applyAudio(); // 動画が替わっても音量を保つ
+				const tt = [vd.title, vd.author].filter(Boolean).join(' — ');
+				if (tt) this.setSource('▶ ' + tt, `https://www.youtube.com/watch?v=${currentId}&list=${list}`);
+			}
+		});
 		this.cleanup.push(off, () => clearTimeout(showTimer));
 	}
 
@@ -240,6 +321,7 @@ class LntBackground {
 		video.loop = !cfg.next;
 		video.setAttribute('disablepictureinpicture', '');
 		this.bgEl.appendChild(video);
+		this.player = { kind: 'video', el: video };
 		let objUrl = '';
 		let playing = '';
 		const revoke = () => { if (objUrl) URL.revokeObjectURL(objUrl); objUrl = ''; };
@@ -263,7 +345,7 @@ class LntBackground {
 			await video.play().catch(() => {});
 		};
 
-		video.addEventListener('playing', () => video.classList.add('show'), { once: true });
+		video.addEventListener('playing', () => { video.classList.add('show'); this.applyAudio(); }, { once: true });
 		video.addEventListener('error', () => this.setSource(t('srvPlayFail')));
 		if (cfg.next) {
 			video.addEventListener('ended', async () => {

@@ -22,6 +22,11 @@ const LNT_DEFAULTS = {
 		youtube: {
 			source: '', // プレイリストURL、または動画URLを1行に1つ
 			shuffle: true,
+			playlistPlayer: false, // プレイリスト用のプレーヤー（YouTube に切り替えを任せる）を使う
+		},
+		audio: {
+			start: 'muted', // 新しいタブを開いたときの音：muted（いつも消音）| last（前のタブの状態）| sound（いつも音あり）
+			volume: 50, // 0〜100
 		},
 		server: {
 			listUrl: '', // 動画一覧の JSON
@@ -134,7 +139,20 @@ async function lntLoad() {
 			await chrome.storage.local.remove('settings');
 		}
 	}
-	return lntMerge(LNT_DEFAULTS, lntMigrate(raw || {}));
+	const out = lntMerge(LNT_DEFAULTS, lntMigrate(raw || {}));
+	// 端末ごとの設定（アカウントで共有しない）を上に重ねる
+	const { audioStart } = await chrome.storage.local.get('audioStart');
+	if (audioStart) out.bg.audio.start = audioStart;
+	return out;
+}
+
+// 共有する設定から、端末ごとの設定を抜く（端末ごとの分は local に入れる）
+// 今は「新しいタブを開いたときの音」だけが端末ごと
+async function lntSplitLocal(settings) {
+	await chrome.storage.local.set({ audioStart: settings.bg.audio.start });
+	const shared = lntClone(settings);
+	delete shared.bg.audio.start;
+	return shared;
 }
 
 // 0.4 まではの時計・ショートカットの大きさを px で持っていたので、％にする
@@ -147,7 +165,7 @@ function lntMigrate(raw) {
 }
 
 async function lntSave(settings) {
-	await lntWriteTo(await lntArea(), settings);
+	await lntWriteTo(await lntArea(), await lntSplitLocal(settings));
 }
 
 // 共有のオン・オフ。オンにしたとき、アカウントにもう設定があればそちらを使う
@@ -155,12 +173,16 @@ async function lntSetSync(on, current) {
 	if (on) {
 		await chrome.storage.local.remove('syncOff');
 		const remote = await lntReadFrom('sync');
-		if (remote) return lntMerge(LNT_DEFAULTS, remote);
-		await lntWriteTo('sync', current);
+		if (remote) {
+			const merged = lntMerge(LNT_DEFAULTS, lntMigrate(remote));
+			merged.bg.audio.start = current.bg.audio.start; // 端末ごとの設定はそのまま
+			return merged;
+		}
+		await lntWriteTo('sync', await lntSplitLocal(current));
 		return current;
 	}
 	await chrome.storage.local.set({ syncOff: true });
-	await lntWriteTo('local', current);
+	await lntWriteTo('local', await lntSplitLocal(current));
 	return current;
 }
 

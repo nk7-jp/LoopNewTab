@@ -225,7 +225,7 @@
 		"message": "Share settings with your Google account"
 	},
 	"genSyncHelp": {
-		"message": "Background, clock, weather and shortcut settings (including the server auth value) are synced to every Chrome signed in to the same account with sync on. Video files themselves are not synced; each device downloads and stores them."
+		"message": "Background, clock, weather and shortcut settings (including the server auth value) are synced to every Chrome signed in to the same account with sync on. Video files themselves are not synced; each device downloads and stores them. Only \"Sound when opening a new tab\" is kept per computer."
 	},
 	"syncOnLoaded": {
 		"message": "Loaded the settings saved in your account"
@@ -586,5 +586,38 @@
 	},
 	"sizeHelp": {
 		"message": "100% is the standard size. Sizes follow the size of the window."
+	},
+	"soundOn": {
+		"message": "Turn sound on"
+	},
+	"soundOff": {
+		"message": "Mute"
+	},
+	"volume": {
+		"message": "Volume"
+	},
+	"audioStart": {
+		"message": "Sound when opening a new tab"
+	},
+	"audioMuted": {
+		"message": "Always start muted"
+	},
+	"audioLast": {
+		"message": "Same as the last tab"
+	},
+	"audioSound": {
+		"message": "Always start with sound"
+	},
+	"audioNote": {
+		"message": "Use the speaker button at the bottom left of the new tab to turn sound on or off (hover it to change the volume). Only the tab in front plays sound. If Chrome blocks starting with sound, the video starts muted; press the button to turn sound on."
+	},
+	"ytPlaylistPlayer": {
+		"message": "Use the YouTube playlist player"
+	},
+	"ytPlaylistPlayerHelp": {
+		"message": "YouTube switches to the next video itself, which may make transitions smoother. Previous/pause/next buttons appear briefly in the center when videos switch."
+	},
+	"audioStartLocal": {
+		"message": "This setting is per computer and is not shared with your Google account."
 	}
 }

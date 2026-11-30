@@ -269,3 +269,29 @@ html, body {
 .sc-pop .pop-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sc-pop .pop-arrow { opacity: .5; font-size: 18px; }
 .sc-pop .pop-empty { padding: 14px; opacity: .6; text-align: center; }
+
+/* 音のボタン（消音のときは歯車と同じく控えめに。音を出しているときだけ音量のつまみ） */
+#sound { display: flex; align-items: center; gap: 6px; }
+#sound[hidden] { display: none; }
+#soundBtn {
+	border: 0;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	color: #fff;
+	background: rgba(0,0,0,.35);
+	cursor: pointer;
+}
+#soundBtn .on { display: none; }
+#sound.on #soundBtn .on { display: block; }
+#sound.on #soundBtn .off { display: none; }
+#vol {
+	width: 0;
+	opacity: 0;
+	accent-color: #fff;
+	transition: width .2s, opacity .2s;
+	cursor: pointer;
+}
+#sound.on:hover #vol, #sound.on:focus-within #vol { width: 90px; opacity: 1; }
