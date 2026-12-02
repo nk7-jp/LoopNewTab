@@ -630,9 +630,21 @@
 		"message": "恢复默认外观"
 	},
 	"folderLookHelp": {
-		"message": "书签文件夹可以选择表情符号和颜色。按文件夹名称保存，其他设备上也会显示相同外观。"
+		"message": "书签文件夹可以选择图标（◎）、表情符号和颜色。按文件夹名称保存，其他设备上也会显示相同外观。"
 	},
 	"bmEditShort": {
 		"message": "编辑内容"
+	},
+	"iconPick": {
+		"message": "选择图标"
+	},
+	"iconSearchPh": {
+		"message": "搜索图标（例如 bike、school）"
+	},
+	"iconCount": {
+		"message": "$1 个"
+	},
+	"iconCredit": {
+		"message": "图标："
 	}
 }

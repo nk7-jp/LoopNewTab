@@ -34,6 +34,7 @@
 - 設定画面で足す・消す・並べ替える・名前や URL を変えると、ブックマークにも反映されます。ブックマーク側で変えたものも、新しいタブにすぐ出ます
 - フォルダの中のフォルダは、フォルダのアイコンで出ます。押すと中身の一覧が開き、さらに中のフォルダもたどれます。フォルダの中身や名前の編集はブックマーク マネージャで行います（一覧の ✎ から開けます）
 - アイコン画像の URL は LoopNewTab の設定に保存します
+- フォルダは、設定の一覧でアイコン（◎ からピクトグラムを検索して選ぶ）・絵文字・色を選べます。フォルダ名で保存するので、ほかの端末でも同じ見た目になります
 - 「今のショートカットをこのフォルダに追加」で、同期する前に作っていた一覧をフォルダに入れられます（同じ URL は飛ばす）
 - オフに戻すと、同期する前の一覧に戻ります
 
@@ -90,6 +91,7 @@ extension/
   src/common.js              … 設定の初期値・読み書き（sync／local、分割保存）、URL の読み取り
   src/i18n.js                … 表示の言語の切り替え
   src/bookmarks.js           … ブックマークのフォルダとの同期
+  vendor/lucide/             … ピクトグラムのデータ（Lucide・ISC）
   src/background.js          … YouTube 埋め込み用のヘッダー設定、インストール時に設定画面を開く
   newtab/newtab.html, .css   … 新しいタブ
   newtab/background-video.js … 背景の動画（YouTube／サーバー＋キャッシュ）
@@ -143,4 +145,4 @@ version が上がっていれば GitHub Actions（`.github/workflows/release.yml
 
 [MIT](LICENSE)
 
-天気データ：[Open-Meteo.com](https://open-meteo.com/)（CC BY 4.0）。YouTube は Google LLC の商標です。
+天気データ：[Open-Meteo.com](https://open-meteo.com/)（CC BY 4.0）。アイコン：[Lucide](https://lucide.dev/)（ISC、`extension/vendor/lucide/LICENSE`。`tools/build-icons.py` で作り直せる）。YouTube は Google LLC の商標です。

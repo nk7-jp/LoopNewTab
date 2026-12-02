@@ -240,8 +240,13 @@ M = {
 	'folderEmoji': ('Folder emoji', 'フォルダの絵文字', '文件夹表情符号', '폴더 이모지'),
 	'folderColor': ('Folder color', 'フォルダの色', '文件夹颜色', '폴더 색'),
 	'folderReset': ('Back to the default look', '元の見た目に戻す', '恢复默认外观', '기본 모양으로 되돌리기'),
-	'folderLookHelp': ('For bookmark folders you can choose an emoji and a color. They are saved by folder name, so other devices show the same look.', 'ブックマークのフォルダは、絵文字と色を選べます。フォルダの名前で保存するので、ほかの端末でも同じ見た目になります。', '书签文件夹可以选择表情符号和颜色。按文件夹名称保存，其他设备上也会显示相同外观。', '북마크 폴더는 이모지와 색을 고를 수 있습니다. 폴더 이름으로 저장하므로 다른 기기에서도 같은 모양으로 보입니다.'),
+	'folderLookHelp': ('For bookmark folders you can choose an icon (◎), an emoji or a color. They are saved by folder name, so other devices show the same look.', 'ブックマークのフォルダは、アイコン（◎ から選ぶ）・絵文字・色を選べます。フォルダの名前で保存するので、ほかの端末でも同じ見た目になります。', '书签文件夹可以选择图标（◎）、表情符号和颜色。按文件夹名称保存，其他设备上也会显示相同外观。', '북마크 폴더는 아이콘(◎)·이모지·색을 고를 수 있습니다. 폴더 이름으로 저장하므로 다른 기기에서도 같은 모양으로 보입니다.'),
 	'bmEditShort': ('Edit contents', '中身を編集', '编辑内容', '내용 편집'),
+	# ---- ピクトグラム
+	'iconPick': ('Choose an icon', 'アイコンを選ぶ', '选择图标', '아이콘 선택'),
+	'iconSearchPh': ('Search icons (e.g. bike, school, 旅行)', 'アイコンを探す（例：バイク、大学、home）', '搜索图标（例如 bike、school）', '아이콘 검색(예: bike, school)'),
+	'iconCount': ('$1 icons', '$1 件', '$1 个', '$1개'),
+	'iconCredit': ('Icons:', 'アイコン：', '图标：', '아이콘:'),
 }
 
 root = pathlib.Path(__file__).resolve().parent.parent / 'extension' / '_locales'

@@ -319,8 +319,11 @@
 				if (it.folder) {
 					const look = s.shortcuts.folderIcons[it.title] || {};
 					img.hidden = true;
-					prev.textContent = look.emoji || '📁';
+					prev.textContent = '';
 					prev.style.background = look.color || '';
+					prev.style.color = look.color ? '#fff' : '#333';
+					if (look.svg) prev.append(lntPictSvg(look.svg, 'pict'));
+					else prev.textContent = look.emoji || '📁';
 					return;
 				}
 				const src = it.icon || favicon(it.url);
@@ -434,10 +437,22 @@
 					setPrev();
 					save();
 				};
-				em.addEventListener('input', () => store({ emoji: em.value.trim() }));
+				// 絵文字を入れたらアイコンは外す（どちらか一方）
+				em.addEventListener('input', () => store({ emoji: em.value.trim(), icon: '', svg: '' }));
 				col.addEventListener('input', () => store({ color: col.value }));
-				clr.addEventListener('click', () => { em.value = ''; col.value = '#ffffff'; store({ emoji: '', color: '' }); });
-				look.append(em, col, clr);
+				const pick = document.createElement('button');
+				pick.type = 'button';
+				pick.className = 'pick';
+				pick.title = t('iconPick');
+				pick.append(cur.svg ? lntPictSvg(cur.svg, 'pict') : document.createTextNode('◎'));
+				pick.addEventListener('click', () => openIconPicker((name, svg) => {
+					em.value = '';
+					pick.textContent = '';
+					pick.append(lntPictSvg(svg, 'pict'));
+					store({ icon: name, svg, emoji: '' });
+				}));
+				clr.addEventListener('click', () => { em.value = ''; col.value = '#ffffff'; pick.textContent = '◎'; store({ emoji: '', color: '', icon: '', svg: '' }); });
+				look.append(pick, em, col, clr);
 				li.append(grip, prev, tIn, open, look, acts);
 			} else {
 				acts.append(btn('✕', t('scDelete'), () => scDelete(i)));
@@ -446,6 +461,54 @@
 			ol.append(li);
 		});
 	};
+	// ---------- アイコンを選ぶ（Lucide のピクトグラム） ----------
+	let iconData = null; // { icons: {名前: SVGの中身}, tags: {名前: [語]}, ja: {日本語: 英語} }
+	let iconCb = null;
+	const POPULAR = ['graduation-cap', 'school', 'book-open', 'briefcase', 'building-2', 'store', 'code', 'terminal', 'server', 'database', 'cloud', 'globe', 'network', 'wifi', 'router', 'laptop', 'monitor', 'smartphone', 'settings', 'wrench',
+		'motorbike', 'bike', 'car', 'route', 'map', 'map-pin', 'fuel', 'mountain', 'tent', 'plane', 'train-front', 'luggage', 'hotel', 'bed', 'house', 'wallet', 'credit-card', 'landmark', 'chart-line', 'shopping-cart',
+		'zap', 'hospital', 'pill', 'heart-pulse', 'mail', 'message-circle', 'messages-square', 'newspaper', 'cloud-sun', 'calendar', 'clock', 'video', 'film', 'music', 'image', 'camera', 'gamepad-2', 'utensils', 'coffee', 'key', 'lock', 'shield', 'folder', 'file', 'notebook', 'star', 'heart', 'bookmark'];
+	const iconSearch = (q) => {
+		const names = Object.keys(iconData.icons);
+		q = q.trim().toLowerCase();
+		if (!q) return POPULAR.filter((n) => iconData.icons[n]);
+		const terms = [q];
+		for (const [ja, en] of Object.entries(iconData.ja)) if (ja.toLowerCase().includes(q) || q.includes(ja.toLowerCase())) terms.push(en);
+		const hit = (n) => terms.some((w) => n.includes(w) || (iconData.tags[n] || []).some((tg) => tg.includes(w)));
+		const exact = names.filter((n) => terms.some((w) => n === w || n.startsWith(w + '-')));
+		return [...new Set([...exact, ...names.filter(hit)])].slice(0, 240);
+	};
+	const renderIcons = () => {
+		const list = iconSearch($('iconQ').value);
+		const grid = $('iconGrid');
+		grid.textContent = '';
+		for (const n of list) {
+			const b = document.createElement('button');
+			b.type = 'button';
+			b.title = n;
+			b.append(lntPictSvg(iconData.icons[n]));
+			b.addEventListener('click', () => { $('iconDlg').close(); iconCb?.(n, iconData.icons[n]); });
+			grid.append(b);
+		}
+		$('iconCount').textContent = t('iconCount', list.length);
+	};
+	const openIconPicker = async (cb) => {
+		iconCb = cb;
+		if (!iconData) {
+			const [icons, extra] = await Promise.all([
+				fetch(chrome.runtime.getURL('vendor/lucide/icons.json')).then((r) => r.json()),
+				fetch(chrome.runtime.getURL('vendor/lucide/tags.json')).then((r) => r.json()),
+			]);
+			iconData = { icons, tags: extra.tags, ja: extra.ja };
+		}
+		$('iconQ').value = '';
+		renderIcons();
+		$('iconDlg').showModal();
+		$('iconQ').focus();
+	};
+	let iconTimer = 0;
+	$('iconQ').addEventListener('input', () => { clearTimeout(iconTimer); iconTimer = setTimeout(renderIcons, 120); });
+	$('iconClose').addEventListener('click', () => $('iconDlg').close());
+
 	$('scAdd').addEventListener('click', () => {
 		const it = { title: '', url: '', icon: '' };
 		if (bm.active) pending.push(it); else { s.shortcuts.items.push(it); save(); }

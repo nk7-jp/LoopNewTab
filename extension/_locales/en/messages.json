@@ -630,9 +630,21 @@
 		"message": "Back to the default look"
 	},
 	"folderLookHelp": {
-		"message": "For bookmark folders you can choose an emoji and a color. They are saved by folder name, so other devices show the same look."
+		"message": "For bookmark folders you can choose an icon (◎), an emoji or a color. They are saved by folder name, so other devices show the same look."
 	},
 	"bmEditShort": {
 		"message": "Edit contents"
+	},
+	"iconPick": {
+		"message": "Choose an icon"
+	},
+	"iconSearchPh": {
+		"message": "Search icons (e.g. bike, school, 旅行)"
+	},
+	"iconCount": {
+		"message": "$1 icons"
+	},
+	"iconCredit": {
+		"message": "Icons:"
 	}
 }

@@ -139,3 +139,17 @@ input.emoji-in { font-size: 20px; text-align: center; padding: 2px 6px; }
 #scList .folder-look input.emoji-mini { width: 3.2em; text-align: center; font-size: 16px; padding: 3px 4px; }
 #scList .folder-look input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; }
 #scList .folder-look button { padding: 2px 8px; }
+
+/* アイコンを選ぶ */
+#scList .prev .pict { width: 18px; height: 18px; }
+#scList .folder-look button.pick { width: 34px; height: 30px; padding: 0; display: grid; place-items: center; }
+#scList .folder-look button.pick .pict { width: 18px; height: 18px; }
+#iconDlg { width: min(640px, 92vw); max-height: 80vh; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--fg); }
+#iconDlg::backdrop { background: rgba(0,0,0,.45); }
+#iconDlg .dlg-head { display: flex; gap: 8px; padding: 14px 14px 10px; border-bottom: 1px solid var(--line); }
+#iconDlg .dlg-head input { flex: 1; width: auto; }
+#iconGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; padding: 12px 14px; max-height: 56vh; overflow-y: auto; }
+#iconGrid button { height: 48px; display: grid; place-items: center; padding: 0; border-radius: 9px; }
+#iconGrid button:hover { background: rgba(232,98,12,.12); }
+#iconGrid svg { width: 24px; height: 24px; }
+#iconDlg .dlg-foot { margin: 0; padding: 8px 14px 12px; border-top: 1px solid var(--line); }

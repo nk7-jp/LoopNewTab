@@ -630,9 +630,21 @@
 		"message": "元の見た目に戻す"
 	},
 	"folderLookHelp": {
-		"message": "ブックマークのフォルダは、絵文字と色を選べます。フォルダの名前で保存するので、ほかの端末でも同じ見た目になります。"
+		"message": "ブックマークのフォルダは、アイコン（◎ から選ぶ）・絵文字・色を選べます。フォルダの名前で保存するので、ほかの端末でも同じ見た目になります。"
 	},
 	"bmEditShort": {
 		"message": "中身を編集"
+	},
+	"iconPick": {
+		"message": "アイコンを選ぶ"
+	},
+	"iconSearchPh": {
+		"message": "アイコンを探す（例：バイク、大学、home）"
+	},
+	"iconCount": {
+		"message": "$1 件"
+	},
+	"iconCredit": {
+		"message": "アイコン："
 	}
 }

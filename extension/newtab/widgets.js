@@ -176,7 +176,11 @@ function lntIconEl(item, cls) {
 		ic.classList.add('folder');
 		const look = item.look || {};
 		if (look.color) ic.style.setProperty('--folder-color', look.color);
-		if (look.emoji) {
+		if (look.svg) {
+			ic.classList.add('has-pict');
+			if (look.color) ic.classList.add('colored');
+			ic.append(lntPictSvg(look.svg, 'pict'));
+		} else if (look.emoji) {
 			ic.classList.add('has-emoji');
 			const e = document.createElement('span');
 			e.className = 'emoji';

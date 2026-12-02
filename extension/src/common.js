@@ -191,6 +191,41 @@ function lntIsCfgChange(changes) {
 	return Object.keys(changes).some((k) => k.startsWith('cfg_') || k === 'syncOff');
 }
 
+// ---------- ピクトグラム（Lucide） ----------
+// 設定に入っている SVG の中身から、決まった図形と属性だけを使って作り直す（ほかのものは捨てる）
+const LNT_SVG_TAGS = new Set(['path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'g']);
+const LNT_SVG_ATTRS = new Set(['d', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'width', 'height', 'points', 'fill', 'transform']);
+function lntPictSvg(inner, cls) {
+	const NS = 'http://www.w3.org/2000/svg';
+	const svg = document.createElementNS(NS, 'svg');
+	svg.setAttribute('viewBox', '0 0 24 24');
+	svg.setAttribute('fill', 'none');
+	svg.setAttribute('stroke', 'currentColor');
+	svg.setAttribute('stroke-width', '2');
+	svg.setAttribute('stroke-linecap', 'round');
+	svg.setAttribute('stroke-linejoin', 'round');
+	svg.setAttribute('aria-hidden', 'true');
+	if (cls) svg.setAttribute('class', cls);
+	const doc = new DOMParser().parseFromString(`<svg xmlns="${NS}">${String(inner || '')}</svg>`, 'image/svg+xml');
+	const copy = (from, to) => {
+		for (const el of from.children) {
+			const tag = el.localName;
+			if (!LNT_SVG_TAGS.has(tag)) continue;
+			const n = document.createElementNS(NS, tag);
+			for (const a of el.attributes) {
+				if (!LNT_SVG_ATTRS.has(a.name)) continue;
+				if (a.name === 'fill' && !/^(none|currentColor)$/.test(a.value)) continue;
+				if (!/^[\w\s.,\-()#]*$/.test(a.value)) continue;
+				n.setAttribute(a.name, a.value);
+			}
+			copy(el, n);
+			to.append(n);
+		}
+	};
+	if (!doc.querySelector('parsererror')) copy(doc.documentElement, svg);
+	return svg;
+}
+
 // ---------- タブのアイコン ----------
 const LNT_BLANK_ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
