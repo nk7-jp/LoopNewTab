@@ -316,7 +316,13 @@
 			const img = document.createElement('img');
 			img.alt = '';
 			const setPrev = () => {
-				if (it.folder) { img.hidden = true; prev.textContent = '📁'; return; }
+				if (it.folder) {
+					const look = s.shortcuts.folderIcons[it.title] || {};
+					img.hidden = true;
+					prev.textContent = look.emoji || '📁';
+					prev.style.background = look.color || '';
+					return;
+				}
 				const src = it.icon || favicon(it.url);
 				img.hidden = !src;
 				if (src) img.src = src;
@@ -399,11 +405,40 @@
 				const open = document.createElement('button');
 				open.type = 'button';
 				open.className = 'u';
-				open.textContent = t('bmEditInManager');
+				open.textContent = t('bmEditShort');
+				open.title = t('bmEditInManager');
 				open.addEventListener('click', () => chrome.tabs.create({ url: 'chrome://bookmarks/?id=' + it.id }));
-				const gap = document.createElement('span');
-				gap.className = 'i';
-				li.append(grip, prev, tIn, open, gap, acts);
+				// フォルダの見た目：絵文字と色（フォルダ名で保存するので、ほかの端末でも同じ）
+				const look = document.createElement('span');
+				look.className = 'i folder-look';
+				const cur = s.shortcuts.folderIcons[it.title] || {};
+				const em = document.createElement('input');
+				em.type = 'text';
+				em.className = 'emoji-mini';
+				em.maxLength = 8;
+				em.placeholder = '📁';
+				em.title = t('folderEmoji');
+				em.value = cur.emoji || '';
+				const col = document.createElement('input');
+				col.type = 'color';
+				col.title = t('folderColor');
+				col.value = cur.color || '#ffffff';
+				const clr = document.createElement('button');
+				clr.type = 'button';
+				clr.textContent = '↺';
+				clr.title = t('folderReset');
+				const store = (patch) => {
+					const next = { ...(s.shortcuts.folderIcons[it.title] || {}), ...patch };
+					for (const k of Object.keys(next)) if (!next[k]) delete next[k];
+					if (Object.keys(next).length) s.shortcuts.folderIcons[it.title] = next; else delete s.shortcuts.folderIcons[it.title];
+					setPrev();
+					save();
+				};
+				em.addEventListener('input', () => store({ emoji: em.value.trim() }));
+				col.addEventListener('input', () => store({ color: col.value }));
+				clr.addEventListener('click', () => { em.value = ''; col.value = '#ffffff'; store({ emoji: '', color: '' }); });
+				look.append(em, col, clr);
+				li.append(grip, prev, tIn, open, look, acts);
 			} else {
 				acts.append(btn('✕', t('scDelete'), () => scDelete(i)));
 				li.append(grip, prev, tIn, uIn, iIn, acts);

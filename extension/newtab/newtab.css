@@ -225,7 +225,10 @@ html, body {
 #source:hover { text-decoration: underline; }
 
 /* フォルダ */
-.sc .ic.folder { color: #e8a33d; }
+.sc .ic.folder { color: var(--folder-color, #e8a33d); }
+/* 絵文字のフォルダは、色をタイルの背景にする */
+.sc .ic.folder.has-emoji { background: var(--folder-color, rgba(255,255,255,.9)); }
+.sc .ic .emoji { font-size: calc(var(--sc-size) * .52); line-height: 1; }
 .sc .ic.folder svg { width: 58%; height: 58%; }
 
 /* フォルダの中身 */
@@ -263,7 +266,9 @@ html, body {
 .sc-pop .pop-ic { width: 20px; height: 20px; flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 4px; }
 .sc-pop .pop-ic img { width: 16px; height: 16px; object-fit: contain; }
 .sc-pop .pop-ic img.full { width: 20px; height: 20px; object-fit: cover; }
-.sc-pop .pop-ic.folder { color: #e8a33d; }
+.sc-pop .pop-ic.folder { color: var(--folder-color, #e8a33d); }
+.sc-pop .pop-ic.folder.has-emoji { background: var(--folder-color, transparent); border-radius: 5px; }
+.sc-pop .pop-ic .emoji { font-size: 15px; line-height: 1; }
 .sc-pop .pop-ic.folder svg { width: 18px; height: 18px; }
 .sc-pop .pop-ic .letter { font-size: 12px; font-weight: 700; opacity: .7; }
 .sc-pop .pop-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

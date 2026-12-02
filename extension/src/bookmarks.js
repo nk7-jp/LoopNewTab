@@ -44,20 +44,20 @@ async function lntBmPath(id) {
 }
 
 // フォルダの中身をショートカットの形で返す（中のフォルダは folder: true。押すと中身が開く）
-function lntBmToItem(k, icons) {
+function lntBmToItem(k, icons, folderIcons) {
 	return k.url
 		? { id: k.id, title: k.title, url: k.url, icon: (icons || {})[k.url] || '', index: k.index }
-		: { id: k.id, title: k.title, folder: true, index: k.index };
+		: { id: k.id, title: k.title, folder: true, index: k.index, look: (folderIcons || {})[k.title] || null };
 }
 
 async function lntBmItems(sc) {
 	const folderId = await lntBmFolderId(sc.bookmarks);
 	const kids = await chrome.bookmarks.getChildren(folderId);
-	return { folderId, items: kids.map((k) => lntBmToItem(k, sc.icons)), all: kids };
+	return { folderId, items: kids.map((k) => lntBmToItem(k, sc.icons, sc.folderIcons)), all: kids };
 }
 
-async function lntBmChildren(id, icons) {
-	return (await chrome.bookmarks.getChildren(String(id))).map((k) => lntBmToItem(k, icons));
+async function lntBmChildren(id, icons, folderIcons) {
+	return (await chrome.bookmarks.getChildren(String(id))).map((k) => lntBmToItem(k, icons, folderIcons));
 }
 
 // すべてのフォルダを、字下げ付きの一覧にする（設定画面の選択用）

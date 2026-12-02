@@ -619,5 +619,20 @@
 	},
 	"audioStartLocal": {
 		"message": "This setting is per computer and is not shared with your Google account."
+	},
+	"folderEmoji": {
+		"message": "Folder emoji"
+	},
+	"folderColor": {
+		"message": "Folder color"
+	},
+	"folderReset": {
+		"message": "Back to the default look"
+	},
+	"folderLookHelp": {
+		"message": "For bookmark folders you can choose an emoji and a color. They are saved by folder name, so other devices show the same look."
+	},
+	"bmEditShort": {
+		"message": "Edit contents"
 	}
 }

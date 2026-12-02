@@ -236,6 +236,12 @@ M = {
 	'ytPlaylistPlayer': ('Use the YouTube playlist player', 'YouTube のプレイリスト用プレーヤーを使う', '使用 YouTube 播放列表播放器', 'YouTube 재생목록 플레이어 사용'),
 	'ytPlaylistPlayerHelp': ('YouTube switches to the next video itself, which may make transitions smoother. Previous/pause/next buttons appear briefly in the center when videos switch.', '次の動画への切り替えを YouTube に任せます。つなぎ目が自然になることがありますが、切り替わるときに画面の真ん中に「前へ・一時停止・次へ」のボタンが少しの間出ます。', '由 YouTube 自行切换到下一个视频，衔接可能更自然。切换时屏幕中央会短暂出现“上一个・暂停・下一个”按钮。', '다음 동영상으로의 전환을 YouTube에 맡깁니다. 이어짐이 자연스러워질 수 있지만, 전환할 때 화면 가운데에 "이전·일시정지·다음" 버튼이 잠시 나타납니다.'),
 	'audioStartLocal': ('This setting is per computer and is not shared with your Google account.', 'この設定は PC ごとで、Google アカウントでほかの端末とは共有しません。', '此设置按电脑分别保存，不会通过 Google 账号与其他设备同步。', '이 설정은 PC마다 따로 저장되며 Google 계정으로 다른 기기와 공유하지 않습니다.'),
+	# ---- フォルダの見た目
+	'folderEmoji': ('Folder emoji', 'フォルダの絵文字', '文件夹表情符号', '폴더 이모지'),
+	'folderColor': ('Folder color', 'フォルダの色', '文件夹颜色', '폴더 색'),
+	'folderReset': ('Back to the default look', '元の見た目に戻す', '恢复默认外观', '기본 모양으로 되돌리기'),
+	'folderLookHelp': ('For bookmark folders you can choose an emoji and a color. They are saved by folder name, so other devices show the same look.', 'ブックマークのフォルダは、絵文字と色を選べます。フォルダの名前で保存するので、ほかの端末でも同じ見た目になります。', '书签文件夹可以选择表情符号和颜色。按文件夹名称保存，其他设备上也会显示相同外观。', '북마크 폴더는 이모지와 색을 고를 수 있습니다. 폴더 이름으로 저장하므로 다른 기기에서도 같은 모양으로 보입니다.'),
+	'bmEditShort': ('Edit contents', '中身を編集', '编辑内容', '내용 편집'),
 }
 
 root = pathlib.Path(__file__).resolve().parent.parent / 'extension' / '_locales'

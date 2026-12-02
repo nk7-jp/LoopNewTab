@@ -619,5 +619,20 @@
 	},
 	"audioStartLocal": {
 		"message": "此设置按电脑分别保存，不会通过 Google 账号与其他设备同步。"
+	},
+	"folderEmoji": {
+		"message": "文件夹表情符号"
+	},
+	"folderColor": {
+		"message": "文件夹颜色"
+	},
+	"folderReset": {
+		"message": "恢复默认外观"
+	},
+	"folderLookHelp": {
+		"message": "书签文件夹可以选择表情符号和颜色。按文件夹名称保存，其他设备上也会显示相同外观。"
+	},
+	"bmEditShort": {
+		"message": "编辑内容"
 	}
 }

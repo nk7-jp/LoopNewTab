@@ -619,5 +619,20 @@
 	},
 	"audioStartLocal": {
 		"message": "この設定は PC ごとで、Google アカウントでほかの端末とは共有しません。"
+	},
+	"folderEmoji": {
+		"message": "フォルダの絵文字"
+	},
+	"folderColor": {
+		"message": "フォルダの色"
+	},
+	"folderReset": {
+		"message": "元の見た目に戻す"
+	},
+	"folderLookHelp": {
+		"message": "ブックマークのフォルダは、絵文字と色を選べます。フォルダの名前で保存するので、ほかの端末でも同じ見た目になります。"
+	},
+	"bmEditShort": {
+		"message": "中身を編集"
 	}
 }

@@ -619,5 +619,20 @@
 	},
 	"audioStartLocal": {
 		"message": "이 설정은 PC마다 따로 저장되며 Google 계정으로 다른 기기와 공유하지 않습니다."
+	},
+	"folderEmoji": {
+		"message": "폴더 이모지"
+	},
+	"folderColor": {
+		"message": "폴더 색"
+	},
+	"folderReset": {
+		"message": "기본 모양으로 되돌리기"
+	},
+	"folderLookHelp": {
+		"message": "북마크 폴더는 이모지와 색을 고를 수 있습니다. 폴더 이름으로 저장하므로 다른 기기에서도 같은 모양으로 보입니다."
+	},
+	"bmEditShort": {
+		"message": "내용 편집"
 	}
 }

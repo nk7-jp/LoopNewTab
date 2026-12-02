@@ -172,8 +172,19 @@ function lntIconEl(item, cls) {
 	const ic = document.createElement('span');
 	ic.className = cls;
 	if (item.folder) {
+		// フォルダは設定で選んだ絵文字・色で出す（なければフォルダの絵）
 		ic.classList.add('folder');
-		ic.innerHTML = LNT_FOLDER_SVG;
+		const look = item.look || {};
+		if (look.color) ic.style.setProperty('--folder-color', look.color);
+		if (look.emoji) {
+			ic.classList.add('has-emoji');
+			const e = document.createElement('span');
+			e.className = 'emoji';
+			e.textContent = look.emoji;
+			ic.append(e);
+		} else {
+			ic.innerHTML = LNT_FOLDER_SVG;
+		}
 		return ic;
 	}
 	const letter = () => {
@@ -228,7 +239,7 @@ async function lntOpenFolder(item, anchor, cfg) {
 	const show = async () => {
 		const cur = stack[stack.length - 1];
 		let kids = [];
-		try { kids = await lntBmChildren(cur.id, cfg.icons); } catch (_) { /* フォルダが消えた */ }
+		try { kids = await lntBmChildren(cur.id, cfg.icons, cfg.folderIcons); } catch (_) { /* フォルダが消えた */ }
 		if (lntPop !== pop) return;
 		pop.textContent = '';
 		const head = document.createElement('div');
