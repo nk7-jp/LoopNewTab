@@ -68,11 +68,13 @@ const LNT_DEFAULTS = {
 			folderPath: [], // 別の端末で ID が違うとき用に、フォルダ名の並びも持つ
 		},
 		icons: {}, // ブックマーク同期のときの { URL: アイコン画像の URL }
-		folderIcons: {}, // ブックマークのフォルダの見た目 { フォルダ名: { emoji, color } }（ほかの端末でも同じになるよう名前で持つ）
+		folderIcons: {}, // ブックマークのフォルダの見た目 { フォルダ名: { icon, svg, emoji, color } }（ほかの端末でも同じになるよう名前で持つ）
+		linkLooks: {}, // ブックマーク同期のときのリンクのピクトグラム { URL: { icon, svg, color } }（手で作ったショートカットは item.look に持つ）
 		cols: 6, // 1行に並べる最大の数（狭いときは折り返す）
 		scale: 100, // 大きさ（％）
 		labels: true,
 		newTab: false,
+		folderHover: true, // カーソルを合わせるとフォルダの中身を開く
 		pos: 'bottom-center',
 	},
 };

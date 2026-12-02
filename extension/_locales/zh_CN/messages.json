@@ -646,5 +646,8 @@
 	},
 	"iconCredit": {
 		"message": "图标："
+	},
+	"scFolderHover": {
+		"message": "鼠标悬停时打开书签文件夹"
 	}
 }

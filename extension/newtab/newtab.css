@@ -230,8 +230,8 @@ html, body {
 .sc .ic.folder.has-emoji { background: var(--folder-color, rgba(255,255,255,.9)); }
 .sc .ic .emoji { font-size: calc(var(--sc-size) * .52); line-height: 1; }
 /* ピクトグラム：色を選んだらその色のタイルに白い線、なければ白いタイルに濃い線 */
-.sc .ic.folder.has-pict { background: var(--folder-color, rgba(255,255,255,.9)); color: #333; }
-.sc .ic.folder.has-pict.colored { color: #fff; }
+.sc .ic.has-pict { background: var(--folder-color, rgba(255,255,255,.9)); color: #333; }
+.sc .ic.has-pict.colored { color: #fff; }
 .sc .ic .pict { width: 52%; height: 52%; }
 .sc .ic.folder svg { width: 58%; height: 58%; }
 
@@ -273,8 +273,8 @@ html, body {
 .sc-pop .pop-ic.folder { color: var(--folder-color, #e8a33d); }
 .sc-pop .pop-ic.folder.has-emoji { background: var(--folder-color, transparent); border-radius: 5px; }
 .sc-pop .pop-ic .emoji { font-size: 15px; line-height: 1; }
-.sc-pop .pop-ic.folder.has-pict { background: var(--folder-color, transparent); border-radius: 5px; color: inherit; }
-.sc-pop .pop-ic.folder.has-pict.colored { color: #fff; }
+.sc-pop .pop-ic.has-pict { background: var(--folder-color, transparent); border-radius: 5px; color: inherit; }
+.sc-pop .pop-ic.has-pict.colored { color: #fff; }
 .sc-pop .pop-ic .pict { width: 14px; height: 14px; }
 .sc-pop .pop-ic.folder svg { width: 18px; height: 18px; }
 .sc-pop .pop-ic .letter { font-size: 12px; font-weight: 700; opacity: .7; }

@@ -646,5 +646,8 @@
 	},
 	"iconCredit": {
 		"message": "아이콘:"
+	},
+	"scFolderHover": {
+		"message": "마우스를 올리면 북마크 폴더 열기"
 	}
 }

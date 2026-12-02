@@ -646,5 +646,8 @@
 	},
 	"iconCredit": {
 		"message": "Icons:"
+	},
+	"scFolderHover": {
+		"message": "Open bookmark folders when the pointer rests on them"
 	}
 }

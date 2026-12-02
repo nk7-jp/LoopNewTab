@@ -646,5 +646,8 @@
 	},
 	"iconCredit": {
 		"message": "アイコン："
+	},
+	"scFolderHover": {
+		"message": "カーソルを合わせるとフォルダの中身を開く"
 	}
 }

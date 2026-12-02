@@ -247,6 +247,7 @@ M = {
 	'iconSearchPh': ('Search icons (e.g. bike, school, 旅行)', 'アイコンを探す（例：バイク、大学、home）', '搜索图标（例如 bike、school）', '아이콘 검색(예: bike, school)'),
 	'iconCount': ('$1 icons', '$1 件', '$1 个', '$1개'),
 	'iconCredit': ('Icons:', 'アイコン：', '图标：', '아이콘:'),
+	'scFolderHover': ('Open bookmark folders when the pointer rests on them', 'カーソルを合わせるとフォルダの中身を開く', '鼠标悬停时打开书签文件夹', '마우스를 올리면 북마크 폴더 열기'),
 }
 
 root = pathlib.Path(__file__).resolve().parent.parent / 'extension' / '_locales'

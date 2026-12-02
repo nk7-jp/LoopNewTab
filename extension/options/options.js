@@ -326,9 +326,27 @@
 					else prev.textContent = look.emoji || '📁';
 					return;
 				}
+				prev.querySelector('svg.pict')?.remove();
+				const lk = linkLook() || {};
+				prev.style.background = lk.color || '';
+				prev.style.color = lk.color ? '#fff' : '#333';
+				if (lk.svg) { img.hidden = true; prev.prepend(lntPictSvg(lk.svg, 'pict')); return; }
 				const src = it.icon || favicon(it.url);
 				img.hidden = !src;
 				if (src) img.src = src;
+			};
+			// リンクのピクトグラム：ブックマーク同期なら URL ごとの設定、手で作ったものは項目に持つ
+			const linkLook = () => (bm.active ? (it.url && s.shortcuts.linkLooks[it.url]) || it.pendingLook : it.look);
+			const setLook = (patch) => {
+				const next = { ...(linkLook() || {}), ...patch };
+				for (const k of Object.keys(next)) if (!next[k]) delete next[k];
+				const has = Object.keys(next).length > 0;
+				if (!bm.active) { if (has) it.look = next; else delete it.look; }
+				else if (isPending || !it.url) it.pendingLook = has ? next : null;
+				else if (has) s.shortcuts.linkLooks[it.url] = next;
+				else delete s.shortcuts.linkLooks[it.url];
+				setPrev();
+				save();
 			};
 			setPrev();
 			prev.append(img);
@@ -369,10 +387,13 @@
 						if (isPending) {
 							pending.splice(pending.indexOf(it), 1);
 							await chrome.bookmarks.create({ parentId: bm.folderId, title: it.title || '', url });
-							if (it.icon) { s.shortcuts.icons[url] = it.icon; save(); }
+							if (it.icon) s.shortcuts.icons[url] = it.icon;
+							if (it.pendingLook) s.shortcuts.linkLooks[url] = it.pendingLook;
+							save();
 						} else {
 							await chrome.bookmarks.update(it.id, { url });
 							if (old && s.shortcuts.icons[old]) { s.shortcuts.icons[url] = s.shortcuts.icons[old]; delete s.shortcuts.icons[old]; save(); }
+							if (old && s.shortcuts.linkLooks[old]) { s.shortcuts.linkLooks[url] = s.shortcuts.linkLooks[old]; delete s.shortcuts.linkLooks[old]; save(); }
 						}
 					} catch (err) {
 						$('bmState').textContent = String(err.message || err);
@@ -456,7 +477,33 @@
 				li.append(grip, prev, tIn, open, look, acts);
 			} else {
 				acts.append(btn('✕', t('scDelete'), () => scDelete(i)));
-				li.append(grip, prev, tIn, uIn, iIn, acts);
+				// アイコン画像の URL の横に、ピクトグラム（◎）と色、元に戻す（↺）
+				const box = document.createElement('span');
+				box.className = 'i look-box';
+				iIn.classList.remove('i');
+				const lk = linkLook() || {};
+				const pick = document.createElement('button');
+				pick.type = 'button';
+				pick.className = 'pick';
+				pick.title = t('iconPick');
+				pick.append(lk.svg ? lntPictSvg(lk.svg, 'pict') : document.createTextNode('◎'));
+				pick.addEventListener('click', () => openIconPicker((name, svg) => {
+					pick.textContent = '';
+					pick.append(lntPictSvg(svg, 'pict'));
+					setLook({ icon: name, svg });
+				}));
+				const col = document.createElement('input');
+				col.type = 'color';
+				col.title = t('folderColor');
+				col.value = lk.color || '#ffffff';
+				col.addEventListener('input', () => setLook({ color: col.value }));
+				const rst = document.createElement('button');
+				rst.type = 'button';
+				rst.textContent = '↺';
+				rst.title = t('folderReset');
+				rst.addEventListener('click', () => { pick.textContent = '◎'; col.value = '#ffffff'; setLook({ icon: '', svg: '', color: '' }); });
+				box.append(iIn, pick, col, rst);
+				li.append(grip, prev, tIn, uIn, box, acts);
 			}
 			ol.append(li);
 		});

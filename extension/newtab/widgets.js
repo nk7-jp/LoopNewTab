@@ -198,6 +198,14 @@ function lntIconEl(item, cls) {
 		s.textContent = (item.title || item.url.replace(/^\w+:\/\/(www\.)?/, '')).trim().charAt(0).toUpperCase() || '?';
 		ic.append(s);
 	};
+	// ピクトグラムを選んであれば、サイトのアイコンより優先する
+	const look = item.look || {};
+	if (look.svg) {
+		ic.classList.add('has-pict');
+		if (look.color) { ic.classList.add('colored'); ic.style.setProperty('--folder-color', look.color); }
+		ic.append(lntPictSvg(look.svg, 'pict'));
+		return ic;
+	}
 	const icon = lntIconFor(item);
 	if (icon) {
 		const img = document.createElement('img');
@@ -212,9 +220,21 @@ function lntIconEl(item, cls) {
 	return ic;
 }
 
-// フォルダを押したときに出る中身の一覧（中のフォルダもたどれる）
+// フォルダを押したとき（またはカーソルを合わせたとき）に出る中身の一覧（中のフォルダもたどれる）
 let lntPop = null;
+let lntHoverOpen = 0;
+let lntHoverClose = 0;
+// カーソルで開いた一覧は、フォルダからも一覧からも離れたら少し待って閉じる（クリックで開いたものは閉じない）
+function lntPopLeave() {
+	clearTimeout(lntHoverClose);
+	if (lntPop && lntPop.dataset.hover === '1') lntHoverClose = setTimeout(lntClosePop, 350);
+}
+function lntPopStay() {
+	clearTimeout(lntHoverClose);
+}
 function lntClosePop() {
+	clearTimeout(lntHoverOpen);
+	clearTimeout(lntHoverClose);
 	if (!lntPop) return;
 	lntPop.remove();
 	lntPop = null;
@@ -228,12 +248,21 @@ function lntPopKey(e) {
 	if (e.key === 'Escape') lntClosePop();
 }
 
-async function lntOpenFolder(item, anchor, cfg) {
-	if (lntPop && lntPop.dataset.root === item.id) { lntClosePop(); return; }
+async function lntOpenFolder(item, anchor, cfg, byHover) {
+	if (lntPop && lntPop.dataset.root === item.id) {
+		if (byHover) return;
+		// カーソルで開いていたものをクリックしたら、開いたまま固定する
+		if (lntPop.dataset.hover === '1') { lntPop.dataset.hover = '0'; lntPopStay(); return; }
+		lntClosePop();
+		return;
+	}
 	lntClosePop();
 	const pop = document.createElement('div');
 	pop.className = 'sc-pop';
 	pop.dataset.root = item.id;
+	pop.dataset.hover = byHover ? '1' : '0';
+	pop.addEventListener('mouseenter', lntPopStay);
+	pop.addEventListener('mouseleave', lntPopLeave);
 	lntPop = pop;
 	document.body.append(pop);
 	document.addEventListener('pointerdown', lntPopOutside, true);
@@ -243,7 +272,7 @@ async function lntOpenFolder(item, anchor, cfg) {
 	const show = async () => {
 		const cur = stack[stack.length - 1];
 		let kids = [];
-		try { kids = await lntBmChildren(cur.id, cfg.icons, cfg.folderIcons); } catch (_) { /* フォルダが消えた */ }
+		try { kids = await lntBmChildren(cur.id, cfg.icons, cfg.folderIcons, cfg.linkLooks); } catch (_) { /* フォルダが消えた */ }
 		if (lntPop !== pop) return;
 		pop.textContent = '';
 		const head = document.createElement('div');
@@ -332,7 +361,15 @@ function lntShortcuts(cfg) {
 			a.type = 'button';
 			a.className = 'sc folder shadow';
 			a.title = item.title || '';
-			a.addEventListener('click', () => lntOpenFolder(item, a, cfg));
+			a.addEventListener('click', () => lntOpenFolder(item, a, cfg, false));
+			if (cfg.folderHover) {
+				a.addEventListener('mouseenter', () => {
+					lntPopStay();
+					clearTimeout(lntHoverOpen);
+					lntHoverOpen = setTimeout(() => lntOpenFolder(item, a, cfg, true), 220);
+				});
+				a.addEventListener('mouseleave', () => { clearTimeout(lntHoverOpen); lntPopLeave(); });
+			}
 		} else {
 			a = document.createElement('a');
 			a.className = 'sc shadow';
