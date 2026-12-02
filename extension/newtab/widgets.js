@@ -220,10 +220,13 @@ function lntIconEl(item, cls) {
 	return ic;
 }
 
-// フォルダを押したとき（またはカーソルを合わせたとき）に出る中身の一覧（中のフォルダもたどれる）
-let lntPop = null;
+// フォルダを押したとき（またはカーソルを合わせたとき）に出る中身の一覧
+// 中のフォルダは、カーソルを合わせる（または押す）と横に一覧が開く（右に場所がなければ左）
+let lntPop = null; // いちばん上の一覧
+let lntPanels = []; // 開いている一覧（0 = いちばん上、1 = その中のフォルダ …）
 let lntHoverOpen = 0;
 let lntHoverClose = 0;
+let lntSubTimer = 0;
 // カーソルで開いた一覧は、フォルダからも一覧からも離れたら少し待って閉じる（クリックで開いたものは閉じない）
 function lntPopLeave() {
 	clearTimeout(lntHoverClose);
@@ -232,20 +235,129 @@ function lntPopLeave() {
 function lntPopStay() {
 	clearTimeout(lntHoverClose);
 }
+function lntCloseFrom(level) {
+	for (const p of lntPanels.splice(level)) p.remove();
+	for (const r of document.querySelectorAll('.sc-pop .pop-row.open')) {
+		if (+r.closest('.sc-pop').dataset.level >= level - 1) r.classList.remove('open');
+	}
+}
 function lntClosePop() {
 	clearTimeout(lntHoverOpen);
 	clearTimeout(lntHoverClose);
+	clearTimeout(lntSubTimer);
 	if (!lntPop) return;
-	lntPop.remove();
+	lntCloseFrom(0);
 	lntPop = null;
 	document.removeEventListener('pointerdown', lntPopOutside, true);
 	document.removeEventListener('keydown', lntPopKey, true);
 }
 function lntPopOutside(e) {
-	if (lntPop && !lntPop.contains(e.target) && !e.target.closest?.('.sc.folder')) lntClosePop();
+	if (lntPop && !lntPanels.some((p) => p.contains(e.target)) && !e.target.closest?.('.sc.folder')) lntClosePop();
 }
 function lntPopKey(e) {
-	if (e.key === 'Escape') lntClosePop();
+	if (e.key !== 'Escape') return;
+	// いちばん深い一覧から順に閉じる
+	if (lntPanels.length > 1) lntCloseFrom(lntPanels.length - 1); else lntClosePop();
+}
+
+// 一覧を1つ作る（level 0 がいちばん上）
+async function lntMakePanel(folder, level, cfg) {
+	const pop = document.createElement('div');
+	pop.className = 'sc-pop';
+	pop.dataset.level = level;
+	pop.addEventListener('mouseenter', lntPopStay);
+	pop.addEventListener('mouseleave', lntPopLeave);
+
+	let kids = [];
+	try { kids = await lntBmChildren(folder.id, cfg.icons, cfg.folderIcons, cfg.linkLooks); } catch (_) { /* フォルダが消えた */ }
+
+	const head = document.createElement('div');
+	head.className = 'pop-head';
+	const ttl = document.createElement('span');
+	ttl.className = 'pop-title';
+	ttl.textContent = folder.title || '—';
+	const mgr = document.createElement('button');
+	mgr.type = 'button';
+	mgr.className = 'pop-mgr';
+	mgr.textContent = '✎';
+	mgr.title = t('bmEditInManager');
+	mgr.addEventListener('click', () => chrome.tabs.create({ url: 'chrome://bookmarks/?id=' + folder.id }));
+	head.append(ttl, mgr);
+	pop.append(head);
+
+	const list = document.createElement('div');
+	list.className = 'pop-list';
+	if (!kids.length) {
+		const em = document.createElement('div');
+		em.className = 'pop-empty';
+		em.textContent = t('bmEmpty');
+		list.append(em);
+	}
+	for (const k of kids) {
+		const row = document.createElement(k.folder ? 'button' : 'a');
+		row.className = 'pop-row';
+		if (k.folder) {
+			row.type = 'button';
+			row.addEventListener('click', () => { clearTimeout(lntSubTimer); lntOpenSub(k, row, level, cfg); });
+		} else {
+			row.href = k.url;
+			row.title = k.url;
+			if (cfg.newTab) { row.target = '_blank'; row.rel = 'noopener'; }
+			row.addEventListener('click', (e) => { lntOpenUrl(k.url, cfg.newTab, e); if (cfg.newTab) lntClosePop(); });
+		}
+		// カーソルを合わせて少し待つと、フォルダなら横に開き、リンクなら開いていた横の一覧を閉じる
+		row.addEventListener('mouseenter', () => {
+			clearTimeout(lntSubTimer);
+			lntSubTimer = setTimeout(() => {
+				if (k.folder) lntOpenSub(k, row, level, cfg);
+				else lntCloseFrom(level + 1);
+			}, 220);
+		});
+		const name = document.createElement('span');
+		name.className = 'pop-name';
+		name.textContent = k.title || (k.url || '').replace(/^\w+:\/\/(www\.)?/, '');
+		row.append(lntIconEl(k, 'pop-ic'), name);
+		if (k.folder) {
+			const arrow = document.createElement('span');
+			arrow.className = 'pop-arrow';
+			arrow.textContent = '›';
+			row.append(arrow);
+		}
+		list.append(row);
+	}
+	pop.append(list);
+	return pop;
+}
+
+// 中のフォルダの一覧を、その行の右（なければ左）に出す
+async function lntOpenSub(folder, row, level, cfg) {
+	const cur = lntPanels[level + 1];
+	if (cur && cur.dataset.folder === folder.id) return;
+	const pop = await lntMakePanel(folder, level + 1, cfg);
+	if (!lntPop || !row.isConnected) return;
+	lntCloseFrom(level + 1);
+	pop.dataset.folder = folder.id;
+	row.classList.add('open');
+	document.body.append(pop);
+	lntPanels.push(pop);
+	const pr = lntPanels[level].getBoundingClientRect();
+	const rr = row.getBoundingClientRect();
+	const w = pop.offsetWidth, h = pop.offsetHeight;
+	// 親が左に開いていたら、続けて左を先に試す（行ったり来たりして重ならないように）
+	const right = pr.right + 4, leftSide = pr.left - w - 4;
+	const fitsRight = right + w <= window.innerWidth - 8, fitsLeft = leftSide >= 8;
+	let goLeft = lntPanels[level].dataset.dir === 'left' ? (fitsLeft || !fitsRight) : (!fitsRight && fitsLeft);
+	let left = goLeft ? leftSide : right;
+	if (!fitsRight && !fitsLeft) {
+		// どちらにも入らなければ、空きが広いほうの端に寄せる
+		goLeft = pr.left > window.innerWidth - pr.right;
+		left = goLeft ? 8 : window.innerWidth - w - 8;
+	}
+	pop.dataset.dir = goLeft ? 'left' : 'right';
+	left = Math.max(8, Math.min(window.innerWidth - w - 8, left));
+	const top = Math.max(8, Math.min(window.innerHeight - h - 8, rr.top - 50));
+	pop.style.left = left + 'px';
+	pop.style.top = top + 'px';
 }
 
 async function lntOpenFolder(item, anchor, cfg, byHover) {
@@ -257,95 +369,25 @@ async function lntOpenFolder(item, anchor, cfg, byHover) {
 		return;
 	}
 	lntClosePop();
-	const pop = document.createElement('div');
-	pop.className = 'sc-pop';
+	const pop = await lntMakePanel(item, 0, cfg);
+	lntClosePop(); // 読み込みの間にほかを開いていたら閉じる
 	pop.dataset.root = item.id;
 	pop.dataset.hover = byHover ? '1' : '0';
-	pop.addEventListener('mouseenter', lntPopStay);
-	pop.addEventListener('mouseleave', lntPopLeave);
 	lntPop = pop;
+	lntPanels = [pop];
 	document.body.append(pop);
 	document.addEventListener('pointerdown', lntPopOutside, true);
 	document.addEventListener('keydown', lntPopKey, true);
 
-	const stack = [item];
-	const show = async () => {
-		const cur = stack[stack.length - 1];
-		let kids = [];
-		try { kids = await lntBmChildren(cur.id, cfg.icons, cfg.folderIcons, cfg.linkLooks); } catch (_) { /* フォルダが消えた */ }
-		if (lntPop !== pop) return;
-		pop.textContent = '';
-		const head = document.createElement('div');
-		head.className = 'pop-head';
-		if (stack.length > 1) {
-			const back = document.createElement('button');
-			back.type = 'button';
-			back.className = 'pop-back';
-			back.textContent = '‹';
-			back.title = t('back');
-			back.addEventListener('click', () => { stack.pop(); show(); });
-			head.append(back);
-		}
-		const ttl = document.createElement('span');
-		ttl.className = 'pop-title';
-		ttl.textContent = cur.title || '—';
-		const mgr = document.createElement('button');
-		mgr.type = 'button';
-		mgr.className = 'pop-mgr';
-		mgr.textContent = '✎';
-		mgr.title = t('bmEditInManager');
-		mgr.addEventListener('click', () => chrome.tabs.create({ url: 'chrome://bookmarks/?id=' + cur.id }));
-		head.append(ttl, mgr);
-		pop.append(head);
-
-		const list = document.createElement('div');
-		list.className = 'pop-list';
-		if (!kids.length) {
-			const em = document.createElement('div');
-			em.className = 'pop-empty';
-			em.textContent = t('bmEmpty');
-			list.append(em);
-		}
-		for (const k of kids) {
-			const row = document.createElement(k.folder ? 'button' : 'a');
-			row.className = 'pop-row';
-			if (k.folder) {
-				row.type = 'button';
-				row.addEventListener('click', () => { stack.push(k); show(); });
-			} else {
-				row.href = k.url;
-				row.title = k.url;
-				if (cfg.newTab) { row.target = '_blank'; row.rel = 'noopener'; }
-				row.addEventListener('click', (e) => { lntOpenUrl(k.url, cfg.newTab, e); if (cfg.newTab) lntClosePop(); });
-			}
-			const name = document.createElement('span');
-			name.className = 'pop-name';
-			name.textContent = k.title || (k.url || '').replace(/^\w+:\/\/(www\.)?/, '');
-			row.append(lntIconEl(k, 'pop-ic'), name);
-			if (k.folder) {
-				const arrow = document.createElement('span');
-				arrow.className = 'pop-arrow';
-				arrow.textContent = '›';
-				row.append(arrow);
-			}
-			list.append(row);
-		}
-		pop.append(list);
-		place();
-	};
-
 	// アイコンの上か下（空いているほう）に出す
-	const place = () => {
-		const r = anchor.getBoundingClientRect();
-		const w = pop.offsetWidth, h = pop.offsetHeight;
-		const below = r.top < window.innerHeight / 2;
-		let top = below ? r.bottom + 8 : r.top - h - 8;
-		top = Math.max(8, Math.min(window.innerHeight - h - 8, top));
-		const left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2));
-		pop.style.top = top + 'px';
-		pop.style.left = left + 'px';
-	};
-	await show();
+	const r = anchor.getBoundingClientRect();
+	const w = pop.offsetWidth, h = pop.offsetHeight;
+	const below = r.top < window.innerHeight / 2;
+	let top = below ? r.bottom + 8 : r.top - h - 8;
+	top = Math.max(8, Math.min(window.innerHeight - h - 8, top));
+	const left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+	pop.style.top = top + 'px';
+	pop.style.left = left + 'px';
 }
 
 function lntShortcuts(cfg) {

@@ -280,6 +280,7 @@ html, body {
 .sc-pop .pop-ic .letter { font-size: 12px; font-weight: 700; opacity: .7; }
 .sc-pop .pop-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sc-pop .pop-arrow { opacity: .5; font-size: 18px; }
+.sc-pop .pop-row.open { background: rgba(232,98,12,.14); }
 .sc-pop .pop-empty { padding: 14px; opacity: .6; text-align: center; }
 
 /* 音のボタン（消音のときは歯車と同じく控えめに。音を出しているときだけ音量のつまみ） */
