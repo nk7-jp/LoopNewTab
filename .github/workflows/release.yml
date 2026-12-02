@@ -61,13 +61,16 @@ jobs:
           fi
 
       - name: Chrome ウェブストアにアップロードして審査に出す
-        if: steps.ver.outputs.new == 'true' && (github.event_name == 'push' || inputs.submit)
+        # push：新しいバージョンのときだけ。手動実行：リリース済みでも、アップロード済みのものを審査に出し直せる
+        if: (steps.ver.outputs.new == 'true' && github.event_name == 'push') || (github.event_name == 'workflow_dispatch' && inputs.submit)
         env:
           CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
           PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          NEW: ${{ steps.ver.outputs.new }}
         run: |
+          set -o pipefail
           if [ -z "$EXTENSION_ID" ]; then
             echo "::warning::変数 CWS_EXTENSION_ID が未設定です（Settings → Secrets and variables → Actions → Variables に入れてください）"
             exit 0
@@ -81,20 +84,30 @@ jobs:
             -d refresh_token="$REFRESH_TOKEN" -d grant_type=refresh_token | jq -r .access_token)
           base="https://chromewebstore.googleapis.com"
           item="publishers/$PUBLISHER_ID/items/$EXTENSION_ID"
-          echo "--- アップロード"
-          res=$(curl -s -H "Authorization: Bearer $TOKEN" -X POST -T dist/*.zip "$base/upload/v2/$item:upload")
-          echo "$res"
-          state=$(echo "$res" | jq -r '.uploadState // empty')
-          for i in $(seq 1 30); do
-            [ "$state" = "IN_PROGRESS" ] || break
-            sleep 10
-            res=$(curl -s -H "Authorization: Bearer $TOKEN" "$base/v2/$item:fetchStatus")
-            state=$(echo "$res" | jq -r '.lastAsyncUploadState // .uploadState // empty')
-          done
-          if [ "$state" != "SUCCEEDED" ]; then
-            echo "::error::アップロードに失敗しました: $res"; exit 1
+          if [ "$NEW" = "true" ]; then
+            echo "--- アップロード"
+            res=$(curl -s -H "Authorization: Bearer $TOKEN" -X POST -T dist/*.zip "$base/upload/v2/$item:upload")
+            echo "$res"
+            state=$(echo "$res" | jq -r '.uploadState // empty')
+            for i in $(seq 1 30); do
+              [ "$state" = "IN_PROGRESS" ] || break
+              sleep 10
+              res=$(curl -s -H "Authorization: Bearer $TOKEN" "$base/v2/$item:fetchStatus")
+              state=$(echo "$res" | jq -r '.lastAsyncUploadState // .uploadState // empty')
+            done
+            if [ "$state" != "SUCCEEDED" ]; then
+              echo "::error::アップロードに失敗しました: $res"; exit 1
+            fi
+          else
+            echo "--- リリース済みのバージョンなので、アップロードは飛ばして審査に出します"
           fi
           echo "--- 審査に提出"
-          curl -sf -H "Authorization: Bearer $TOKEN" -X POST "$base/v2/$item:publish" | tee publish.json
+          # 本文なしの POST は 411 で弾かれるので、空の JSON を送る。失敗したら止める
+          code=$(curl -s -o publish.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" -d '{}' -X POST "$base/v2/$item:publish")
+          cat publish.json; echo
+          if [ "$code" != "200" ]; then
+            echo "::error::審査への提出に失敗しました（HTTP $code）"; exit 1
+          fi
           echo "--- 状態"
           curl -s -H "Authorization: Bearer $TOKEN" "$base/v2/$item:fetchStatus"
